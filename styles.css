@@ -1068,3 +1068,9 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}
   .tech-main .tech-core{width:140px;height:140px}
   .tech-main .tech-float{inset-inline-end:auto;inset-inline-start:0;width:min(250px,90%)}
 }
+
+
+/* Dark hero background continues behind the navigation on this page */
+.tech-page{background:#111114}
+.tech-page .nav{margin:0;padding:10px 10px 0;border-radius:0;background:#111114}
+.tech-page .tech-hero{padding-top:64px}
