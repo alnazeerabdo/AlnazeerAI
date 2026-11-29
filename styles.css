@@ -878,3 +878,20 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}
   background:var(--gray-soft);
 }
 .card.sm .proj-cover img{width:100%;height:100%;object-fit:cover;object-position:center top}
+
+
+/* Project covers are part of the card — no separate outline, shadow or lift */
+.card.sm .proj-cover,
+.card.sm .proj-cover:hover,
+.card.sm .proj-cover:focus{
+  box-shadow:none!important;
+  transform:none!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+.card.sm .proj-cover img,
+.card.sm .proj-cover:hover img{
+  box-shadow:none!important;
+  transform:none!important;
+}
