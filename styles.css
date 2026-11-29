@@ -1088,3 +1088,11 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}
 .tech-page .section{background:#fff}
 .tech-page .section.soft{background:var(--gray-soft)}
 .tech-page .cta-band{background:linear-gradient(180deg,var(--ink),var(--black))}
+
+
+/* Technical partner: aligned CTAs, clearer tiles, no line before CTA */
+@media(min-width:961px){
+  .tech-main .tech-hero .hero-ctas{justify-content:flex-start!important}
+}
+.tech-main .tech-tile{border:1.5px solid rgba(17,17,17,.38)!important}
+.tech-main .cta-band{border:0!important;outline:0!important}
