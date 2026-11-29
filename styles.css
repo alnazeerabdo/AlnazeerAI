@@ -1096,3 +1096,20 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}
 }
 .tech-main .tech-tile{border:1.5px solid rgba(17,17,17,.38)!important}
 .tech-main .cta-band{border:0!important;outline:0!important}
+
+
+/* Animated 3D orbit — CSS transforms only, no JS */
+@keyframes tech-spin{to{transform:rotate(360deg)}}
+@keyframes tech-counter{to{transform:rotate(-360deg)}}
+@keyframes tech-float{50%{transform:translateY(-8px)}}
+.tech-main .tech-visual{perspective:900px}
+.tech-main .tech-orbit{border-color:rgba(233,180,76,.48);box-shadow:inset 0 0 50px rgba(233,180,76,.08),0 0 60px rgba(233,180,76,.06);animation:tech-spin 22s linear infinite;will-change:transform}
+.tech-main .tech-orbit::before{border-color:rgba(255,255,255,.16);border-style:solid;animation:tech-counter 22s linear infinite}
+.tech-main .tech-node,.tech-main .tech-core{animation:tech-counter 22s linear infinite}
+.tech-main .tech-node{background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.06));box-shadow:0 4px 0 rgba(0,0,0,.30),0 12px 22px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.22)}
+.tech-main .tech-core{border:1px solid rgba(255,255,255,.75);box-shadow:0 4px 0 rgba(0,0,0,.28),0 8px 0 rgba(0,0,0,.20),0 26px 50px rgba(0,0,0,.45),inset 0 1px 0 #fff}
+.tech-main .tech-float{animation:tech-float 5s ease-in-out infinite;box-shadow:0 4px 0 rgba(0,0,0,.25),0 8px 0 rgba(0,0,0,.16),0 22px 44px rgba(0,0,0,.35)}
+@media(prefers-reduced-motion:reduce){
+  .tech-main .tech-orbit,.tech-main .tech-orbit::before,.tech-main .tech-node,
+  .tech-main .tech-core,.tech-main .tech-float{animation:none!important}
+}
