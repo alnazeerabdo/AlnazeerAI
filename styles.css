@@ -971,3 +971,20 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}
 .contact-form input:hover,.contact-form select:hover,.contact-form textarea:hover{
   border:1px solid rgba(17,17,17,.45)!important;
 }
+
+
+/* Buttons on dark CTA surfaces must stay visible: white background, dark text */
+.cta-band .btn.btn-ghost,.contact-box .btn.btn-ghost,
+.cta-band .btn.btn-dark,.contact-box .btn.btn-dark,
+.cta-band a.btn[style*="transparent"],.contact-box a.btn[style*="transparent"]{
+  background:#fff!important;
+  color:var(--black)!important;
+  border-color:#fff!important;
+  box-shadow:0 2px 0 rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.28)!important;
+}
+.cta-band .btn.btn-ghost:hover,.contact-box .btn.btn-ghost:hover,
+.cta-band .btn.btn-dark:hover,.contact-box .btn.btn-dark:hover{
+  background:var(--gold)!important;
+  color:var(--black)!important;
+  border-color:var(--gold)!important;
+}
