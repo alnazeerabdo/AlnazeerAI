@@ -916,3 +916,16 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}
   .btn:hover,.btn.btn-primary:hover,.btn.btn-dark:hover,.btn.btn-ghost:hover,
   .btn.btn-gold:hover{transform:none!important}
 }
+
+
+/* Thin black edge following the 3D depth */
+.card,.card.dark,.card.sm,.pkg-card,.pkg-card--sm,.pkg-partner,.pkg-bottom,
+.svc-card,.step,.problem-card,.use-list li,.faq-item,.form-card,.stat,
+.btn,.btn.btn-primary,.btn.btn-dark,.btn.btn-ghost,.btn.btn-gold,
+.tag,.card .tag,.section-label,.section-label.gold,.badge,.float,.pkg-num,
+.chat-fab,.to-top,.wa-fab{
+  border:1px solid var(--line)!important;
+}
+/* Project images stay flush with their card — no border */
+.card.sm .proj-cover,.card.sm .proj-cover:hover,
+.card.sm .proj-cover img{box-shadow:none!important;border:0!important;transform:none!important}
