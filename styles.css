@@ -988,3 +988,12 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}
   color:var(--black)!important;
   border-color:var(--gold)!important;
 }
+
+
+/* No yellow glow on service cards */
+.pkg-card::after,.pkg-card:hover::after,
+.pkg-grid--preview a.pkg-card::after,.pkg-grid--preview a.pkg-card:hover::after{
+  display:none!important;
+  opacity:0!important;
+  background:none!important;
+}
