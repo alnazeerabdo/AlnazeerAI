@@ -1074,3 +1074,11 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}
 .tech-page{background:#111114}
 .tech-page .nav{margin:0;padding:10px 10px 0;border-radius:0;background:#111114}
 .tech-page .tech-hero{padding-top:64px}
+
+
+/* Balanced four-node orbit and company icon */
+.tech-main .tech-core-ico svg{width:28px;height:28px;display:block}
+.tech-main .tech-node.n1{top:3%;inset-inline-start:18%}
+.tech-main .tech-node.n2{top:20%;inset-inline-end:-2%}
+.tech-main .tech-node.n3{bottom:20%;inset-inline-end:-2%}
+.tech-main .tech-node.n4{bottom:3%;inset-inline-start:18%}
