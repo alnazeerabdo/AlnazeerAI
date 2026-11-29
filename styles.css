@@ -930,3 +930,18 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}
 /* Project images stay flush with their card — no border */
 .card.sm .proj-cover,.card.sm .proj-cover:hover,
 .card.sm .proj-cover img{box-shadow:none!important;border:0!important;transform:none!important}
+
+
+/* Keep the light edge visible while hovering — it never vanishes */
+.card:hover,.card.dark:hover,.card.sm:hover,.pkg-card:hover,.pkg-card--sm:hover,
+.pkg-grid--preview a.pkg-card:hover,.pkg-partner:hover,.pkg-bottom:hover,
+.svc-card:hover,.svc-grid .card:hover,.step:hover,.problem-card:hover,
+.use-list li:hover,.faq-item:hover,.form-card:hover,.stat:hover,
+.btn:hover,.btn.btn-primary:hover,.btn.btn-dark:hover,.btn.btn-ghost:hover,
+.btn.btn-gold:hover,.cta-band .btn:hover,.contact-box .btn:hover,.footer .btn:hover,
+.tag:hover,.card .tag:hover,.section-label:hover,.badge:hover,.float:hover,.pkg-num:hover{
+  border:1px solid rgba(17,17,17,.45)!important;
+}
+.card.dark:hover,.pkg-partner:hover,.cta-band:hover,.contact-box:hover{
+  border:1px solid rgba(255,255,255,.35)!important;
+}
