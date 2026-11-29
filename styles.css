@@ -959,3 +959,15 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}
   .nav-links a::after{transform:scaleX(0)}
   .nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
 }
+
+
+/* Same light border on contact form fields */
+.form-card input,.form-card select,.form-card textarea,
+.contact-form input,.contact-form select,.contact-form textarea,
+.ai-input input{
+  border:1px solid rgba(17,17,17,.32)!important;
+}
+.form-card input:hover,.form-card select:hover,.form-card textarea:hover,
+.contact-form input:hover,.contact-form select:hover,.contact-form textarea:hover{
+  border:1px solid rgba(17,17,17,.45)!important;
+}
