@@ -1082,3 +1082,9 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}
 .tech-main .tech-node.n2{top:20%;inset-inline-end:-2%}
 .tech-main .tech-node.n3{bottom:20%;inset-inline-end:-2%}
 .tech-main .tech-node.n4{bottom:3%;inset-inline-start:18%}
+
+
+/* Restore light backgrounds for content sections on this page */
+.tech-page .section{background:#fff}
+.tech-page .section.soft{background:var(--gray-soft)}
+.tech-page .cta-band{background:linear-gradient(180deg,var(--ink),var(--black))}
