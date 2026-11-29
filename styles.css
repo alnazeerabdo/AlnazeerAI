@@ -829,3 +829,52 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}
 .ai-input input:focus,.chat-input input:focus{
   box-shadow:0 0 0 3px rgba(233,180,76,.28),0 2px 8px rgba(17,17,17,.08)!important;
 }
+
+
+/* ===== Strong stacked 3D depth (shadow only, no black outline) ===== */
+:root{
+  --depth3d:0 2px 0 rgba(17,17,17,.22),0 4px 0 rgba(17,17,17,.18),0 6px 0 rgba(17,17,17,.13),0 14px 28px rgba(17,17,17,.16);
+  --depth3d-lg:0 3px 0 rgba(17,17,17,.24),0 6px 0 rgba(17,17,17,.20),0 9px 0 rgba(17,17,17,.15),0 24px 44px rgba(17,17,17,.22);
+}
+.card,.card.dark,.card.sm,.pkg-card,.pkg-card--sm,.pkg-partner,.pkg-bottom,
+.svc-card,.step,.problem-card,.use-list li,.faq-item,.form-card,.stat,
+.proj-cover,.benefit,.kpi,.photo-frame,.about-photo,.cta-band,.contact-box,
+.btn,.btn.btn-primary,.btn.btn-dark,.btn.btn-ghost,.btn.btn-gold,
+.chat-fab,.to-top,.wa-fab,.pkg-num,.tag,.card .tag,.section-label,.badge,.float{
+  box-shadow:var(--depth3d)!important;
+}
+.card:hover,.card.dark:hover,.card.sm:hover,.pkg-card:hover,.pkg-partner:hover,
+.pkg-bottom:hover,.svc-card:hover,.step:hover,.problem-card:hover,.use-list li:hover,
+.stat:hover,.proj-cover:hover,.benefit:hover,.kpi:hover,.photo-frame:hover,
+.about-photo:hover,.tag:hover,.card .tag:hover,.float:hover,.pkg-num:hover,
+.btn:hover,.btn.btn-primary:hover,.btn.btn-dark:hover,.btn.btn-ghost:hover,
+.btn.btn-gold:hover,.cta-band .btn:hover,.contact-box .btn:hover,.footer .btn:hover,
+.chat-fab:hover,.to-top:hover,.wa-fab:hover{
+  transform:translate(-2px,-6px) rotateX(4deg) rotateY(-3deg);
+  box-shadow:var(--depth3d-lg)!important;
+}
+.btn:active,.btn.btn-primary:active,.btn.btn-dark:active,.btn.btn-ghost:active,
+.btn.btn-gold:active{
+  transform:translate(0,3px);
+  box-shadow:0 1px 0 rgba(17,17,17,.2),0 3px 8px rgba(17,17,17,.18)!important;
+}
+.card.dark,.pkg-partner,.cta-band,.contact-box,.stats .stat{
+  box-shadow:0 3px 0 rgba(0,0,0,.45),0 6px 0 rgba(0,0,0,.30),0 20px 44px rgba(0,0,0,.40)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .card:hover,.card.dark:hover,.card.sm:hover,.pkg-card:hover,.pkg-partner:hover,
+  .svc-card:hover,.step:hover,.proj-cover:hover,.btn:hover,.btn.btn-primary:hover,
+  .btn.btn-dark:hover,.btn.btn-ghost:hover,.btn.btn-gold:hover,.tag:hover,
+  .card .tag:hover,.float:hover,.pkg-num:hover{transform:none!important}
+}
+
+/* Project images fill the whole card width */
+.card.sm{overflow:hidden}
+.card.sm .proj-cover{
+  width:calc(100% + 44px);
+  margin:-22px -22px 14px;
+  height:170px;
+  border-radius:0;
+  background:var(--gray-soft);
+}
+.card.sm .proj-cover img{width:100%;height:100%;object-fit:cover;object-position:center top}
