@@ -895,3 +895,24 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}
   box-shadow:none!important;
   transform:none!important;
 }
+
+
+/* Gentle, subtle 3D hover — small lift instead of a large tilt */
+:root{--depth3d-soft:0 2px 0 rgba(17,17,17,.22),0 4px 0 rgba(17,17,17,.17),0 6px 0 rgba(17,17,17,.12),0 16px 30px rgba(17,17,17,.18)}
+.card:hover,.card.dark:hover,.card.sm:hover,.pkg-card:hover,.pkg-partner:hover,
+.pkg-bottom:hover,.svc-card:hover,.step:hover,.problem-card:hover,.use-list li:hover,
+.stat:hover,.benefit:hover,.kpi:hover,.photo-frame:hover,.about-photo:hover,
+.tag:hover,.card .tag:hover,.float:hover,.pkg-num:hover,
+.btn:hover,.btn.btn-primary:hover,.btn.btn-dark:hover,.btn.btn-ghost:hover,
+.btn.btn-gold:hover,.cta-band .btn:hover,.contact-box .btn:hover,.footer .btn:hover,
+.chat-fab:hover,.to-top:hover,.wa-fab:hover{
+  transform:translate(-1px,-3px) rotateX(1.5deg) rotateY(-1deg)!important;
+  box-shadow:var(--depth3d-soft)!important;
+}
+.pkg-card:hover .pkg-num{transform:translateZ(10px) rotate(-3deg)!important}
+@media(prefers-reduced-motion:reduce){
+  .card:hover,.card.dark:hover,.card.sm:hover,.pkg-card:hover,.pkg-partner:hover,
+  .svc-card:hover,.step:hover,.tag:hover,.card .tag:hover,.float:hover,.pkg-num:hover,
+  .btn:hover,.btn.btn-primary:hover,.btn.btn-dark:hover,.btn.btn-ghost:hover,
+  .btn.btn-gold:hover{transform:none!important}
+}
