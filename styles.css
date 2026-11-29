@@ -790,3 +790,42 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}
 .pkg-grid--preview a.pkg-card{display:block}
 .pkg-grid--preview a.pkg-card .link{margin-top:14px}
 .svc-grid .card h3{color:var(--gold-deep)}
+
+
+/* ===== Shadow-only depth — no black outlines anywhere ===== */
+:root{--soft-depth:0 10px 26px rgba(17,17,17,.10),0 2px 6px rgba(17,17,17,.06);--soft-depth-lg:0 18px 38px rgba(17,17,17,.15),0 4px 10px rgba(17,17,17,.08)}
+.card,.card.dark,.card.sm,.pkg-card,.pkg-card--sm,.pkg-partner,.pkg-bottom,
+.svc-card,.step,.problem-card,.use-list li,.faq-item,.form-card,.course-box,
+.course-card,.stat,.proj-cover,.proj-gallery img,.proj-cover.contain img,
+.benefit,.kpi,.photo-frame,.about-photo,.cta-band,.contact-box,.chat-box,
+.booking-success,.section-label,.section-label.gold,.badge,.pill,.tag,.card .tag,
+.tags span,.avatars span,.socials a,.chip,.chat-opt,.radio-opt,.ai-wa,.ai-clear,
+.ai-pop-x,.ai-tip,.course-player,.float,.pkg-num,.check,.pkg-features li::before,
+.play,.btn,.btn.btn-primary,.btn.btn-dark,.btn.btn-ghost,.btn.btn-gold,
+.chat-fab,.to-top,.wa-fab,.form-card input,.form-card select,.form-card textarea,
+.ai-input input,.chat-input input,.fs-step-dot,.nav-inner,.menu-btn,.drawer-close,
+.dropdown-menu,.pkg-grid--preview a.pkg-card{
+  border:0!important;
+  outline:0!important;
+  box-shadow:var(--soft-depth)!important;
+}
+.card:hover,.card.dark:hover,.card.sm:hover,.pkg-card:hover,.pkg-partner:hover,
+.pkg-bottom:hover,.svc-card:hover,.step:hover,.problem-card:hover,.use-list li:hover,
+.faq-item:hover,.form-card:hover,.course-box:hover,.stat:hover,.proj-cover:hover,
+.proj-gallery img:hover,.benefit:hover,.kpi:hover,.photo-frame:hover,.about-photo:hover,
+.btn:hover,.btn.btn-primary:hover,.btn.btn-dark:hover,.btn.btn-ghost:hover,
+.btn.btn-gold:hover,.cta-band .btn:hover,.contact-box .btn:hover,.footer .btn:hover,
+.chat-fab:hover,.to-top:hover,.wa-fab:hover,.chip:hover,.chat-opt:hover,
+.radio-opt:hover,.socials a:hover,.avatars span:hover,.tag:hover,.card .tag:hover,
+.pill:hover,.breadcrumb:hover,.section-label:hover,.ai-wa:hover,.pkg-num:hover,
+.nav-links a:hover,.float:hover,.fs-step-dot:hover,.pkg-card:hover .pkg-num{
+  border:0!important;
+  box-shadow:var(--soft-depth-lg)!important;
+}
+.card.dark,.pkg-partner,.cta-band,.contact-box,.stats .stat,.course-card{
+  box-shadow:0 14px 34px rgba(0,0,0,.28)!important;
+}
+.form-card input:focus,.form-card select:focus,.form-card textarea:focus,
+.ai-input input:focus,.chat-input input:focus{
+  box-shadow:0 0 0 3px rgba(233,180,76,.28),0 2px 8px rgba(17,17,17,.08)!important;
+}
