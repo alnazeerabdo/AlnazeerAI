@@ -1113,3 +1113,10 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}
   .tech-main .tech-orbit,.tech-main .tech-orbit::before,.tech-main .tech-node,
   .tech-main .tech-core,.tech-main .tech-float{animation:none!important}
 }
+
+
+/* Center identity card sits above the orbit; visual is desktop-only */
+.tech-main .tech-visual{display:flex;flex-direction:column;align-items:center;gap:24px;min-height:0}
+.tech-main .tech-core{animation:none!important;position:relative;z-index:3;width:235px;height:auto;min-height:120px;padding:18px}
+.tech-main .tech-orbit{width:300px;height:300px}
+@media(max-width:960px){.tech-main .tech-visual{display:none!important}}
