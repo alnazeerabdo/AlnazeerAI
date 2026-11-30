@@ -1549,3 +1549,160 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}
 
 /* Project detail splits keep their natural heights instead of stretching */
 .modern-page .container.split{align-items:start!important}
+
+/* Smart employee — compact premium screenshot showcase */
+.modern-page .smart-showcase{padding:64px 0 72px!important}
+.modern-page .smart-showcase .section-sub{margin-bottom:26px!important}
+.modern-page .smart-group{margin-top:38px}
+.modern-page .smart-group + .smart-group{
+  margin-top:42px;
+  padding-top:38px;
+  border-top:1px solid rgba(17,17,17,.10);
+}
+.modern-page .smart-group-head{
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+  margin-bottom:18px;
+}
+.modern-page .smart-num{
+  flex:0 0 46px;
+  width:46px;
+  height:46px;
+  border-radius:14px;
+  background:var(--gold);
+  color:var(--black);
+  display:grid;
+  place-items:center;
+  font-weight:700;
+  font-size:15px;
+  box-shadow:0 2px 0 rgba(17,17,17,.16),0 8px 16px rgba(17,17,17,.10);
+}
+.modern-page .smart-group h3{
+  margin:0 0 6px;
+  font-size:22px;
+  line-height:1.45;
+  color:var(--black);
+}
+.modern-page .smart-group-head p{
+  margin:0;
+  max-width:820px;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.8;
+}
+.modern-page .smart-shots{display:grid;gap:16px}
+.modern-page .smart-shots.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.modern-page .smart-shots.feature{grid-template-columns:minmax(0,1.5fr) minmax(260px,.72fr);align-items:stretch}
+.modern-page .smart-shot{
+  margin:0;
+  background:#fff;
+  border:1.5px solid rgba(17,17,17,.32)!important;
+  border-radius:20px!important;
+  padding:10px;
+  box-shadow:0 2px 0 rgba(17,17,17,.10),0 14px 28px rgba(17,17,17,.10)!important;
+  overflow:hidden;
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease)!important;
+}
+.modern-page .smart-shot:hover{
+  transform:translateY(-4px)!important;
+  border-color:rgba(17,17,17,.48)!important;
+  box-shadow:0 3px 0 rgba(17,17,17,.12),0 20px 36px rgba(17,17,17,.15)!important;
+}
+.modern-page .shot-frame{
+  position:relative;
+  display:block;
+  border-radius:12px;
+  overflow:hidden;
+  background:#F6F7F9;
+}
+.modern-page .shot-frame::after{
+  content:"عرض بحجم كامل";
+  position:absolute;
+  inset-inline-end:10px;
+  bottom:10px;
+  background:rgba(17,17,17,.82);
+  color:#fff;
+  font-size:11px;
+  font-weight:600;
+  padding:5px 11px;
+  border-radius:var(--pill);
+  opacity:0;
+  transform:translateY(4px);
+  transition:opacity .3s var(--ease),transform .3s var(--ease);
+  pointer-events:none;
+}
+.modern-page .smart-shot:hover .shot-frame::after{opacity:1;transform:none}
+.modern-page .shot-frame img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:1888 / 843;
+  object-fit:contain;
+  border-radius:12px;
+  background:#F6F7F9;
+}
+.modern-page .smart-shot figcaption{padding:12px 8px 4px}
+.modern-page .smart-shot figcaption strong{
+  display:block;
+  font-size:15px;
+  line-height:1.5;
+  margin-bottom:4px;
+  color:var(--black);
+}
+.modern-page .smart-shot figcaption span{
+  display:block;
+  font-size:13px;
+  line-height:1.7;
+  color:var(--muted);
+}
+.modern-page .smart-note{
+  border-radius:20px;
+  padding:26px;
+  background:radial-gradient(500px 220px at 85% 0%,rgba(233,180,76,.18),transparent 60%),linear-gradient(160deg,#1C1C1E,#0D0D0F);
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  box-shadow:0 3px 0 rgba(0,0,0,.35),0 8px 0 rgba(0,0,0,.18),0 22px 42px rgba(0,0,0,.28)!important;
+}
+.modern-page .smart-note h4{
+  margin:0 0 14px;
+  font-size:18px;
+  color:var(--gold);
+}
+.modern-page .smart-note ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:11px;
+}
+.modern-page .smart-note li{
+  position:relative;
+  padding-inline-start:22px;
+  font-size:14px;
+  line-height:1.7;
+  color:#E6E8EC;
+}
+.modern-page .smart-note li::before{
+  content:"✓";
+  position:absolute;
+  inset-inline-start:0;
+  top:0;
+  color:var(--gold);
+  font-weight:700;
+}
+@media(max-width:960px){
+  .modern-page .smart-shots.feature{grid-template-columns:1fr}
+  .modern-page .smart-note{min-height:0}
+}
+@media(max-width:600px){
+  .modern-page .smart-showcase{padding:52px 0 56px!important}
+  .modern-page .smart-group-head{gap:12px}
+  .modern-page .smart-num{flex-basis:40px;width:40px;height:40px;border-radius:12px}
+  .modern-page .smart-group h3{font-size:19px}
+  .modern-page .smart-shots.two{grid-template-columns:1fr}
+  .modern-page .smart-shot{padding:8px}
+  .modern-page .smart-shot figcaption{padding:10px 6px 2px}
+}
