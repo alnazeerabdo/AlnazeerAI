@@ -1148,3 +1148,19 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}
   .modern-page .page-hero{padding:56px 0 70px!important;border-radius:0 0 26px 26px}
   .modern-page .hero-ctas{justify-content:center}
 }
+
+
+/* Full modern design system — shared by all modern and technical-partner pages */
+.modern-page,.tech-page{background:#fff}
+.modern-page .nav,.tech-page .nav{background:transparent!important;margin:10px 10px 0!important;padding:0!important}
+.modern-page .page-hero,.tech-page .tech-hero{overflow:visible}
+.modern-page .page-hero::after,.tech-page .tech-hero::after{content:"";position:absolute;top:-80px;inset-inline:0;height:80px;background:#111114;pointer-events:none}
+.modern-page .section-title,.tech-page .section-title{font-size:clamp(26px,3.8vw,40px);line-height:1.4;letter-spacing:-.02em}
+.modern-page .section-sub,.tech-page .section-sub{font-size:16px}
+.modern-page .use-list li,.tech-page .use-list li{background:linear-gradient(160deg,#fff,#FAFBFD);border:1.5px solid rgba(17,17,17,.28)!important;border-radius:18px;padding:16px 18px;box-shadow:0 8px 20px rgba(17,17,17,.06);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.modern-page .use-list li:hover,.tech-page .use-list li:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(17,17,17,.12)}
+.modern-page .svc-grid .card,.modern-page .cards-3 .card,.tech-page .svc-grid .card,.tech-page .cards-3 .card{border-radius:22px;background:linear-gradient(160deg,#fff,#FAFBFD);box-shadow:0 10px 26px rgba(17,17,17,.09)}
+.modern-page .step,.tech-page .step{border-radius:20px;background:linear-gradient(160deg,#fff,#FAFBFD);box-shadow:0 10px 24px rgba(17,17,17,.08)}
+.modern-page .problem-card,.tech-page .problem-card{background:linear-gradient(160deg,#FFF9EC,#FFF4DF);border-radius:22px}
+.modern-page .cta-band,.tech-page .cta-band{border-radius:28px;background:radial-gradient(700px 260px at 85% 0,rgba(233,180,76,.18),transparent 60%),linear-gradient(160deg,#111114,#1C1C1E)}
+.modern-page .form-card,.tech-page .form-card{border-radius:24px;box-shadow:0 16px 36px rgba(17,17,17,.10)}
