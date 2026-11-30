@@ -79,10 +79,20 @@
   // Active nav
   try {
     var path = (location.pathname.split('/').pop() || 'index').replace(/\.html$/i, '') || 'index';
-    document.querySelectorAll('.nav-links a').forEach(function (a) {
+    var navAnchors = document.querySelectorAll('.nav-links a');
+    navAnchors.forEach(function (a) { a.classList.remove('active'); });
+    var activePath = path.indexOf('project-') === 0 ? 'projects' : path;
+    navAnchors.forEach(function (a) {
+      if (a.classList.contains('drop-toggle')) return;
       var href = (a.getAttribute('href') || '').split(/[?#]/)[0].replace(/^\.\//, '').replace(/\.html$/i, '');
       if (href === '' || href === '/') href = 'index';
-      if (href === path) a.classList.add('active');
+      if (href === activePath) a.classList.add('active');
+    });
+    document.querySelectorAll('.nav-links .dropdown').forEach(function (drop) {
+      if (drop.querySelector('.dropdown-menu a.active')) {
+        var toggle = drop.querySelector('.drop-toggle');
+        if (toggle) toggle.classList.add('active');
+      }
     });
   } catch (e) {}
 

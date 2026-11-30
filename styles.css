@@ -1538,3 +1538,14 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}
   .modern-page .split > .problem-card + .card,
   .modern-page .split > .problem-card + div.reveal:not(.problem-card){padding:24px!important}
 }
+
+/* Active nav: one clear gold underline, including the services dropdown */
+.nav-links .drop-toggle.active::after,
+.modern-page .nav-links a.active::after,
+.tech-page .nav-links a.active::after{transform:scaleX(1)!important}
+
+/* Balance odd use-lists by giving the final tile the full row */
+.modern-page .use-list > li:last-child:nth-child(odd){grid-column:1/-1}
+
+/* Project detail splits keep their natural heights instead of stretching */
+.modern-page .container.split{align-items:start!important}
