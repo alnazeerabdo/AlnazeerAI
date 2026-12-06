@@ -1809,14 +1809,6 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}
   font-weight:700;
   margin:0 0 14px;
 }
-#services .pkg-grid--preview .pkg-tagline::before{
-  content:"";
-  width:20px;
-  height:2px;
-  flex:none;
-  border-radius:2px;
-  background:var(--gold);
-}
 #services .pkg-grid--preview .pkg-desc{
   color:var(--muted);
   font-size:14.5px;
