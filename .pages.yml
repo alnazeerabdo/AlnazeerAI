@@ -76,6 +76,10 @@ content:
       - name: image
         label: صورة الغلاف
         type: image
+        options:
+          media: blog-images
+          maxsize: 800KB
+          extensions: [jpg, jpeg, png, webp, avif]
         description: 'اختيارية. استخدم صورة أفقية 1200×630 أو 1600×900. إن تركتها فارغة سيظهر غلاف بتصميم الموقع.'
 
       - name: image_alt
