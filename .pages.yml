@@ -1,0 +1,118 @@
+# ============================================================
+#  إعدادات Pages CMS
+#  اذهب إلى https://app.pagescms.org واربط مستودع GitHub
+#  ستظهر لك مجموعة "المقالات" لإضافة وتعديل مقالات المدونة.
+# ============================================================
+
+media:
+  - name: blog-images
+    label: صور المدونة
+    icon: Image01
+    input: images/blog
+    output: /images/blog
+    categories: [image]
+    rename: safe
+
+content:
+  - name: posts
+    label: المقالات
+    icon: News01
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{fields.slug}.md'
+    create:
+      label: مقال جديد
+    view:
+      fields: [title, date, category]
+    fields:
+      - name: title
+        label: عنوان المقال
+        type: string
+        required: true
+        options:
+          maxlength: 90
+        description: 'اكتب عنواناً واضحاً يحتوي الكلمة المفتاحية. مثال: وكلاء الذكاء الاصطناعي للشركات الصغيرة.'
+
+      - name: seo_title
+        label: عنوان محرك البحث (اختياري)
+        type: string
+        description: 'العنوان الذي يظهر في نتائج البحث. اتركه فارغاً لاستخدام عنوان المقال مع اسم المدونة. اجعله أقل من 60 حرفاً إن أمكن.'
+
+      - name: slug
+        label: الرابط بالإنجليزية (Slug)
+        type: string
+        required: true
+        pattern:
+          regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+          message: 'استخدم أحرفاً إنجليزية صغيرة وأرقاماً وشرطات فقط، مثل: ai-agents-for-small-business'
+        description: 'هذا هو الجزء الأخير من رابط المقال: alnazeer.me/blog/الرابط-هنا/'
+
+      - name: description
+        label: وصف المقال
+        type: text
+        required: true
+        description: 'جملة أو جملتان تظهر في نتائج البحث وملخصات الذكاء الاصطناعي. يُفضّل بين 120 و160 حرفاً.'
+
+      - name: date
+        label: تاريخ النشر
+        type: date
+        required: true
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm"
+
+      - name: category
+        label: التصنيف
+        type: string
+        default: الذكاء الاصطناعي
+        description: 'تصنيف واحد رئيسي، مثل: الذكاء الاصطناعي، الأتمتة، تطوير المواقع، إدارة الأعمال.'
+
+      - name: tags
+        label: الوسوم
+        type: string
+        list: true
+        description: 'وسوم قصيرة تساعد على تنظيم المقال، مثل: وكلاء الذكاء الاصطناعي، خدمة العملاء.'
+
+      - name: image
+        label: صورة الغلاف
+        type: image
+        description: 'اختيارية. استخدم صورة أفقية 1200×630 أو 1600×900. إن تركتها فارغة سيظهر غلاف بتصميم الموقع.'
+
+      - name: image_alt
+        label: وصف صورة الغلاف
+        type: string
+        description: 'وصف قصير للصورة لمحركات البحث وقارئات الشاشة. اتركه فارغاً لاستخدام عنوان المقال.'
+
+      - name: key_takeaways
+        label: أهم النقاط
+        type: string
+        list: true
+        description: 'ثلاث إلى خمس نقاط سريعة يقرأها الزائر قبل المقال. تظهر في صندوق مخصص.'
+
+      - name: faq
+        label: الأسئلة الشائعة
+        type: object
+        description: 'أسئلة وأجوبة حقيقية. تُضاف تلقائياً إلى بيانات FAQPage المنظمة لمحركات البحث.'
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {q}'
+        fields:
+          - name: q
+            label: السؤال
+            type: string
+            required: true
+          - name: a
+            label: الجواب
+            type: text
+            required: true
+
+      - name: body
+        label: محتوى المقال
+        type: rich-text
+        required: true
+        description: 'اكتب المقال بصيغة Markdown. استخدم ## للعناوين الفرعية، و- للقوائم، و**نص** للتأكيد.'
+
+settings:
+  content:
+    merge: true

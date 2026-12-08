@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Root prefix for injected assets/links: "/" when hosted, "" when previewing locally.
+  var ROOT = location.protocol === 'file:' ? '' : '/';
 
   /* ====== CONFIG: ضع رابط نموذج Google هنا ======
      1. أنشئ Google Form بنفس الحقول
@@ -36,7 +38,11 @@
       if (/\.(?:html?|css|js|json|xml|txt|png|jpe?g|webp|gif|svg|ico|pdf)$/i.test(url)) return;
       if (url === './' || url === '.' || url === '') url = 'index.html';
       else if (url.indexOf('./') === 0) url = url.slice(2) || 'index.html';
-      else if (url.charAt(0) === '/') return;
+      else if (url.charAt(0) === '/') {
+        // Local preview of the Jekyll blog index.
+        if (url === '/blog' || url === '/blog/') url = 'blog.html';
+        else return;
+      }
       if (url.indexOf('.html') === -1) url += '.html';
       e.preventDefault();
       location.href = url + tail;
@@ -78,14 +84,17 @@
 
   // Active nav
   try {
-    var path = (location.pathname.split('/').pop() || 'index').replace(/\.html$/i, '') || 'index';
+    var pathname = location.pathname.replace(/\/+$/, '');
+    var isBlog = /\/blog(?:\/|$)/.test(pathname);
+    var path = (pathname.split('/').pop() || 'index').replace(/\.html$/i, '') || 'index';
     var navAnchors = document.querySelectorAll('.nav-links a');
     navAnchors.forEach(function (a) { a.classList.remove('active'); });
-    var activePath = path.indexOf('project-') === 0 ? 'projects' : path;
+    var activePath = isBlog ? 'blog' : (path.indexOf('project-') === 0 ? 'projects' : path);
     navAnchors.forEach(function (a) {
       if (a.classList.contains('drop-toggle')) return;
-      var href = (a.getAttribute('href') || '').split(/[?#]/)[0].replace(/^\.\//, '').replace(/\.html$/i, '');
-      if (href === '' || href === '/') href = 'index';
+      var href = (a.getAttribute('href') || '').split(/[?#]/)[0];
+      href = href.replace(/^\.\//, '').replace(/^\//, '').replace(/\/+$/, '').replace(/\.html$/i, '');
+      if (href === '') href = 'index';
       if (href === activePath) a.classList.add('active');
     });
     document.querySelectorAll('.nav-links .dropdown').forEach(function (drop) {
@@ -265,7 +274,7 @@
     document.body.appendChild(ov);
     var dh = document.createElement('div');
     dh.className = 'drawer-head';
-    dh.innerHTML = '<img src="images/alnazeerlogo.png" alt="النذير">';
+    dh.innerHTML = '<img src="' + ROOT + 'images/alnazeerlogo.png" alt="النذير">';
     var dc = document.createElement('button');
     dc.className = 'drawer-close';
     dc.setAttribute('aria-label', 'إغلاق القائمة');
@@ -274,7 +283,7 @@
     navLinks.prepend(dh);
     var dcta = document.createElement('div');
     dcta.className = 'drawer-cta';
-    dcta.innerHTML = '<a href="contact" class="btn btn-primary">اتصل بي</a>';
+    dcta.innerHTML = '<a href="' + ROOT + 'contact" class="btn btn-primary">اتصل بي</a>';
     navLinks.appendChild(dcta);
     function sync() {
       var open = navLinks.classList.contains('open');
@@ -754,7 +763,7 @@
       add('bot', 'أهلاً بك، أنا مساعد الذكاء الاصطناعي الخاص بالنذير، يمكنني مساعدتك في معرفة الخدمات الأربع، الحضور الرقمي، الشريك التقني، الموظف الذكي وإدارة أعمالك، وكيفية التواصل معي.');
     }
     function offline() {
-      add('bot', 'المساعد الذكي سيعمل هنا قريباً. الآن يمكنك <a href="contact">إرسال طلبك</a> أو مراسلتي واتساب من الزر أعلى المحادثة.');
+      add('bot', 'المساعد الذكي سيعمل هنا قريباً. الآن يمكنك <a href="' + ROOT + 'contact">إرسال طلبك</a> أو مراسلتي واتساب من الزر أعلى المحادثة.');
     }
     /* لا كابتشا، الحماية عبر حدود KV + فلتر حقن + قفل النطاق في الخادم. */
     function send(q) {
@@ -884,4 +893,76 @@
       lingerTimer = setTimeout(hideTip, TIP_LINGER);
     }, TIP_SHOW_AFTER);
   })();
+})();
+
+/* ===== Blog enhancements: FAQ, table of contents, copy link ===== */
+(function () {
+  'use strict';
+
+  // FAQ accordion
+  document.querySelectorAll('.post-faq .faq-item').forEach(function (item) {
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    if (!q || !a) return;
+    q.addEventListener('click', function () {
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.style.maxHeight = open ? a.scrollHeight + 'px' : '';
+    });
+  });
+
+  // Table of contents, built from the article's H2 headings.
+  var tocNav = document.getElementById('postTocNav');
+  var toc = document.getElementById('postToc');
+  var prose = document.querySelector('.prose');
+  if (tocNav && toc && prose) {
+    var headings = Array.prototype.slice.call(prose.querySelectorAll('h2'));
+    if (headings.length >= 2) {
+      headings.forEach(function (h, i) {
+        if (!h.id) h.id = 'section-' + (i + 1);
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.setAttribute('href', '#' + h.id);
+        a.setAttribute('data-target', '#' + h.id);
+        a.textContent = h.textContent;
+        li.appendChild(a);
+        toc.appendChild(li);
+      });
+      tocNav.hidden = false;
+      var links = Array.prototype.slice.call(toc.querySelectorAll('a'));
+      if ('IntersectionObserver' in window) {
+        var spy = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            links.forEach(function (l) {
+              l.classList.toggle('active', l.getAttribute('data-target') === '#' + en.target.id);
+            });
+          });
+        }, { rootMargin: '-100px 0px -70% 0px', threshold: 0 });
+        headings.forEach(function (h) { spy.observe(h); });
+      }
+    }
+  }
+
+  // Copy article link
+  document.querySelectorAll('.share-copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var url = btn.getAttribute('data-copy-url') || location.href;
+      function done() {
+        var old = btn.textContent;
+        btn.textContent = 'تم النسخ';
+        setTimeout(function () { btn.textContent = old; }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, function () {});
+      } else {
+        var input = document.createElement('input');
+        input.value = url;
+        document.body.appendChild(input);
+        input.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(input);
+      }
+    });
+  });
 })();

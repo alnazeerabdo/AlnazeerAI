@@ -1,0 +1,158 @@
+---
+layout: default
+---
+<main>
+  <article class="post">
+    <header class="post-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسار التصفح">
+          <a href="{{ '/' | relative_url }}">الرئيسية</a>
+          <span aria-hidden="true">/</span>
+          <a href="{{ '/blog/' | relative_url }}">المدونة</a>
+          {% if page.category and page.category != '' %}
+          <span aria-hidden="true">/</span>
+          <span>{{ page.category }}</span>
+          {% endif %}
+        </nav>
+
+        {% if page.category and page.category != '' %}<span class="tag">{{ page.category }}</span>{% endif %}
+        <h1>{{ page.title }}</h1>
+        {% if page.description and page.description != '' %}<p class="post-deck">{{ page.description }}</p>{% endif %}
+
+        <div class="post-meta">
+          <span class="post-author">
+            <img src="{{ '/images/alnazeer-portrait.jpg' | relative_url }}" alt="النذير عبدالمنعم" width="36" height="36" loading="lazy">
+            النذير عبدالمنعم
+          </span>
+          <span class="dot-sep" aria-hidden="true">•</span>
+          <time datetime="{{ page.date | date_to_xmlschema }}">{% include date-ar.html date=page.date %}</time>
+          <span class="dot-sep" aria-hidden="true">•</span>
+          <span>{% include reading-time.html content=content %}</span>
+        </div>
+
+        {% if page.tags and page.tags.size > 0 %}
+        <div class="post-tags" aria-label="وسوم المقال">
+          {% for tag in page.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </header>
+
+    {% if page.image and page.image != '' %}
+    <div class="container post-cover-wrap">
+      <figure class="post-cover">
+        <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}" width="1200" height="630" fetchpriority="high">
+      </figure>
+    </div>
+    {% endif %}
+
+    <div class="container post-layout">
+      <div class="post-main">
+        {% if page.key_takeaways and page.key_takeaways.size > 0 %}
+        <aside class="key-takeaways" aria-labelledby="takeawaysTitle">
+          <h2 id="takeawaysTitle">أهم النقاط في هذا المقال</h2>
+          <ul>
+            {% for item in page.key_takeaways %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+        </aside>
+        {% endif %}
+
+        <div class="prose">
+          {{ content }}
+        </div>
+
+        {% if page.faq and page.faq.size > 0 %}
+        <section class="post-faq" aria-labelledby="faqTitle">
+          <h2 id="faqTitle">أسئلة شائعة</h2>
+          {% for item in page.faq %}
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">{{ item.q }}<span class="plus" aria-hidden="true">+</span></button>
+            <div class="faq-a"><p>{{ item.a }}</p></div>
+          </div>
+          {% endfor %}
+        </section>
+        {% endif %}
+
+        <div class="post-share" aria-label="مشاركة المقال">
+          <span>شارك المقال:</span>
+          {% assign share_url = page.url | absolute_url | url_encode %}
+          {% assign share_title = page.title | url_encode %}
+          <a href="https://wa.me/?text={{ share_title }}%20{{ share_url }}" target="_blank" rel="noopener">واتساب</a>
+          <a href="https://twitter.com/intent/tweet?text={{ share_title }}&url={{ share_url }}" target="_blank" rel="noopener">X</a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}" target="_blank" rel="noopener">LinkedIn</a>
+          <button class="share-copy" type="button" data-copy-url="{{ page.url | absolute_url }}">نسخ الرابط</button>
+        </div>
+
+        <aside class="author-box" aria-label="عن الكاتب">
+          <img src="{{ '/images/alnazeer-portrait.jpg' | relative_url }}" alt="النذير عبدالمنعم" width="96" height="96" loading="lazy">
+          <div>
+            <span class="section-label">عن الكاتب</span>
+            <h2>النذير عبدالمنعم</h2>
+            <p>مهندس ذكاء اصطناعي ومطوّر برمجيات. أساعد أصحاب الأعمال في العالم العربي على بناء حضور رقمي وأنظمة ذكية وأتمتة عملية، من الفكرة حتى التسليم.</p>
+            <div class="socials">
+              <a href="https://twitter.com/AlnazeerAbdo" target="_blank" rel="noopener" aria-label="X">X</a>
+              <a href="https://www.linkedin.com/in/alnazeerabdo" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+              <a href="https://wa.me/249117148664" target="_blank" rel="noopener" aria-label="واتساب">واتساب</a>
+            </div>
+          </div>
+        </aside>
+
+        {% assign related = "" | split: "" %}
+        {% if page.category and page.category != '' %}
+          {% assign related = site.posts | where: "category", page.category | where_exp: "p", "p.url != page.url" %}
+        {% endif %}
+        {% if related.size == 0 %}
+          {% assign related = site.posts | where_exp: "p", "p.url != page.url" %}
+        {% endif %}
+        {% if related.size > 0 %}
+        <section class="related-posts" aria-labelledby="relatedTitle">
+          <h2 id="relatedTitle">مقالات ذات صلة</h2>
+          <div class="related-grid">
+            {% for post in related limit:2 %}
+              {% include post-card.html post=post %}
+            {% endfor %}
+          </div>
+        </section>
+        {% endif %}
+
+        <nav class="post-nav" aria-label="التنقل بين المقالات">
+          {% if page.previous %}
+          <a class="post-nav-link" href="{{ page.previous.url | relative_url }}">
+            <span>المقال السابق</span>
+            <strong>{{ page.previous.title }}</strong>
+          </a>
+          {% endif %}
+          {% if page.next %}
+          <a class="post-nav-link" href="{{ page.next.url | relative_url }}">
+            <span>المقال التالي</span>
+            <strong>{{ page.next.title }}</strong>
+          </a>
+          {% endif %}
+        </nav>
+      </div>
+
+      <aside class="post-aside">
+        <nav class="post-toc" id="postTocNav" aria-label="محتويات المقال" hidden>
+          <h2>محتويات المقال</h2>
+          <ol id="postToc"></ol>
+        </nav>
+        <div class="post-aside-cta">
+          <span class="tag">هل تحتاج مساعدة؟</span>
+          <h2>حوّل الفكرة إلى نظام يعمل</h2>
+          <p>أبني وكلاء ذكاء اصطناعي وأنظمة أعمال مخصصة، من الفكرة حتى التشغيل.</p>
+          <a href="{{ '/contact' | relative_url }}" class="btn btn-primary btn-sm">تواصل معي</a>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="cta-band">
+        <h2>جاهز تطبّق هذا في <span>عملك؟</span></h2>
+        <p>ابدأ بجلسة مجانية نحدد فيها أول عملية يمكن أتمتتها، وما تحتاجه فعلاً قبل أي استثمار.</p>
+        <a href="{{ '/contact' | relative_url }}" class="btn btn-gold">احجز جلسة مجانية</a>
+      </div>
+    </div>
+  </section>
+</main>

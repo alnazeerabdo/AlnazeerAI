@@ -1,0 +1,23 @@
+{% assign post = include.post %}
+<article class="blog-card{% if include.featured %} blog-card--featured{% endif %}">
+  <a class="blog-card-link" href="{{ post.url | relative_url }}">
+    <div class="blog-cover{% unless post.image and post.image != '' %} blog-cover--fallback{% endunless %}">
+      {% if post.image and post.image != '' %}
+        <img src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: post.title | escape }}" loading="lazy" width="800" height="450">
+      {% else %}
+        <span class="blog-cover-mark" aria-hidden="true">✦</span>
+      {% endif %}
+      <span class="blog-cat">{{ post.category | default: "مقالات" }}</span>
+    </div>
+    <div class="blog-card-body">
+      <div class="blog-meta">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{% include date-ar.html date=post.date %}</time>
+        <span class="dot-sep" aria-hidden="true">•</span>
+        <span>{% include reading-time.html content=post.content %}</span>
+      </div>
+      <h2>{{ post.title }}</h2>
+      <p>{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 170 }}</p>
+      <span class="blog-more">اقرأ المقال <span aria-hidden="true">←</span></span>
+    </div>
+  </a>
+</article>

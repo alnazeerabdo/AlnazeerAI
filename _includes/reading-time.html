@@ -1,0 +1,11 @@
+{%- assign words = include.content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 180 | plus: 1 | round: 0 -%}
+{%- if minutes == 1 -%}
+دقيقة واحدة
+{%- elsif minutes == 2 -%}
+دقيقتان
+{%- elsif minutes <= 10 -%}
+{{ minutes }} دقائق
+{%- else -%}
+{{ minutes }} دقيقة
+{%- endif -%}

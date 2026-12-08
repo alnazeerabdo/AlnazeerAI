@@ -1,0 +1,24 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "@id": "{{ '/blog/' | absolute_url }}#blog",
+  "url": "{{ '/blog/' | absolute_url }}",
+  "name": "مدونة النذير",
+  "description": {{ page.description | default: site.description | jsonify }},
+  "inLanguage": "ar",
+  "publisher": { "@id": "{{ site.url }}/#person" },
+  "isPartOf": { "@id": "{{ site.url }}/#website" },
+  "blogPost": [
+    {% for post in site.posts limit:10 %}
+    {
+      "@type": "BlogPosting",
+      "headline": {{ post.title | jsonify }},
+      "url": "{{ post.url | absolute_url }}",
+      "datePublished": "{{ post.date | date_to_xmlschema }}",
+      "description": {{ post.description | default: post.excerpt | strip_html | normalize_whitespace | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>

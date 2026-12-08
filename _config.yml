@@ -1,0 +1,49 @@
+# ============================================================
+#  إعدادات Jekyll لموقع النذير
+#  GitHub Pages يبني هذا الملف تلقائياً عند كل push إلى main
+# ============================================================
+
+title: "النذير | مهندس ذكاء اصطناعي ومطوّر برمجيات"
+description: "مقالات عملية وخدمات في الذكاء الاصطناعي، الأتمتة، تطوير المواقع والتطبيقات، وأنظمة إدارة الأعمال للشركات الصغيرة والمتوسطة في العالم العربي."
+
+url: "https://alnazeer.me"
+baseurl: ""
+
+lang: ar
+timezone: Asia/Riyadh
+encoding: utf-8
+
+# رابط المقال: /blog/english-slug/
+permalink: /blog/:slug/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+
+# لا نستخدم أي إضافات. كل الـ SEO/GEO مكتوب يدوياً في القوالب.
+plugins: []
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      author: "النذير عبدالمنعم"
+
+# ملفات ومجلدات لا يجب نشرها مع الموقع
+exclude:
+  - ARCHITECTURE.md
+  - architecture-diagrams.html
+  - BLOG.md
+  - new-post.ps1
+  - .pages.yml
+  - appscript
+  - worker
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor

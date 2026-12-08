@@ -3,6 +3,12 @@
 .dev.vars
 node_modules/
 
+# Jekyll local build
+_site/
+.jekyll-cache/
+.sass-cache/
+.jekyll-metadata
+
 # Environment / secrets
 .env
 .env.local

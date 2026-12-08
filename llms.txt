@@ -1,3 +1,6 @@
+---
+layout: null
+---
 # النذير، Alnazeer Abdo
 
 > مهندس ذكاء اصطناعي ومطوّر برمجيات يساعد أصحاب المشاريع والشركات في العالم العربي على بناء حضور رقمي وأنظمة ذكية وأتمتة أعمالهم، من الفكرة حتى التسليم. Software & AI engineer serving the Arab world: digital presence, technical partnership, custom AI employees and business systems.
@@ -17,6 +20,13 @@
 - [متجر سبكترا](https://alnazeer.me/project-spectrababy): متجر إلكتروني ثنائي اللغة
 - [رولفا](https://alnazeer.me/project-rulva): موقع مكتب محاماة بالعربية والإنجليزية
 - [كل المشاريع](https://alnazeer.me/projects)
+
+## المدونة، Blog
+- [مدونة النذير](https://alnazeer.me/blog/): مقالات عملية عن الذكاء الاصطناعي، وكلاء الذكاء الاصطناعي، الأتمتة، تطوير المواقع، وأنظمة إدارة الأعمال. Practical articles on AI agents, automation, software and business systems.
+- [خلاصة RSS](https://alnazeer.me/feed.xml): آخر المقالات بصيغة Atom.
+{% for post in site.posts %}
+- [{{ post.title }}]({{ post.url | absolute_url }}): {{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 220 }} ({{ post.date | date: "%Y-%m-%d" }})
+{% endfor %}
 
 ## تواصل، Contact
 - واتساب / WhatsApp: https://wa.me/249117148664

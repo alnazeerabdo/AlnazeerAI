@@ -1,0 +1,64 @@
+---
+layout: default
+---
+<main>
+  <section class="page-hero blog-hero">
+    <div class="container">
+      <span class="section-label gold">المدونة</span>
+      <h1>أفكار عملية <span class="highlight">للذكاء الاصطناعي</span> والأعمال</h1>
+      <p class="lead">{{ page.description | default: "مقالات عملية عن الذكاء الاصطناعي والأتمتة وبناء الأنظمة، مكتوبة لأصحاب الأعمال الذين يريدون نتائج قابلة للتطبيق." }}</p>
+      <div class="blog-stats" aria-label="معلومات المدونة">
+        <span><strong>{{ site.posts.size }}</strong> مقال منشور</span>
+        <span class="dot-sep" aria-hidden="true">•</span>
+        <span>تحديث مستمر</span>
+        <span class="dot-sep" aria-hidden="true">•</span>
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section blog-section">
+    <div class="container">
+      {% if site.posts.size > 0 %}
+        {% assign latest = site.posts.first %}
+        <div class="blog-featured-head">
+          <span class="section-label">أحدث مقال</span>
+          <a href="{{ '/feed.xml' | relative_url }}" class="blog-feed-link">تابع عبر RSS</a>
+        </div>
+        {% include post-card.html post=latest featured=true %}
+
+        {% if site.posts.size > 1 %}
+          <div class="blog-list-head">
+            <h2 class="title-start">كل المقالات</h2>
+            <p class="muted">اختر الموضوع الذي يهمك، وابدأ من حيث تحتاج.</p>
+          </div>
+          <div class="blog-grid">
+            {% for post in site.posts offset:1 %}
+              {% include post-card.html post=post %}
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% else %}
+        <div class="blog-empty">
+          <span class="section-label">قريباً</span>
+          <h2>أول مقال في الطريق</h2>
+          <p>أعمل على أول مقال عملي. في الأثناء، يمكنك استكشاف الخدمات أو التواصل معي لاقتراح موضوع.</p>
+          <div class="hero-cta" style="justify-content:center">
+            <a href="{{ '/contact' | relative_url }}" class="btn btn-primary">اقترح موضوعاً</a>
+            <a href="{{ '/' | relative_url }}#services" class="btn btn-ghost">استكشف الخدمات</a>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="cta-band">
+        <h2>عندك سؤال أو فكرة <span>تستحق التنفيذ؟</span></h2>
+        <p>ابدأ بجلسة مجانية نحدد فيها إن كان وكيل ذكاء اصطناعي أو نظام مخصص هو الحل المناسب لعملك.</p>
+        <a href="{{ '/contact' | relative_url }}" class="btn btn-gold">احجز جلسة مجانية</a>
+      </div>
+    </div>
+  </section>
+</main>
