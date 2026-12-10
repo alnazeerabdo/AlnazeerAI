@@ -2205,3 +2205,177 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}
   .blog-card,.blog-card:hover,.blog-card--featured:hover,.blog-card:hover .blog-cover img,
   .blog-card-link:hover .blog-more span,.post-nav-link:hover,.post-share a:hover,.share-copy:hover{transform:none!important}
 }
+
+/* ===== Project cards — shared home and portfolio treatment ===== */
+#projects .cards-3 .project-card,
+.modern-page .cards-3 .card.project-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  height:100%;
+  padding:0!important;
+  overflow:hidden!important;
+  background:#fff!important;
+  border:1px solid rgba(17,17,17,.09)!important;
+  border-radius:24px!important;
+  box-shadow:0 2px 4px rgba(17,17,17,.04),0 16px 34px -22px rgba(17,17,17,.28)!important;
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease)!important;
+}
+#projects .cards-3 .project-card:hover,
+.modern-page .cards-3 .card.project-card:hover{
+  transform:translateY(-6px)!important;
+  border-color:rgba(201,150,43,.48)!important;
+  box-shadow:0 22px 42px -20px rgba(17,17,17,.30)!important;
+}
+#projects .project-card .proj-cover,
+.modern-page .project-card .proj-cover{
+  position:relative;
+  display:block;
+  flex:none;
+  width:100%;
+  height:auto;
+  aspect-ratio:16/10;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  border:0!important;
+  border-radius:0!important;
+  background:#F0F1F3;
+  box-shadow:none!important;
+}
+#projects .project-card .proj-cover::after,
+.modern-page .project-card .proj-cover::after{
+  content:"";
+  position:absolute;
+  inset:40% 0 0;
+  background:linear-gradient(180deg,transparent,rgba(17,17,17,.20));
+  pointer-events:none;
+}
+#projects .project-card .proj-cover img,
+.modern-page .project-card .proj-cover img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  transition:transform .65s var(--ease);
+}
+#projects .project-card:hover .proj-cover img,
+.modern-page .project-card:hover .proj-cover img{transform:scale(1.045)}
+#projects .project-card .proj-cover:hover,
+.modern-page .project-card .proj-cover:hover{
+  transform:none!important;
+  box-shadow:none!important;
+}
+#projects .project-card .tag,
+.modern-page .cards-3 .card.project-card .tag{
+  position:absolute;
+  z-index:1;
+  inset-block-start:14px;
+  inset-inline-start:14px;
+  display:inline-flex;
+  align-items:center;
+  min-height:30px;
+  margin:0;
+  padding:5px 12px;
+  color:#fff!important;
+  background:rgba(17,17,17,.82)!important;
+  border:1px solid rgba(255,255,255,.25)!important;
+  border-radius:999px;
+  box-shadow:none!important;
+  font-size:11.5px;
+  line-height:1.4;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+#projects .project-card h3,
+.modern-page .project-card h3{
+  margin:18px 22px 7px;
+  color:var(--black);
+  font-size:19px;
+  line-height:1.55;
+}
+#projects .project-card h3 a,
+.modern-page .project-card h3 a{transition:color .25s var(--ease)}
+#projects .project-card h3 a:hover,
+.modern-page .project-card h3 a:hover{color:var(--gold-deep)}
+#projects .project-card p,
+.modern-page .project-card p{
+  flex:1;
+  margin:0 22px 18px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.85;
+}
+#projects .project-card .project-link,
+.modern-page .project-card .project-link,
+.modern-page .project-card > .link{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin:auto 22px 0;
+  padding:13px 0 18px;
+  border-top:1px solid rgba(17,17,17,.08);
+  color:var(--black);
+  font-size:13px;
+  font-weight:700;
+  transition:color .25s var(--ease);
+}
+#projects .project-card .project-link:hover,
+.modern-page .project-card .project-link:hover,
+.modern-page .project-card > .link:hover{color:var(--gold-deep)}
+#projects .project-card .link:hover,
+.modern-page .project-card .link:hover{transform:none}
+#projects .project-card .project-link::after,
+.modern-page .project-card .project-link::after,
+.modern-page .project-card > .link::after{
+  content:"←";
+  display:grid;
+  place-items:center;
+  width:30px;
+  height:30px;
+  flex:none;
+  border-radius:50%;
+  background:#F6F4EF;
+  color:var(--black);
+  transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease);
+}
+#projects .project-card .project-link:hover::after,
+.modern-page .project-card .project-link:hover::after,
+.modern-page .project-card > .link:hover::after{
+  background:var(--gold);
+  color:var(--black);
+  transform:translateX(-3px);
+}
+#projects .project-card > .link:not(.project-link),
+.modern-page .project-card > .link:not(.project-link){
+  margin:0 22px 18px;
+  padding-top:13px;
+  border-top:1px solid rgba(17,17,17,.08);
+  color:var(--black);
+  font-size:13px;
+}
+@media(max-width:600px){
+  #projects .cards-3 .project-card,
+  .modern-page .cards-3 .card.project-card{border-radius:22px!important}
+  #projects .project-card h3,
+  .modern-page .project-card h3{margin:16px 18px 6px;font-size:18px}
+  #projects .project-card p,
+  .modern-page .project-card p{margin:0 18px 16px;font-size:13.5px}
+  #projects .project-card .project-link,
+  .modern-page .project-card .project-link,
+  .modern-page .project-card > .link{margin-inline:18px}
+  #projects .project-card > .link:not(.project-link),
+  .modern-page .project-card > .link:not(.project-link){margin-inline:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  #projects .cards-3 .project-card,
+  #projects .cards-3 .project-card:hover,
+  #projects .project-card .proj-cover img,
+  #projects .project-card .project-link::after,
+  .modern-page .cards-3 .card.project-card,
+  .modern-page .cards-3 .card.project-card:hover,
+  .modern-page .project-card .proj-cover img,
+  .modern-page .project-card > .link::after{transform:none!important}
+}
