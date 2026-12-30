@@ -1,311 +1,8 @@
-/* Shared interactions: nav, reveal, counters, booking form -> Google Form */
+/* المساعد الذكي. يُفعّل من _config.yml: chat_enabled: true */
 (function () {
   'use strict';
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Root prefix for injected assets/links: "/" when hosted, "" when previewing locally.
-  var ROOT = location.protocol === 'file:' ? '' : '/';
-
-  /* ====== CONFIG: ضع رابط نموذج Google هنا ======
-     1. أنشئ Google Form بنفس الحقول
-     2. الصق رابط الـ formResponse هنا، ومعرّفات entries
-     مثال: https://docs.google.com/forms/d/e/XXXX/formResponse
-  */
-  var GOOGLE_FORM_CONFIG = {
-    enabled: true, // الإرسال عبر Apps Script إلى Google Sheet مباشرة
-    actionUrl: 'https://script.google.com/macros/s/AKfycbxR1B9QCCZF-9gN-_uexloBwxDDKl8qf9CzVYaN9K0NQZstVnLnwPR6ANpYCseyTgp1/exec',
-    fields: {
-      name: 'name',
-      phone: 'phone',
-      email: 'email',
-      work: 'work',
-      problem: 'problem',
-      size: 'size'
-    }
-  };
-
-  // Local preview (double-clicking index.html): clean URLs have no real file on
-  // file://. Add the .html extension only for local files; the hosted site keeps
-  // its clean URLs and canonical tags exactly as they are.
-  if (location.protocol === 'file:') {
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href]');
-      if (!a || a.classList.contains('drop-toggle')) return;
-      var raw = a.getAttribute('href') || '';
-      if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(raw)) return;
-      var parts = raw.match(/^([^?#]*)([?#].*)?$/);
-      var url = parts[1] || '';
-      var tail = parts[2] || '';
-      if (/\.(?:html?|css|js|json|xml|txt|png|jpe?g|webp|gif|svg|ico|pdf)$/i.test(url)) return;
-      if (url === './' || url === '.' || url === '') url = 'index.html';
-      else if (url.indexOf('./') === 0) url = url.slice(2) || 'index.html';
-      else if (url.charAt(0) === '/') {
-        // Local preview of the Jekyll blog index.
-        if (url === '/blog' || url === '/blog/') url = 'blog.html';
-        else return;
-      }
-      if (url.indexOf('.html') === -1) url += '.html';
-      e.preventDefault();
-      location.href = url + tail;
-    });
-  }
-
-  // Mobile menu
-  var menuBtn = document.getElementById('menuBtn');
-  var navLinks = document.getElementById('navLinks');
-  if (menuBtn && navLinks) {
-    menuBtn.addEventListener('click', function () {
-      var open = navLinks.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    navLinks.addEventListener('click', function (e) {
-      if (e.target.closest('a') && !e.target.closest('.drop-toggle')) {
-        navLinks.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-      }
-    });
-  }
-
-  // Services dropdown (click + keyboard, works on desktop and in the mobile drawer)
-  document.querySelectorAll('.drop-toggle').forEach(function (toggle) {
-    var wrap = toggle.closest('.dropdown');
-    if (!wrap) return;
-    toggle.addEventListener('click', function (e) {
-      e.preventDefault();
-      var open = wrap.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    document.addEventListener('click', function (e) {
-      if (!wrap.contains(e.target)) {
-        wrap.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      }
-    });
-  });
-
-  // Active nav
-  try {
-    var pathname = location.pathname.replace(/\/+$/, '');
-    var isBlog = /\/blog(?:\/|$)/.test(pathname);
-    var path = (pathname.split('/').pop() || 'index').replace(/\.html$/i, '') || 'index';
-    var navAnchors = document.querySelectorAll('.nav-links a');
-    navAnchors.forEach(function (a) { a.classList.remove('active'); });
-    var activePath = isBlog ? 'blog' : (path.indexOf('project-') === 0 ? 'projects' : path);
-    navAnchors.forEach(function (a) {
-      if (a.classList.contains('drop-toggle')) return;
-      var href = (a.getAttribute('href') || '').split(/[?#]/)[0];
-      href = href.replace(/^\.\//, '').replace(/^\//, '').replace(/\/+$/, '').replace(/\.html$/i, '');
-      if (href === '') href = 'index';
-      if (href === activePath) a.classList.add('active');
-    });
-    document.querySelectorAll('.nav-links .dropdown').forEach(function (drop) {
-      if (drop.querySelector('.dropdown-menu a.active')) {
-        var toggle = drop.querySelector('.drop-toggle');
-        if (toggle) toggle.classList.add('active');
-      }
-    });
-  } catch (e) {}
-
-  // Reveal on scroll
-  var revealEls = document.querySelectorAll('.reveal');
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    revealEls.forEach(function (el) { el.classList.add('visible'); });
-  } else {
-    var revealIO = new IntersectionObserver(function (entries) {
-      var vis = entries.filter(function (en) { return en.isIntersecting; });
-      vis.forEach(function (en, i) {
-        revealIO.unobserve(en.target);
-        setTimeout(function () { en.target.classList.add('visible'); }, Math.min(i * 90, 360));
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    revealEls.forEach(function (el) { revealIO.observe(el); });
-  }
-
-  // Counters
-  var counters = document.querySelectorAll('[data-count]');
-  function animateCount(el) {
-    var target = parseInt(el.dataset.count, 10) || 0;
-    if (reduceMotion) { el.textContent = target; return; }
-    var dur = 1100, start = null;
-    function tick(t) {
-      if (!start) start = t;
-      var p = Math.min((t - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased);
-      if (p < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-  if ('IntersectionObserver' in window) {
-    var cIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { animateCount(en.target); cIO.unobserve(en.target); }
-      });
-    }, { threshold: 0.5 });
-    counters.forEach(function (c) { cIO.observe(c); });
-  } else {
-    counters.forEach(animateCount);
-  }
-
-  // To-top
-  var toTop = document.getElementById('toTop');
-  var ticking = false;
-  function onScroll() {
-    if (!ticking) {
-      requestAnimationFrame(function () {
-        if (toTop) toTop.classList.toggle('show', window.scrollY > 600);
-        ticking = false;
-      });
-      ticking = true;
-    }
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  if (toTop) toTop.addEventListener('click', function () {
-    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-  });
-
-  // Booking form -> Google Form (or fallback)
-  var booking = document.getElementById('bookingForm');
-  if (booking) {
-    booking.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var name = (document.getElementById('fullName') || {}).value || '';
-      var phone = (document.getElementById('phone') || {}).value || '';
-      var email = (document.getElementById('email') || {}).value || '';
-      var problem = (document.getElementById('problem') || {}).value || '';
-      var sizeEl = document.getElementById('workSize');
-      var size = sizeEl ? sizeEl.value.trim() : '';
-      var noteEl = document.getElementById('bookingNote');
-      var successEl = document.getElementById('bookingSuccess');
-      var submitBtn = booking.querySelector('button[type="submit"]');
-      var submitHtml = submitBtn ? submitBtn.innerHTML : '';
-      function setLoading(on) {
-        if (!submitBtn) return;
-        if (on) {
-          submitBtn.disabled = true;
-          submitBtn.classList.add('loading');
-          submitBtn.innerHTML = 'جارٍ الإرسال<span class="dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>';
-        } else {
-          submitBtn.disabled = false;
-          submitBtn.classList.remove('loading');
-          submitBtn.innerHTML = submitHtml;
-        }
-      }
-      name = name.trim(); phone = phone.trim(); email = email.trim(); problem = problem.trim();
-      function say(msg, ok) {
-        if (!noteEl) return;
-        noteEl.style.color = ok ? '#1a7f37' : '#b42318';
-        noteEl.textContent = msg;
-      }
-      function showSuccess() {
-        setLoading(false);
-        var nm = document.getElementById('successName');
-        if (nm) nm.textContent = name;
-        booking.style.display = 'none';
-        if (successEl) {
-          successEl.hidden = false;
-          if (successEl.scrollIntoView) successEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
-        }
-        booking.reset();
-      }
-      var againBtn = document.getElementById('bookAgain');
-      if (againBtn && !againBtn.dataset.bound) {
-        againBtn.dataset.bound = '1';
-        againBtn.addEventListener('click', function () {
-          if (successEl) successEl.hidden = true;
-          booking.style.display = '';
-          if (noteEl) noteEl.textContent = '';
-        });
-      }
-      if (!name || !phone || !problem || !size) {
-        say('يرجى تعبئة جميع الحقول المطلوبة حتى أتمكن من التواصل معك.', false);
-        return;
-      }
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        say('البريد الإلكتروني غير صحيح، اتركه فارغاً إن لم ترغب في تعبئته.', false);
-        return;
-      }
-      // إرسال إلى Google Form إن كان مفعّلاً
-      setLoading(true);
-      if (GOOGLE_FORM_CONFIG.enabled && GOOGLE_FORM_CONFIG.actionUrl) {
-        var fd = new FormData();
-        fd.append('form', 'booking');
-        fd.append(GOOGLE_FORM_CONFIG.fields.name, name);
-        fd.append(GOOGLE_FORM_CONFIG.fields.phone, phone);
-        fd.append(GOOGLE_FORM_CONFIG.fields.email, email);
-        fd.append(GOOGLE_FORM_CONFIG.fields.work, '');
-        fd.append(GOOGLE_FORM_CONFIG.fields.problem, problem);
-        fd.append(GOOGLE_FORM_CONFIG.fields.size, size);
-        fetch(GOOGLE_FORM_CONFIG.actionUrl, { method: 'POST', mode: 'no-cors', body: fd })
-          .then(function () {
-            showSuccess();
-          })
-          .catch(function () {
-            showSuccess();
-          });
-      } else {
-        showSuccess();
-      }
-    });
-  }
-
-  // WhatsApp icon guard، guarantees the official glyph in every socials row,
-  // even if the browser served a cached copy of the HTML.
-  (function () {
-    var WA_D = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z';
-    document.querySelectorAll('.socials a[aria-label="واتساب"]').forEach(function (a) {
-      var svg = a.querySelector('svg');
-      if (!svg) return;
-      var p = svg.querySelector('path');
-      if (!p) {
-        p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        svg.appendChild(p);
-      }
-      if (p.getAttribute('d') !== WA_D) p.setAttribute('d', WA_D);
-      if (!svg.getAttribute('viewBox')) svg.setAttribute('viewBox', '0 0 24 24');
-      if (!svg.getAttribute('fill')) svg.setAttribute('fill', 'currentColor');
-    });
-  })();
-
-  // Mobile drawer helpers: overlay, close button, Escape
-  (function () {
-    if (!navLinks) return;
-    var ov = document.createElement('div');
-    ov.className = 'nav-overlay';
-    document.body.appendChild(ov);
-    var dh = document.createElement('div');
-    dh.className = 'drawer-head';
-    dh.innerHTML = '<img src="' + ROOT + 'images/alnazeerlogo.png" alt="النذير">';
-    var dc = document.createElement('button');
-    dc.className = 'drawer-close';
-    dc.setAttribute('aria-label', 'إغلاق القائمة');
-    dc.textContent = '×';
-    dh.appendChild(dc);
-    navLinks.prepend(dh);
-    var dcta = document.createElement('div');
-    dcta.className = 'drawer-cta';
-    dcta.innerHTML = '<a href="' + ROOT + 'contact" class="btn btn-primary">اتصل بي</a>';
-    navLinks.appendChild(dcta);
-    function sync() {
-      var open = navLinks.classList.contains('open');
-      ov.classList.toggle('show', open);
-      document.body.style.overflow = open ? 'hidden' : '';
-    }
-    if (menuBtn) menuBtn.addEventListener('click', function () { setTimeout(sync, 0); });
-    function hide() { navLinks.classList.remove('open'); sync(); if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false'); }
-    ov.addEventListener('click', hide);
-    dc.addEventListener('click', hide);
-    navLinks.addEventListener('click', function (e) { if (e.target.closest('a')) setTimeout(sync, 0); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        hide();
-        var cp = document.getElementById('chatPop');
-        if (cp) cp.classList.remove('open');
-        var cf = document.getElementById('chatFab');
-        if (cf) { cf.classList.remove('open'); cf.setAttribute('aria-expanded', 'false'); }
-      }
-    });
-  })();
-
+  var ROOT = '/';
   // Chat popup toggle
   var chatFab = document.getElementById('chatFab'), chatPop = document.getElementById('chatPop');
   if (chatFab && chatPop) {
@@ -582,10 +279,8 @@
     var PAGE_TITLES = {
       'index.html': 'الصفحة الرئيسية',
       'about.html': 'عن النذير',
-      'digital-presence.html': 'الحضور الرقمي',
-      'technical-partner.html': 'الشريك التقني',
-      'smart-employee.html': 'الموظف الذكي',
-      'business-management.html': 'إدارة أعمالك',
+      'software-engineer.html': 'مهندس برمجيات',
+      'ai-engineer.html': 'مهندس ذكاء اصطناعي',
       'projects.html': 'المشاريع',
       'contact.html': 'اتصل بي',
       'project-mudif.html': 'نظام مضيف',
@@ -617,9 +312,9 @@
       // 1) روابط الموقع القديمة (github.io) -> النطاق المخصص
       e = e.replace(/https?:\/\/(?:www\.)?alnazeerabdo\.github\.io\/(?:alnazeerdev|alnazeerai)\/?/gi, 'https://alnazeer.me/');
       // 1.5) الصفحات القديمة (الباقات وصفحات الخدمات القديمة) -> الصفحات الجديدة
-      e = e.replace(/(?:websites|stores|apps|service-websites|service-stores|service-apps|service-model-customization)\.html/gi, 'digital-presence.html');
-      e = e.replace(/(?:ai-agents|chatbots|service-ai-agents|service-chatbots|service-voice-agents|service-automation|service-ai-integration|service-ai-business-systems)\.html/gi, 'smart-employee.html');
-      e = e.replace(/(?:crm|erp|company-systems|service-crm|service-erp|service-company-systems|service-custom-systems)\.html/gi, 'business-management.html');
+      e = e.replace(/(?:websites|stores|apps|service-websites|service-stores|service-apps|service-model-customization|digital-presence|technical-partner)\.html/gi, 'software-engineer.html');
+      e = e.replace(/(?:ai-agents|chatbots|service-ai-agents|service-chatbots|service-voice-agents|service-automation|service-ai-integration|service-ai-business-systems|smart-employee)\.html/gi, 'ai-engineer.html');
+      e = e.replace(/(?:crm|erp|company-systems|service-crm|service-erp|service-company-systems|service-custom-systems|business-management)\.html/gi, 'software-engineer.html');
       e = e.replace(/(?:free-session|faq|services|ai|build|custom-ai|software|service-custom-ai-solutions)\.html/gi, 'index.html');
       // 2) أسماء الصفحات العربية -> اسم الملف
       e = pageAlias(e);
@@ -648,7 +343,7 @@
         return '<a class="' + cls + '" href="' + (isPage ? pageHref(pageName) : safe) + '" target="_blank" rel="noopener">' + label + '</a>';
       });
       // 6) أسماء الصفحات، نبتلع «صفحة» التي قبل اسم الملف حتى لا تتكرر داخل الرابط
-      e = e.replace(/(^|[\s>(])(?:صفحة\s+)?((?:digital-presence|technical-partner|smart-employee|business-management|contact|projects|about|index|project-[a-z0-9-]+)\.html)\b/gi,
+      e = e.replace(/(^|[\s>(])(?:صفحة\s+)?((?:software-engineer|ai-engineer|contact|projects|about|index|project-[a-z0-9-]+)\.html)\b/gi,
         function (_, pre, name) { return pre + pageLink(name.toLowerCase()); });
       // 7) إزالة «هنا» أو «من هنا» المكررة بعد أن صار اسم الصفحة داخل الرابط ينتهي بـ «هنا»
       e = e.replace(/(<a class="page-link"[^>]*>[^<]*هنا<\/a>)\s+(?:من\s+)?هنا/g, '$1');
@@ -760,7 +455,7 @@
         log.scrollTop = log.scrollHeight;
         return;
       }
-      add('bot', 'أهلاً بك، أنا مساعد الذكاء الاصطناعي الخاص بالنذير، يمكنني مساعدتك في معرفة الخدمات الأربع، الحضور الرقمي، الشريك التقني، الموظف الذكي وإدارة أعمالك، وكيفية التواصل معي.');
+      add('bot', 'أهلاً بك، أنا مساعد الذكاء الاصطناعي الخاص بالنذير، يمكنني أن أحدثك عن عمله كمهندس برمجيات ومهندس ذكاء اصطناعي، وعن مشاريعه وكيفية التواصل معه.');
     }
     function offline() {
       add('bot', 'المساعد الذكي سيعمل هنا قريباً. الآن يمكنك <a href="' + ROOT + 'contact">إرسال طلبك</a> أو مراسلتي واتساب من الزر أعلى المحادثة.');
@@ -851,118 +546,4 @@
     greet();
   })();
 
-  /* ===== Contact button nudge =====
-     زر المساعد مخفي حالياً، فيظهر التلميح بجانب زر الواتساب. */
-  (function () {
-    var aiHidden = !chatFab || getComputedStyle(chatFab).display === 'none';
-    var target = aiHidden ? document.querySelector('.wa-fab') : chatFab;
-    if (!target) return;
-    var K_TIP = aiHidden ? 'alnazeer_wa_tip_closed' : 'alnazeer_ai_tip_closed';
-    var TIP_SHOW_AFTER = 10000, TIP_LINGER = 12000, TIP_RESHOW_AFTER = 120000;
-    var tip = document.createElement('div');
-    tip.className = aiHidden ? 'ai-tip wa-tip' : 'ai-tip';
-    tip.setAttribute('role', 'status');
-    var tipText = document.createElement('span');
-    tipText.className = 'ai-tip-text';
-    tipText.textContent = aiHidden ? 'عندك استفسار؟ راسلني على واتساب وأرد عليك بنفسي' : 'تحتاج مساعدة؟ المساعد الذكي يرد عليك فوراً';
-    var tipX = document.createElement('button');
-    tipX.className = 'ai-tip-x';
-    tipX.type = 'button';
-    tipX.setAttribute('aria-label', 'إغلاق التنبيه');
-    tipX.textContent = '×';
-    tip.appendChild(tipText);
-    tip.appendChild(tipX);
-    document.body.appendChild(tip);
-    var lingerTimer = null;
-    function lastClosedAt() { try { return +localStorage.getItem(K_TIP) || 0; } catch (e) { return 0; } }
-    function suppressed() { return Date.now() - lastClosedAt() < TIP_RESHOW_AFTER; }
-    function hideTip() {
-      tip.classList.remove('show');
-      if (lingerTimer) { clearTimeout(lingerTimer); lingerTimer = null; }
-      try { localStorage.setItem(K_TIP, String(Date.now())); } catch (e) {}
-    }
-    tipX.addEventListener('click', function (e) { e.stopPropagation(); hideTip(); });
-    target.addEventListener('click', hideTip);
-    document.addEventListener('click', function (e) {
-      if (tip.classList.contains('show') && !tip.contains(e.target)) hideTip();
-    });
-    setTimeout(function () {
-      if (chatPop && chatPop.classList.contains('open')) return;
-      if (suppressed()) return;
-      tip.classList.add('show');
-      lingerTimer = setTimeout(hideTip, TIP_LINGER);
-    }, TIP_SHOW_AFTER);
-  })();
-})();
-
-/* ===== Blog enhancements: FAQ, table of contents, copy link ===== */
-(function () {
-  'use strict';
-
-  // FAQ accordion
-  document.querySelectorAll('.post-faq .faq-item').forEach(function (item) {
-    var q = item.querySelector('.faq-q');
-    var a = item.querySelector('.faq-a');
-    if (!q || !a) return;
-    q.addEventListener('click', function () {
-      var open = item.classList.toggle('open');
-      q.setAttribute('aria-expanded', open ? 'true' : 'false');
-      a.style.maxHeight = open ? a.scrollHeight + 'px' : '';
-    });
-  });
-
-  // Table of contents, built from the article's H2 headings.
-  var tocNav = document.getElementById('postTocNav');
-  var toc = document.getElementById('postToc');
-  var prose = document.querySelector('.prose');
-  if (tocNav && toc && prose) {
-    var headings = Array.prototype.slice.call(prose.querySelectorAll('h2'));
-    if (headings.length >= 2) {
-      headings.forEach(function (h, i) {
-        if (!h.id) h.id = 'section-' + (i + 1);
-        var li = document.createElement('li');
-        var a = document.createElement('a');
-        a.setAttribute('href', '#' + h.id);
-        a.setAttribute('data-target', '#' + h.id);
-        a.textContent = h.textContent;
-        li.appendChild(a);
-        toc.appendChild(li);
-      });
-      tocNav.hidden = false;
-      var links = Array.prototype.slice.call(toc.querySelectorAll('a'));
-      if ('IntersectionObserver' in window) {
-        var spy = new IntersectionObserver(function (entries) {
-          entries.forEach(function (en) {
-            if (!en.isIntersecting) return;
-            links.forEach(function (l) {
-              l.classList.toggle('active', l.getAttribute('data-target') === '#' + en.target.id);
-            });
-          });
-        }, { rootMargin: '-100px 0px -70% 0px', threshold: 0 });
-        headings.forEach(function (h) { spy.observe(h); });
-      }
-    }
-  }
-
-  // Copy article link
-  document.querySelectorAll('.share-copy').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var url = btn.getAttribute('data-copy-url') || location.href;
-      function done() {
-        var old = btn.textContent;
-        btn.textContent = 'تم النسخ';
-        setTimeout(function () { btn.textContent = old; }, 1800);
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(done, function () {});
-      } else {
-        var input = document.createElement('input');
-        input.value = url;
-        document.body.appendChild(input);
-        input.select();
-        try { document.execCommand('copy'); done(); } catch (e) {}
-        document.body.removeChild(input);
-      }
-    });
-  });
 })();

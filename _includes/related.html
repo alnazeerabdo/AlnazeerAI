@@ -1,0 +1,6 @@
+<section class="related t-paper" data-theme="paper"><div class="wrap">
+  <h2>{{ include.title }}</h2>
+  <div class="related-row">{% assign ids = include.ids | split: "," %}{% for id in ids %}{% assign p = site.data.projects | where: "id", id | first %}
+    <a class="proj" href="/project-{{ p.id }}"><span class="proj-img"><img data-vt src="{{ p.images[0].src }}" alt="" loading="lazy"></span><h3>{{ p.name }}</h3><p>{{ p.short }}</p></a>{% endfor %}
+  </div>
+</div></section>

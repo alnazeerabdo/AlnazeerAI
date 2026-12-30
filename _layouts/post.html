@@ -1,9 +1,8 @@
 ---
 layout: default
 ---
-<main>
   <article class="post">
-    <header class="post-hero">
+    <header class="post-hero t-sun" data-theme="sun">
       <div class="container">
         <nav class="breadcrumb" aria-label="مسار التصفح">
           <a href="{{ '/' | relative_url }}">الرئيسية</a>
@@ -14,8 +13,6 @@ layout: default
           <span>{{ page.category }}</span>
           {% endif %}
         </nav>
-
-        {% if page.category and page.category != '' %}<span class="tag">{{ page.category }}</span>{% endif %}
         <h1>{{ page.title }}</h1>
         {% if page.description and page.description != '' %}<p class="post-deck">{{ page.description }}</p>{% endif %}
 
@@ -24,9 +21,7 @@ layout: default
             <img src="{{ '/images/alnazeer-portrait.jpg' | relative_url }}" alt="النذير عبدالمنعم" width="36" height="36" loading="lazy">
             النذير عبدالمنعم
           </span>
-          <span class="dot-sep" aria-hidden="true">•</span>
           <time datetime="{{ page.date | date_to_xmlschema }}">{% include date-ar.html date=page.date %}</time>
-          <span class="dot-sep" aria-hidden="true">•</span>
           <span>{% include reading-time.html content=content %}</span>
         </div>
 
@@ -86,14 +81,9 @@ layout: default
         <aside class="author-box" aria-label="عن الكاتب">
           <img src="{{ '/images/alnazeer-portrait.jpg' | relative_url }}" alt="النذير عبدالمنعم" width="96" height="96" loading="lazy">
           <div>
-            <span class="section-label">عن الكاتب</span>
             <h2>النذير عبدالمنعم</h2>
             <p>مهندس ذكاء اصطناعي ومطوّر برمجيات. أساعد أصحاب الأعمال في العالم العربي على بناء حضور رقمي وأنظمة ذكية وأتمتة عملية، من الفكرة حتى التسليم.</p>
-            <div class="socials">
-              <a href="https://twitter.com/AlnazeerAbdo" target="_blank" rel="noopener" aria-label="X">X</a>
-              <a href="https://www.linkedin.com/in/alnazeerabdo" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
-              <a href="https://wa.me/249117148664" target="_blank" rel="noopener" aria-label="واتساب">واتساب</a>
-            </div>
+            {% include socials.html %}
           </div>
         </aside>
 
@@ -137,22 +127,11 @@ layout: default
           <ol id="postToc"></ol>
         </nav>
         <div class="post-aside-cta">
-          <span class="tag">هل تحتاج مساعدة؟</span>
           <h2>حوّل الفكرة إلى نظام يعمل</h2>
           <p>أبني وكلاء ذكاء اصطناعي وأنظمة أعمال مخصصة، من الفكرة حتى التشغيل.</p>
-          <a href="{{ '/contact' | relative_url }}" class="btn btn-primary btn-sm">تواصل معي</a>
+          <a href="{{ '/contact' | relative_url }}" class="btn">تواصل معي</a>
         </div>
       </aside>
     </div>
   </article>
-
-  <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="cta-band">
-        <h2>جاهز تطبّق هذا في <span>عملك؟</span></h2>
-        <p>ابدأ بجلسة مجانية نحدد فيها أول عملية يمكن أتمتتها، وما تحتاجه فعلاً قبل أي استثمار.</p>
-        <a href="{{ '/contact' | relative_url }}" class="btn btn-gold">احجز جلسة مجانية</a>
-      </div>
-    </div>
-  </section>
-</main>
+  {% include finale.html %}

@@ -276,7 +276,7 @@ image_alt: "رسم توضيحي لوكلاء الذكاء الاصطناعي ف�
 
 ### الصفحة تظهر بدون تنسيق
 
-- تأكد أن `styles.css` موجود في جذر الموقع.
+- تأكد أن `assets/css/site.css` موجود.
 - امسح ذاكرة التخزين المؤقت للمتصفح، أو افتح الصفحة في نافذة خاصة.
 
 ### خطأ في البناء
@@ -307,4 +307,4 @@ jekyll serve
 - `CNAME` و`robots.txt` و`images/` تعمل كما هي.
 - مجلدات `worker/` و`appscript/` مستثناة من النشر عبر `_config.yml`.
 
-إذا احتجت تغيير شكل المدونة، عدّل `styles.css` (قسم المدونة في آخره) أو `_layouts/blog.html` و`_layouts/post.html`.
+إذا احتجت تغيير شكل المدونة، عدّل `assets/css/site.css` (قسم المدونة في آخره) أو `_layouts/blog.html` و`_layouts/post.html`.

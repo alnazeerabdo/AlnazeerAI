@@ -1,0 +1,12 @@
+<header class="top" id="top">
+  <a class="brand" href="/" aria-label="النذير، الصفحة الرئيسية">{% include logo.html %}<span>النذير</span></a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">القائمة</button>
+  <nav id="nav" class="nav" aria-label="التنقل الرئيسي">
+    <a href="/software-engineer"{% if page.section == 'software' %} aria-current="page"{% endif %}>مهندس برمجيات</a>
+    <a href="/ai-engineer"{% if page.section == 'ai' %} aria-current="page"{% endif %}>مهندس ذكاء اصطناعي</a>
+    <a href="/projects"{% if page.section == 'projects' %} aria-current="page"{% endif %}>المشاريع</a>
+    <a href="/blog/"{% if page.url contains '/blog/' %} aria-current="page"{% endif %}>المدونة</a>
+    <a href="/about"{% if page.section == 'about' %} aria-current="page"{% endif %}>من أنا</a>
+    <a class="btn nav-cta" href="/contact">تواصل معي</a>
+  </nav>
+</header>
