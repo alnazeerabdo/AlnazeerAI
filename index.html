@@ -4,84 +4,42 @@ seo_title: "النذير | مهندس برمجيات ومهندس ذكاء اص�
 description: "أنا النذير، مهندس برمجيات ومهندس ذكاء اصطناعي. أخطط وأبني وأطلق أنظمة قابلة للتوسّع وجاهزة للإنتاج، ثم أبقى لأراقبها وأدعمها وأحسّنها."
 permalink: /
 ---
-<section class="hero" id="hero">
-  {% include lines.html %}
-  <p class="ghost" aria-hidden="true">النذير</p>
-  <img class="man" src="/images/alnazeer-cutout.webp" width="676" height="565" alt="النذير عبدالمنعم بنظارة وقميص داكن ينظر إلى الأعلى" fetchpriority="high">
-  <div class="hero-in">
-    <div class="hero-say"><p>أنا النذير، مهندس برمجيات ومهندس ذكاء اصطناعي. آخذ فكرتك من أول نقطة على الورق إلى نظام يعمل، ثم أبقى معه أراقبه وأدعمه وأحسّنه.</p></div>
-    <a class="pola" href="/project-almadar"><img src="/images/scene/almadar.webp" width="1600" height="1067" alt=""><span><strong>نظام المدار</strong><span>نظام CRM</span></span></a>
-    <h1 class="name"><small dir="ltr">©{{ site.time | date: "%Y" }}</small>النذير</h1>
-    {% include talk.html %}
+<section class="film" id="journey" data-film="room,idea,plan,build,scale,city,watch,dawn" data-name="النذير" aria-label="من الفكرة إلى التحسين">
+  <div class="film-stage" data-stage>
+    <div class="film-hero" data-from="0" data-to="1"><img class="film-poster" src="/images/film/room.webp" alt="" fetchpriority="high"><h1>النذير</h1><p>أنا النذير، مهندس برمجيات ومهندس ذكاء اصطناعي. آخذ فكرتك من أول نقطة على الورق إلى نظام يعمل، ثم أبقى معه أراقبه وأدعمه وأحسّنه.</p></div>
+    <ol class="film-steps">
+      <li data-from="1" data-to="2"><img src="/images/film/idea.webp" alt="" loading="lazy"><h2>الفكرة</h2><p>نقطة واحدة. أجلس معك وأفهم عملك قبل أن أقترح أي حل.</p></li>
+      <li data-from="2" data-to="3"><img src="/images/film/plan.webp" alt="" loading="lazy"><h2>التخطيط</h2><p>أرسم الخارطة قبل أول سطر كود: ماذا نبني، وبأي ترتيب، وكيف تتصل الأجزاء ببعضها.</p></li>
+      <li data-from="3" data-to="4"><img src="/images/film/build.webp" alt="" loading="lazy"><h2>البناء</h2><p>أبني على مراحل تختبرها بنفسك، ببنية مرتبة نضيف إليها لاحقاً دون أن نهدم ما سبق.</p></li>
+      <li data-from="4" data-to="6"><img src="/images/film/scale.webp" alt="" loading="lazy"><h2>الإطلاق والتوسّع</h2><p>نظام جاهز للإنتاج: صلاحيات واضحة، ونسخ احتياطي، واستضافة تكبر مع عملك.</p></li>
+      <li data-from="6" data-to="7"><img src="/images/film/watch.webp" alt="" loading="lazy"><h2>المراقبة والدعم</h2><p>بعد الإطلاق أبقى معك. أتابع الأداء والأخطاء، وأعالج الخلل حين يظهر.</p></li>
+      <li data-from="7" data-to="8"><img src="/images/film/dawn.webp" alt="" loading="lazy"><h2>التحسين</h2><p>أقرأ ما تقوله الأرقام وما يقوله فريقك، ثم نطوّر. كل تحسين نقطة بداية جديدة.</p></li>
+    </ol>
+    <nav class="film-nav" aria-label="مراحل العمل"><a href="#journey" data-go="1">الفكرة</a><a href="#journey" data-go="2">التخطيط</a><a href="#journey" data-go="3">البناء</a><a href="#journey" data-go="4">الإطلاق والتوسّع</a><a href="#journey" data-go="6">المراقبة والدعم</a><a href="#journey" data-go="7">التحسين</a></nav>
   </div>
 </section>
-<div class="over">
-<section class="strip" aria-label="مشاريع نفّذتها">
-  <h2>أنظمة ومواقع بنيتها</h2>
-  <div class="belt"><div class="belt-in">{% for n in (1..3) %}<ul{% unless forloop.first %} aria-hidden="true"{% endunless %}>{% for p in site.data.projects %}<li>{{ p.name }}</li>{% endfor %}</ul>{% endfor %}</div></div>
+<section class="sec who">
+  <h2 class="big" data-w>كل نظام يبدأ من نقطة</h2>
+  <div class="who-in"><img src="/images/alnazeer-portrait.jpg" width="400" height="400" alt="النذير عبدالمنعم" loading="lazy"><p class="tale" data-ink>بدأت في 2019 مبرمجاً يبني المواقع. ثم صارت المواقع تطبيقات جوال، وصارت التطبيقات أنظمة تدير العمل كله. بعدها أضفت إليها الذكاء الاصطناعي، فصارت تفهم وترد وتنفّذ. اليوم خلفي أكثر من 40 مشروعاً، وقناعة واحدة: الإطلاق ليس نقطة النهاية</p></div>
 </section>
-
-<section class="sec state">
-  <p class="tag"><i aria-hidden="true"></i>من أنا</p>
-  <div class="state-row">
-    <h2 class="big" data-w>كل نظام <span>يبدأ من نقطة</span></h2>
-    {% include star.html %}
-    <img class="state-img" src="/images/alnazeer-portrait.jpg" width="400" height="400" alt="النذير عبدالمنعم" loading="lazy">
-  </div>
-  <p class="tale" data-ink>بدأت في 2019 مبرمجاً يبني المواقع. ثم صارت المواقع تطبيقات جوال، وصارت التطبيقات أنظمة تدير العمل كله. بعدها أضفت إليها الذكاء الاصطناعي، فصارت تفهم وترد وتنفّذ. اليوم خلفي أكثر من 40 مشروعاً، وقناعة واحدة: الإطلاق ليس نقطة النهاية</p>
-</section>
-
-<section class="sec bento-sec" aria-label="باختصار">
-  <div class="bento">
-    <div class="cell a"><p class="cell-t"><i aria-hidden="true"></i>البداية</p><strong class="num">2019</strong><p>بدأت مبرمجاً يبني المواقع.</p></div>
-    <div class="cell b"><p class="cell-t"><i aria-hidden="true"></i>المشاريع</p><strong class="num" data-count="40"><bdi>40+</bdi></strong><p>مواقع وتطبيقات جوال وأنظمة وذكاء اصطناعي.</p></div>
-    <a class="cell c" href="/project-mudif"><img src="/images/scene/mudif.webp" width="1600" height="1067" alt="" loading="lazy"><span class="cell-b"><strong>نظام مضيف</strong><span>وكيل ذكاء اصطناعي للمطاعم</span></span></a>
-    <a class="cell d" href="/project-sijilpro"><img src="/images/sijil-pro.webp" width="1600" height="900" alt="" loading="lazy"><span class="cell-b"><strong>سجل برو</strong><span>مساعد ذكي داخل تطبيق جوال</span></span></a>
-    <div class="cell e"><p class="cell-t"><i aria-hidden="true"></i>القناعة</p><p class="creed">الإطلاق ليس نقطة النهاية</p></div>
-  </div>
-</section>
-
-<section class="journey" id="journey" aria-label="من التخطيط إلى التحسين">
-  <div class="stage">
-    <div class="band">
-      <div class="shots" aria-hidden="true"><div><img src="/images/scene/idea.webp" width="1600" height="1067" alt="" loading="lazy"></div><div><img src="/images/scene/plan.webp" width="1600" height="1067" alt="" loading="lazy"></div><div><img src="/images/scene/build.webp" width="1600" height="1067" alt="" loading="lazy"></div><div><img src="/images/scene/scale.webp" width="1600" height="1067" alt="" loading="lazy"></div><div><img src="/images/scene/monitor.webp" width="1600" height="1067" alt="" loading="lazy"></div><div><img src="/images/scene/improve.webp" width="1600" height="1067" alt="" loading="lazy"></div></div>
-      <ol class="steps">
-        <li><h2>الفكرة</h2><p>نقطة واحدة. أجلس معك وأفهم عملك قبل أن أقترح أي حل.</p></li>
-        <li><h2>التخطيط</h2><p>أرسم الخارطة قبل أول سطر كود: ماذا نبني، وبأي ترتيب، وكيف تتصل الأجزاء ببعضها.</p></li>
-        <li><h2>البناء</h2><p>أبني على مراحل تختبرها بنفسك، ببنية مرتبة نضيف إليها لاحقاً دون أن نهدم ما سبق.</p></li>
-        <li><h2>الإطلاق والتوسّع</h2><p>نظام جاهز للإنتاج: صلاحيات واضحة، ونسخ احتياطي، واستضافة تكبر مع عملك.</p></li>
-        <li><h2>المراقبة والدعم</h2><p>بعد الإطلاق أبقى معك. أتابع الأداء والأخطاء، وأعالج الخلل حين يظهر.</p></li>
-        <li><h2>التحسين</h2><p>أقرأ ما تقوله الأرقام وما يقوله فريقك، ثم نطوّر. كل تحسين نقطة بداية جديدة.</p></li>
-      </ol>
-      <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<section class="film works" data-film="mudif,deals,sijil" aria-label="مشاريع خرجت من الورق">
+  <div class="film-stage" data-stage>
+    <h2 class="works-t">مشاريع خرجت من الورق</h2>
+    <div class="film-steps">
+{% assign picks = "mudif,almadar,sijilpro" | split: "," %}{% assign shots = "mudif,deals,sijil" | split: "," %}{% for id in picks %}{% assign p = site.data.projects | where: "id", id | first %}
+      <article data-from="{{ forloop.index0 }}" data-to="{{ forloop.index }}"><img src="/images/film/{{ shots[forloop.index0] }}.webp" alt="" loading="lazy"><h3>{{ p.name }}</h3><p>{{ p.after }}</p><p><a class="btn" href="/project-{{ id }}">قصة {{ p.name }}{% include arrow.html %}</a></p></article>
+{% endfor %}
     </div>
   </div>
 </section>
-
-<section class="sec">
-  <div class="head2"><p class="tag"><i aria-hidden="true"></i>الخدمات</p><h2 class="big" data-w>الحرف <span>والنقطة</span></h2><p class="side">البرمجيات هي الحرف: الهيكل الذي يحمل كل شيء. والذكاء الاصطناعي هو النقطة: إضافة صغيرة تغيّر المعنى كله. أقدّم لك الاثنين.</p></div>
-  <div class="plans">
-    <article class="plan black">
-      <div class="plan-img"><img src="/images/scene/code.webp" width="1600" height="1067" alt="" loading="lazy"></div>
-      <div class="plan-a"><h3>مهندس برمجيات</h3><p>مواقع ومتاجر وتطبيقات جوال وأنظمة CRM وERP، ببنية تتحمل النمو ويسهل تطويرها.</p><a class="btn" href="/software-engineer">ما أبنيه كمهندس برمجيات{% include arrow.html %}</a></div>
-      <ul><li>{% include star.html %}مواقع وصفحات هبوط</li><li>{% include star.html %}متاجر إلكترونية</li><li>{% include star.html %}تطبيقات جوال</li><li>{% include star.html %}أنظمة CRM وERP</li><li>{% include star.html %}أتمتة وربط الأنظمة</li><li>{% include star.html %}تنفيذ تقني للوكالات</li></ul>
-    </article>
-    <article class="plan gold">
-      <div class="plan-img"><img src="/images/scene/agent.webp" width="1600" height="1067" alt="" loading="lazy"></div>
-      <div class="plan-a"><h3>مهندس ذكاء اصطناعي</h3><p>وكلاء يردّون على عملائك ويحجزون المواعيد، ومستشار يجيب من بياناتك، وأتمتة تعمل بحدود واضحة.</p><a class="btn" href="/ai-engineer">ما أبنيه بالذكاء الاصطناعي{% include arrow.html %}</a></div>
-      <ul><li>{% include star.html %}وكلاء يخدمون عملاءك</li><li>{% include star.html %}حجوزات وتذكيرات</li><li>{% include star.html %}مستشار يجيب من بياناتك</li><li>{% include star.html %}تقارير تصل إلى المدير</li><li>{% include star.html %}ذكاء داخل نظامك الحالي</li></ul>
-    </article>
+<section class="sec doors-sec">
+  <div class="doors-h"><h2 class="big" data-w>الحرف والنقطة</h2><p>البرمجيات هي الحرف: الهيكل الذي يحمل كل شيء. والذكاء الاصطناعي هو النقطة: إضافة صغيرة تغيّر المعنى كله. أقدّم لك الاثنين.</p></div>
+  <div class="doors">
+    <article class="door"><img src="/images/film/build.webp" alt="" loading="lazy">
+      <div class="door-in"><h3>مهندس برمجيات</h3><p>مواقع ومتاجر وتطبيقات جوال وأنظمة CRM وERP، ببنية تتحمل النمو ويسهل تطويرها.</p><a class="btn" href="/software-engineer">ما أبنيه كمهندس برمجيات{% include arrow.html %}</a><ul><li>مواقع وصفحات هبوط</li><li>متاجر إلكترونية</li><li>تطبيقات جوال</li><li>أنظمة CRM وERP</li><li>أتمتة وربط الأنظمة</li><li>تنفيذ تقني للوكالات</li></ul></div></article>
+    <article class="door"><img src="/images/film/agent.webp" alt="" loading="lazy">
+      <div class="door-in"><h3>مهندس ذكاء اصطناعي</h3><p>وكلاء يردّون على عملائك ويحجزون المواعيد، ومستشار يجيب من بياناتك، وأتمتة تعمل بحدود واضحة.</p><a class="btn" href="/ai-engineer">ما أبنيه بالذكاء الاصطناعي{% include arrow.html %}</a><ul><li>وكلاء يخدمون عملاءك</li><li>حجوزات وتذكيرات</li><li>مستشار يجيب من بياناتك</li><li>تقارير تصل إلى المدير</li><li>ذكاء داخل نظامك الحالي</li></ul></div></article>
   </div>
+  <p class="doors-all"><a class="btn dark" href="/projects">شاهد كل المشاريع{% include arrow.html %}</a></p>
 </section>
-
-<section class="pan work"><div class="pan-in"><div class="track">
-  <div class="pan-head"><p class="tag"><i aria-hidden="true"></i>المشاريع</p><h2 class="big">مشاريع <span>خرجت من الورق</span></h2><a class="btn dark" href="/projects">شاهد كل المشاريع{% include arrow.html %}</a></div>
-{% assign picks = "mudif,almadar,sijilpro" | split: "," %}{% for id in picks %}{% assign p = site.data.projects | where: "id", id | first %}
-  <article class="case">
-    <a class="case-img" href="/project-{{ id }}" tabindex="-1" aria-hidden="true">{% if id == "sijilpro" %}<img data-vt src="{{ p.images[0].src }}" alt="" loading="lazy">{% else %}<img data-vt src="/images/scene/{{ id }}.webp" alt="" loading="lazy">{% endif %}</a>
-    <div class="case-txt"><h3>{{ p.name }}</h3><a class="btn dark" href="/project-{{ id }}">قصة {{ p.name }}{% include arrow.html %}</a></div>
-    <dl><div><dt>قبل</dt><dd>{{ p.before }}</dd></div><div><dt>بعد</dt><dd>{{ p.after }}</dd></div></dl>
-  </article>
-{% endfor %}</div></div></section>
 {% include finale.html %}
-</div>

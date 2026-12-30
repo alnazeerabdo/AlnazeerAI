@@ -8,7 +8,7 @@
   /* ---- التمرير الناعم ---- */
   var lenis = null;
   if (!still && window.Lenis) {
-    lenis = new Lenis({ lerp: 0.085, anchors: { offset: 0 } });
+    lenis = window.lenis = new Lenis({ lerp: 0.085, anchors: { offset: 0 } });
     (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
   }
 
@@ -32,10 +32,10 @@
   }
   function span(c, t) { var s = document.createElement('span'); s.className = c; if (t) s.textContent = t; return s; }
 
-  var hero = $('.hero'), man = $('.hero .man'), ghost = $('.hero .ghost'), name = $('.hero .name'), talk = $('.hero .talk'), pola = $('.pola'), heroImg = $('.hero-img');
-  var fin = $('.fin-card'), finMan = $('.fin-card .man'), finGhost = $('.fin-card .ghost'), belt = $('.belt-in'), stars = $$('.state .star'), stateImg = $('.state-img');
-  var journey = $('.journey'), band = $('.band'), shots = $$('.shots div'), steps = $$('.steps li'), ticks = $$('.ticks i'), fab = $('.wa-fab');
-  var cards = $$('.card'), pans = $$('.pan'), projs = $$('.proj-img'), grow = $$('.cover,.cine'), drift = $$('.cell img,.plan-img img');
+  var hero = $('.hero'), man = $('.hero .man'), ghost = $('.hero .ghost'), name = $('.hero .name'), talk = $('.hero .talk'), heroImg = $('.hero-img');
+  var fin = $('.fin-card'), finMan = $('.fin-card .man'), finGhost = $('.fin-card .ghost');
+  var fab = $('.wa-fab');
+  var cards = $$('.card'), pans = $$('.pan'), projs = $$('.proj-img'), grow = $$('.cover,.cine');
   var heads = [], inks = [];
   if (live) {
     heads = $$('[data-w]').map(function (el) { return { el: el, words: split(el, function (w) { var o = span('w'), i = span('wi', w); o.appendChild(i); return [o, i]; }) }; });
@@ -48,9 +48,10 @@
     pans.forEach(function (p) { p.track = $('.track', p); p.dist = Math.max(0, p.track.scrollWidth - vw); p.style.height = vh + p.dist + 'px'; p.ol = p.matches('.path') ? $('ol', p) : null; p.cases = $$('.case', p); });
   }
   var out3 = function (x) { return 1 - Math.pow(1 - x, 3); }, io = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
-  var vel = 0, seen = scrollY, lastY = scrollY, born = performance.now(), mx = 0, my = 0, sx = 0, sy = 0, beltX = 0;
+  var vel = 0, seen = scrollY, lastY = scrollY, born = performance.now(), mx = 0, my = 0, sx = 0, sy = 0;
   if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', function (e) { mx = e.clientX / vw - .5; my = e.clientY / vh - .5; }, { passive: true });
   function t3(el, x, y, s) { if (el) el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + (s || 1).toFixed(4) + ')'; }
+  function on2(e) { var r = e.getBoundingClientRect(); return r.top < vh * .5 && r.bottom > vh * .8; }
   function on(r) { return r.top < vh && r.bottom > 0; }
 
   function tick(now) {
@@ -65,13 +66,9 @@
       t3(man, sx * -22, (1 - boot(80, 1300)) * vh * .2 + p * vh * .05 + sy * -8, 1 + p * .12);
       t3(ghost, sx * 34, (1 - boot(0, 1200)) * -60 + p * vh * .22, 1);
       t3(name, sx * -8, p * vh * -.16);
-      t3(talk, sx * 16, (1 - boot(500, 1000)) * 160 + p * vh * -.3); t3(pola, sx * 46, (1 - boot(350, 1100)) * vh * .5 + p * vh * -.5 + sy * 26);
-      if (pola) pola.style.transform += ' rotate(' + (-3 + sx * 5 - p * 6).toFixed(2) + 'deg)';
+      t3(talk, sx * 16, (1 - boot(500, 1000)) * 160 + p * vh * -.3);
       if (heroImg) t3(heroImg, sx * -18, p * vh * .16, 1.12 - boot(0, 1800) * .06 + p * .06);
     }
-    if (belt) { beltX = (beltX + .7 + Math.abs(vel) * .35) % (belt.scrollWidth / 3); belt.style.transform = 'translate3d(' + beltX.toFixed(1) + 'px,0,0)'; }
-    stars.forEach(function (s) { s.style.transform = 'rotate(' + (y * .16).toFixed(1) + 'deg)'; });
-    if (stateImg) { var sr = stateImg.parentNode.getBoundingClientRect(); if (on(sr)) stateImg.style.transform = 'translate3d(0,' + ((sr.top / vh - .3) * 90).toFixed(1) + 'px,0)'; }
 
     heads.forEach(function (h) {
       if (h.done) return;
@@ -85,27 +82,8 @@
       var n = Math.round(clamp((vh * .84 - r.top) / (r.height + vh * .28)) * k.words.length); if (n === k.n) return; k.n = n;
       k.words.forEach(function (w, i) { w.classList.toggle('on', i < n); });
     });
-    drift.forEach(function (i) { var r = i.parentNode.getBoundingClientRect(); if (on(r)) i.style.transform = 'translate3d(0,' + (-clamp((vh - r.top) / (vh + r.height)) * r.height * .14).toFixed(1) + 'px,0)'; });
 
-    var hideFab = !!talk && y < vh * .5;
-    if (journey) {
-      var jr = journey.getBoundingClientRect();
-      if (on(jr)) {
-        band.style.setProperty('--o', io(clamp((vh * .75 - jr.top) / (vh * .85))).toFixed(4));
-        var run = clamp(-jr.top / (jr.height - vh)) * 6 * 1.0001, cur = Math.min(5, Math.floor(run)); if (run > 0 && run < 6) hideFab = hideFab || vw < 801;
-        shots.forEach(function (s, i) {
-          var k = i ? io(clamp((run - i + .28) / .46)) : 1, seenBy = i < 5 && run > i + 1.3;
-          s.style.visibility = k > 0 && !seenBy ? 'visible' : 'hidden'; s.style.clipPath = k < 1 ? 'inset(' + ((1 - k) * 100).toFixed(2) + '% 0 0 0)' : '';
-          s.firstChild.style.transform = 'translate3d(' + (sx * -14).toFixed(1) + 'px,' + ((1 - k) * vh * .24).toFixed(1) + 'px,0) scale(' + (1.22 - clamp((run - i + .3) / 1.6) * .18).toFixed(4) + ')';
-        });
-        steps.forEach(function (s, i) {
-          var a = i ? out3(clamp((run - i + .1) / .3)) : 1, b = i < 5 ? clamp((run - i - .72) / .2) : 0, v = a > 0 && b < 1;
-          s.style.visibility = v ? 'visible' : 'hidden'; if (!v) return; s.style.opacity = (a * (1 - b)).toFixed(3);
-          s.children[0].style.transform = 'translate3d(0,' + ((1 - a) * 90 - b * 80).toFixed(1) + 'px,0)'; s.children[1].style.transform = 'translate3d(0,' + ((1 - a) * 150 - b * 50).toFixed(1) + 'px,0)';
-        });
-        ticks.forEach(function (t, i) { t.style.setProperty('--f', clamp(run - i).toFixed(3)); });
-      }
-    }
+    var film = $$('.film').some(on2), hideFab = film || (!!talk && y < vh * .5);
     cards.forEach(function (c, i) { var nx = cards[i + 1]; if (nx) c.style.setProperty('--s', clamp((vh - nx.getBoundingClientRect().top) / (vh * .86)).toFixed(3)); });
     pans.forEach(function (p) {
       var r = p.getBoundingClientRect(); if (!on(r)) return;
@@ -119,9 +97,9 @@
     fab.classList.toggle('hide', hideFab);
   }
 
-  var dark = $('.hero.pic');
+  var dark = $('.hero.pic,.film,.hero-bg'), open1 = hero || $('.film') || $('.hero-bg');
   function bar() {
-    var y = scrollY, past = hero ? y > hero.offsetHeight - 70 : y > 60;
+    var y = scrollY, past = open1 ? y > open1.offsetHeight - 70 : y > 60;
     head.dataset.on = dark && !past ? 'light' : 'dark'; head.classList.toggle('solid', past);
     if (head.classList.contains('open')) return;
     if (y > lastY + 4 && y > 200) head.classList.add('away'); else if (y < lastY - 4 || y < 200) head.classList.remove('away');

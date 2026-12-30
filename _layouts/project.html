@@ -4,7 +4,7 @@ layout: default
 {% assign p = site.data.projects | where: "id", page.project | first %}
 <article>
 {% capture acts %}{% if p.links %}<div class="acts">{% for l in p.links %}<a class="btn dark" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}{% include arrow.html %}</a>{% endfor %}</div>{% endif %}{% endcapture %}
-{% include top.html title=p.name lead=p.lead acts=acts %}
+{% assign shot = p.id | replace: "almadar", "deals" | replace: "sijilpro", "sijil" %}{% include top.html img=shot title=p.name lead=p.lead acts=acts %}
 <div class="over">
 <div class="sec">
   <div class="cover-wrap"><img class="cover" data-vt src="{{ p.images[0].src }}" alt="{{ p.images[0].alt }}" fetchpriority="high"></div>

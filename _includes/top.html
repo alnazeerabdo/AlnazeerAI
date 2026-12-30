@@ -1,5 +1,5 @@
-<section class="hero sub{% if include.img %} pic{% endif %}">
-  {% if include.img %}<img class="hero-img" src="/images/scene/{{ include.img }}.webp" width="1600" height="1067" alt="" fetchpriority="high">{% endif %}
+<section class="hero sub{% if include.img %} pic{% endif %}"{% if include.img %} data-film="{{ include.img }}"{% if include.light %} data-name="{{ include.light }}"{% endif %}{% endif %}>
+  {% if include.img %}<img class="hero-img" src="/images/film/{{ include.img }}.webp" alt="" fetchpriority="high">{% endif %}
   {% include lines.html %}
   <p class="ghost" aria-hidden="true">{{ include.ghost | default: include.title }}</p>
   <div class="hero-in">
