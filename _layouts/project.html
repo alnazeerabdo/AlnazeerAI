@@ -3,25 +3,23 @@ layout: default
 ---
 {% assign p = site.data.projects | where: "id", page.project | first %}
 <article>
-  <header class="page-top t-sun" data-theme="sun">
-    <div class="wrap">
-      <h1>{% include titles/{{ page.project }}.html %}</h1>
-      <p class="lead">{{ p.lead }}</p>
-      {% if p.links %}<div class="acts">{% for l in p.links %}<a class="btn" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}</div>{% endif %}
-    </div>
-  </header>
-  <div class="cover-band"><div class="wrap"><img class="cover" data-vt src="{{ p.images[0].src }}" alt="{{ p.images[0].alt }}" fetchpriority="high"></div></div>
+<section class="beat top-beat" data-scene="page"><div class="beat-in"><div class="say">
+  <h1 data-w>{{ p.name }}</h1>
+  <p>{{ p.lead }}</p>
+  {% if p.links %}<div class="acts">{% for l in p.links %}<a class="btn" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}</div>{% endif %}
+</div></div></section>
+<div class="sheet light">
+  <div class="cover-wrap"><img class="cover" data-vt src="{{ p.images[0].src }}" alt="{{ p.images[0].alt }}" fetchpriority="high"></div>
   <div class="wrap brief">
     <section><h2>فكرة المشروع</h2><p>{{ p.idea }}</p></section>
     <section><h2>{{ p.features_title }}</h2><ul class="dots">{% for f in p.features %}<li>{{ f }}</li>{% endfor %}</ul></section>
   </div>
+</div>
   {% if p.images.size > 1 %}
-  <section class="shots" aria-label="من داخل {{ p.name }}">
-    <div class="shots-row{% if p.id == 'sijilpro' %} tall{% endif %}" tabindex="0">{% for i in p.images offset:1 %}<figure><img src="{{ i.src }}" alt="{{ i.alt }}" loading="lazy"><figcaption>{{ i.alt }}</figcaption></figure>{% endfor %}</div>
-  </section>
+  <section class="sheet dark pan{% if p.id == 'sijilpro' %} tall{% endif %}" aria-label="من داخل {{ p.name }}"><div class="pan-in"><div class="track">{% for i in p.images offset:1 %}<figure><img src="{{ i.src }}" alt="{{ i.alt }}" loading="lazy"><figcaption>{{ i.alt }}</figcaption></figure>{% endfor %}</div></div></section>
   {% endif %}
   {% assign next = site.data.projects | first %}{% assign found = false %}
   {% for q in site.data.projects %}{% if found %}{% assign next = q %}{% break %}{% endif %}{% if q.id == p.id %}{% assign found = true %}{% endif %}{% endfor %}
-  <a class="next-up t-night" data-theme="night" href="/project-{{ next.id }}"><span class="wrap"><span>المشروع التالي</span><strong>{{ next.name }}</strong><span>{{ next.short }}</span></span></a>
+  <a class="sheet dark next-up" href="/project-{{ next.id }}"><span class="wrap"><span>المشروع التالي</span><strong>{{ next.name }}</strong><span>{{ next.short }}</span></span></a>
 </article>
 {% include finale.html %}

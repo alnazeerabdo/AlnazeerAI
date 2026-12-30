@@ -2,7 +2,7 @@
 layout: default
 ---
   <article class="post">
-    <header class="post-hero t-sun" data-theme="sun">
+    <header class="post-hero" data-scene="page">
       <div class="container">
         <nav class="breadcrumb" aria-label="مسار التصفح">
           <a href="{{ '/' | relative_url }}">الرئيسية</a>
@@ -33,6 +33,7 @@ layout: default
       </div>
     </header>
 
+    <div class="sheet light">
     {% if page.image and page.image != '' %}
     <div class="container post-cover-wrap">
       <figure class="post-cover">
@@ -132,6 +133,7 @@ layout: default
           <a href="{{ '/contact' | relative_url }}" class="btn">تواصل معي</a>
         </div>
       </aside>
+    </div>
     </div>
   </article>
   {% include finale.html %}

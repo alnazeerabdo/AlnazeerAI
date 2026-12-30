@@ -1,14 +1,13 @@
 ---
 layout: default
 ---
-<header class="page-top t-sun" data-theme="sun">
-  <div class="wrap">
-    <h1>{% include titles/blog.html %}</h1>
-    <p class="lead">أكتب هنا ما أتعلمه من بناء الأنظمة والذكاء الاصطناعي، بلغة يفهمها صاحب العمل. <a href="/feed.xml">تابع عبر RSS</a></p>
-  </div>
-</header>
-<section class="wrap posts t-paper" data-theme="paper">
+<section class="beat top-beat" data-scene="page"><div class="beat-in"><div class="say">
+  <h1 data-w>المدونة</h1>
+  <p>أكتب هنا ما أتعلمه من بناء الأنظمة والذكاء الاصطناعي، بلغة يفهمها صاحب العمل. <a href="/feed.xml">تابع عبر RSS</a></p>
+  
+</div></div></section>
+<section class="sheet light posts">
   {% for post in site.posts %}{% include post-card.html post=post %}{% else %}
-  <p class="lead">أول مقال في الطريق. <a href="/contact">اقترح موضوعاً</a> تريد أن أكتب عنه.</p>{% endfor %}
+  <p>أول مقال في الطريق. <a href="/contact">اقترح موضوعاً</a> تريد أن أكتب عنه.</p>{% endfor %}
 </section>
 {% include finale.html %}

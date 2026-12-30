@@ -1,0 +1,8 @@
+{
+  "name": "alnazeer-world",
+  "private": true,
+  "description": "المشهد ثلاثي الأبعاد. للبناء: npm install && npm run build",
+  "scripts": { "build": "esbuild world.js --bundle --minify --format=iife --target=es2020 --legal-comments=inline --outfile=../../assets/js/world.js" },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

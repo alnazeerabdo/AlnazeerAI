@@ -6,13 +6,12 @@ description: "مشاريع حقيقية نفّذتها لعملاء في الع�
 permalink: /projects.html
 section: projects
 ---
-<header class="page-top t-sun" data-theme="sun">
-  <div class="wrap">
-    <h1>{% include titles/projects.html %}</h1>
-    <p class="lead">أنظمة ومواقع وتطبيقات نفّذتها لعملاء في العالم العربي. كل واحد منها بدأ بفهم المشكلة أولاً.</p>
-  </div>
-</header>
-<div class="wrap t-paper proj-page" data-theme="paper">
+<section class="beat top-beat" data-scene="page"><div class="beat-in"><div class="say">
+  <h1 data-w>المشاريع</h1>
+  <p>أنظمة ومواقع وتطبيقات نفّذتها لعملاء في العالم العربي. كل واحد منها بدأ بفهم المشكلة أولاً.</p>
+  
+</div></div></section>
+<section class="sheet light proj-page">
   <div class="filter" role="group" aria-label="صنّف المشاريع">
     <button type="button" aria-pressed="true" data-f="all">كل المشاريع</button>
     <button type="button" aria-pressed="false" data-f="software">برمجيات</button>
@@ -20,12 +19,11 @@ section: projects
   </div>
   <div class="proj-list">
     {% for p in site.data.projects %}
-    <a class="proj" href="/project-{{ p.id }}" data-role="{{ p.role }}" style="--n:{{ forloop.index }}">
+    <a class="proj" href="/project-{{ p.id }}" data-role="{{ p.role }}">
       <span class="proj-img"><img data-vt src="{{ p.images[0].src }}" alt="" loading="{% if forloop.index < 3 %}eager{% else %}lazy{% endif %}"></span>
-      <h2>{{ p.name }}</h2>
-      <p>{{ p.short }}</p>
+      <span class="proj-txt"><strong>{{ p.name }}</strong><span>{{ p.short }}</span></span>
     </a>
     {% endfor %}
   </div>
-</div>
+</section>
 {% include finale.html %}
