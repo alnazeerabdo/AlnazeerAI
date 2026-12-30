@@ -6,12 +6,9 @@ description: "مشاريع حقيقية نفّذتها لعملاء في الع�
 permalink: /projects.html
 section: projects
 ---
-<section class="beat top-beat" data-scene="page"><div class="beat-in"><div class="say">
-  <h1 data-w>المشاريع</h1>
-  <p>أنظمة ومواقع وتطبيقات نفّذتها لعملاء في العالم العربي. كل واحد منها بدأ بفهم المشكلة أولاً.</p>
-  
-</div></div></section>
-<section class="sheet light proj-page">
+{% include top.html img="almadar" title="المشاريع" lead="أنظمة ومواقع وتطبيقات نفّذتها لعملاء في العالم العربي. كل واحد منها بدأ بفهم المشكلة أولاً." %}
+<div class="over">
+<section class="sec proj-page">
   <div class="filter" role="group" aria-label="صنّف المشاريع">
     <button type="button" aria-pressed="true" data-f="all">كل المشاريع</button>
     <button type="button" aria-pressed="false" data-f="software">برمجيات</button>
@@ -27,3 +24,4 @@ section: projects
   </div>
 </section>
 {% include finale.html %}
+</div>

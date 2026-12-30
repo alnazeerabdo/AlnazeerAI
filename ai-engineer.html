@@ -6,12 +6,11 @@ description: "أبني وكلاء ذكاء اصطناعي يردّون على ع
 permalink: /ai-engineer.html
 section: ai
 ---
-<section class="beat top-beat" data-scene="ai"><div class="beat-in"><div class="say">
-  <h1 data-w>مهندس ذكاء اصطناعي</h1>
-  <p>أضيف إلى عملك ذكاءً يعمل فعلاً: يرد على عملائك، ويجيب من بياناتك، ويعرف متى يتوقف ويسأل إنساناً.</p>
-  <div class="acts"><a class="btn" href="/contact?service=ai">ناقش مشروعك معي</a></div>
-</div></div></section>
-<section class="sheet dark deck"><h2 class="slide">ما أبنيه</h2>
+{% capture acts %}<a class="btn dark" href="/contact?service=ai">ناقش مشروعك معي{% include arrow.html %}</a>{% endcapture %}
+{% include top.html img="agent" title="مهندس ذكاء اصطناعي" ghost="ذكاء" lead="أضيف إلى عملك ذكاءً يعمل فعلاً: يرد على عملائك، ويجيب من بياناتك، ويعرف متى يتوقف ويسأل إنساناً." acts=acts href="/contact?service=ai" %}
+<div class="over">
+<section class="sec deck">
+  <div class="head2"><p class="tag"><i aria-hidden="true"></i>الخدمة</p><h2 class="big" data-w>ما <span>أبنيه</span></h2></div>
   <ul>
     <li class="card c1"><div><h3>وكلاء يخدمون عملاءك</h3><p>ردود كتابية وصوتية بالعربية على القنوات التي يستخدمها عملاؤك، مع تحويل المحادثة إلى موظف عند الحاجة.</p></div></li>
     <li class="card c2"><div><h3>حجوزات وتذكيرات</h3><p>يحجز الوكيل المواعيد ويغيّرها ويلغيها، ويذكّر العميل قبل موعده، ويتابع من لم يرد.</p></div></li>
@@ -20,8 +19,8 @@ section: ai
     <li class="card c5"><div><h3>ذكاء داخل نظامك الحالي</h3><p>أضيف طبقة ذكاء اصطناعي إلى تطبيق أو نظام موجود دون إعادة بنائه، كما فعلت في سجل برو.</p></div></li>
   </ul>
 </section>
-<section class="sheet light pan"><div class="pan-in"><div class="track">
-<div class="pan-head"><h2>من نظام بنيته لعميل</h2><p>هذه شاشات من نظام قائم. نظامك سيُبنى على قنواتك وبياناتك وطريقة عمل فريقك.</p></div>
+<section class="pan"><div class="pan-in"><div class="track">
+<div class="pan-head"><p class="tag"><i aria-hidden="true"></i>مثال</p><h2 class="big">من نظام <span>بنيته لعميل</span></h2><p>هذه شاشات من نظام قائم. نظامك سيُبنى على قنواتك وبياناتك وطريقة عمل فريقك.</p></div>
 <figure><img src="/images/ai/dashboard.webp" alt="اللوحة الرئيسية" loading="lazy" width="1890" height="843"><figcaption>ملخص لكل ما يحدث في المشروع على شاشة واحدة.</figcaption></figure>
 <figure><img src="/images/ai/inbox.webp" alt="محادثات كل القنوات" loading="lazy" width="1887" height="843"><figcaption>رسائل العملاء من كل القنوات في سجل واحد.</figcaption></figure>
 <figure><img src="/images/ai/advisor.webp" alt="المحادثة مع المستشار الذكي" loading="lazy" width="1893" height="814"><figcaption>تسأل عن بياناتك، فيجيب ويذكر مصدره.</figcaption></figure>
@@ -29,8 +28,8 @@ section: ai
 <figure><img src="/images/ai/reports.webp" alt="التقارير الدورية" loading="lazy" width="1880" height="843"><figcaption>تقرير أسبوعي يصل إلى المدير دون أن يطلبه.</figcaption></figure>
 <figure><img src="/images/ai/crm.webp" alt="سجل العملاء" loading="lazy" width="1879" height="843"><figcaption>سجل للعملاء، حتى لو لم يكن لديك نظام CRM.</figcaption></figure>
 </div></div></section>
-<section class="sheet dark pan path"><div class="pan-in"><div class="track">
-<div class="pan-head"><h2>من التخطيط إلى التحسين</h2></div>
+<section class="pan path"><div class="pan-in"><div class="track">
+<div class="pan-head"><p class="tag"><i aria-hidden="true"></i>الطريقة</p><h2 class="big">من التخطيط <span>إلى التحسين</span></h2></div>
 <ol><li><h3>التخطيط</h3><p>نختار عملية واحدة متكررة، ونحدد بياناتها وما يُسمح للوكيل أن يفعله.</p><p class="get">نطاق واضح وحدود مكتوبة.</p></li>
 <li><h3>البناء</h3><p>أربط الوكيل بقنواتك وأنظمتك ومصادر معلوماتك، وأختبره على أسئلة حقيقية.</p><p class="get">وكيل تجربه بنفسك قبل عملائك.</p></li>
 <li><h3>الإطلاق</h3><p>نبدأ بقناة واحدة أو فريق واحد، ثم نوسّع حين تطمئن للنتيجة.</p><p class="get">تشغيل تدريجي مع مسار تحويل إلى إنسان.</p></li>
@@ -38,11 +37,15 @@ section: ai
 <li><h3>التحسين</h3><p>أحدّث المعرفة والتعليمات، ونضيف مهمة جديدة حين تثبت الأولى.</p><p class="get">وكيل يفهم عملك أكثر مع الوقت.</p></li>
 </ol>
 </div></div></section>
-<section class="sheet dark vows"><h2 class="slide">ذكاء تثق أن تتركه يعمل</h2>
+<section class="sec vows">
+  <div class="head2"><p class="tag"><i aria-hidden="true"></i>الجودة</p><h2 class="big" data-w>ذكاء تثق <span>أن تتركه يعمل</span></h2></div>
+  <div class="vow-grid">
   <p data-ink><strong>أرقامه من بياناتك.</strong> كل رقم في الإجابة يأتي من بيانات عملك ويظهر معه مصدره.</p>
   <p data-ink><strong>قرارك أولاً.</strong> الخطوات الحساسة لا تُنفّذ من دون موافقتك.</p>
   <p data-ink><strong>يعرف حدوده.</strong> إن لم يجد الإجابة قالها، وحوّل العميل إلى إنسان.</p>
   <p data-ink><strong>تحت سيطرتك.</strong> تراجع كل ما قاله وفعله، وتعدّل معرفته في أي وقت.</p>
+  </div>
 </section>
 {% include related.html ids="mudif,sijilpro,almadar" title="أنظمة ذكية بنيتها" %}
 {% include finale.html %}
+</div>

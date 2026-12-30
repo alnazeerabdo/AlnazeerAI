@@ -1,0 +1,10 @@
+<section class="hero sub{% if include.img %} pic{% endif %}">
+  {% if include.img %}<img class="hero-img" src="/images/scene/{{ include.img }}.webp" width="1600" height="1067" alt="" fetchpriority="high">{% endif %}
+  {% include lines.html %}
+  <p class="ghost" aria-hidden="true">{{ include.ghost | default: include.title }}</p>
+  <div class="hero-in">
+    <div class="hero-say"><p>{{ include.lead }}</p>{{ include.acts }}</div>
+    <h1 class="name">{{ include.title }}</h1>
+    {% include talk.html href=include.href %}
+  </div>
+</section>

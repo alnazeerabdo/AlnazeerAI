@@ -2,7 +2,8 @@
 layout: default
 ---
   <article class="post">
-    <header class="post-hero" data-scene="page">
+    <header class="post-hero hero-bg">
+      {% include lines.html %}
       <div class="container">
         <nav class="breadcrumb" aria-label="مسار التصفح">
           <a href="{{ '/' | relative_url }}">الرئيسية</a>
@@ -33,7 +34,7 @@ layout: default
       </div>
     </header>
 
-    <div class="sheet light">
+    <div class="over">
     {% if page.image and page.image != '' %}
     <div class="container post-cover-wrap">
       <figure class="post-cover">

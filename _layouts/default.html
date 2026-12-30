@@ -64,8 +64,8 @@
 <meta name="twitter:description" content="{{ meta_description | escape }}">
 <meta name="twitter:image" content="{{ og_image }}">
 
-<meta name="theme-color" content="#0c1236">
-<link rel="preload" href="{{ '/assets/fonts/readex-pro-arabic-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#E9B44C">
+<link rel="preload" href="{{ '/assets/fonts/plex-arabic-700.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.asset_version }}">
 {% if site.chat_enabled %}<link rel="stylesheet" href="{{ '/assets/css/chat.css' | relative_url }}?v={{ site.asset_version }}">{% endif %}
 <script>{% include transitions.js %}</script>
@@ -111,7 +111,6 @@
 </head>
 <body>
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
-<canvas id="world" aria-hidden="true"></canvas>
 {% include header.html %}
 <main id="main">
 {{ content }}
@@ -119,7 +118,6 @@
 {% include footer.html %}
 {% if site.chat_enabled %}{% include chat.html %}{% endif %}
 <script src="{{ '/assets/js/lenis.min.js' | relative_url }}" defer></script>
-<script src="{{ '/assets/js/world.js' | relative_url }}?v={{ site.asset_version }}" defer></script>
 <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.asset_version }}" defer></script>
 {% if site.chat_enabled %}<script src="{{ '/assets/js/chat.js' | relative_url }}?v={{ site.asset_version }}" defer></script>{% endif %}
 </body>

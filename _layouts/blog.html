@@ -1,13 +1,11 @@
 ---
 layout: default
 ---
-<section class="beat top-beat" data-scene="page"><div class="beat-in"><div class="say">
-  <h1 data-w>المدونة</h1>
-  <p>أكتب هنا ما أتعلمه من بناء الأنظمة والذكاء الاصطناعي، بلغة يفهمها صاحب العمل. <a href="/feed.xml">تابع عبر RSS</a></p>
-  
-</div></div></section>
-<section class="sheet light posts">
+{% include top.html img="idea" title="المدونة" lead="أكتب هنا ما أتعلمه من بناء الأنظمة والذكاء الاصطناعي، بلغة يفهمها صاحب العمل. <a href='/feed.xml'>تابع عبر RSS</a>" %}
+<div class="over">
+<section class="sec posts">
   {% for post in site.posts %}{% include post-card.html post=post %}{% else %}
   <p>أول مقال في الطريق. <a href="/contact">اقترح موضوعاً</a> تريد أن أكتب عنه.</p>{% endfor %}
 </section>
 {% include finale.html %}
+</div>

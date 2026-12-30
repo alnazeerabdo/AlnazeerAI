@@ -4,8 +4,5 @@ title: "الصفحة غير موجودة"
 permalink: /404.html
 sitemap: false
 ---
-<section class="beat top-beat lost" data-scene="plan"><div class="beat-in"><div class="say">
-  <h1 data-w>نقطة خارج السطر</h1>
-  <p>هذه الصفحة غير موجودة. ربما تغيّر رابطها أو حُذفت.</p>
-  <div class="acts"><a class="btn" href="/">ارجع إلى الرئيسية</a><a class="lnk" href="/projects">شاهد المشاريع</a></div>
-</div></div></section>
+{% capture acts %}<div class="acts"><a class="btn dark" href="/">ارجع إلى الرئيسية{% include arrow.html %}</a><a class="lnk" href="/projects">شاهد المشاريع</a></div>{% endcapture %}
+{% include top.html img="plan" title="نقطة خارج السطر" ghost="404" lead="هذه الصفحة غير موجودة. ربما تغيّر رابطها أو حُذفت." acts=acts %}

@@ -6,12 +6,11 @@ description: "أبني المواقع والمتاجر وتطبيقات الجو
 permalink: /software-engineer.html
 section: software
 ---
-<section class="beat top-beat" data-scene="software"><div class="beat-in"><div class="say">
-  <h1 data-w>مهندس برمجيات</h1>
-  <p>أبني الهيكل الذي يقف عليه عملك: مواقع ومتاجر وتطبيقات وأنظمة إدارة، تتحمل النمو ويسهل تطويرها بعد سنوات.</p>
-  <div class="acts"><a class="btn" href="/contact?service=software">ناقش مشروعك معي</a></div>
-</div></div></section>
-<section class="sheet dark deck"><h2 class="slide">ما أبنيه</h2>
+{% capture acts %}<a class="btn dark" href="/contact?service=software">ناقش مشروعك معي{% include arrow.html %}</a>{% endcapture %}
+{% include top.html img="code" title="مهندس برمجيات" ghost="برمجيات" lead="أبني الهيكل الذي يقف عليه عملك: مواقع ومتاجر وتطبيقات وأنظمة إدارة، تتحمل النمو ويسهل تطويرها بعد سنوات." acts=acts href="/contact?service=software" %}
+<div class="over">
+<section class="sec deck">
+  <div class="head2"><p class="tag"><i aria-hidden="true"></i>الخدمة</p><h2 class="big" data-w>ما <span>أبنيه</span></h2></div>
   <ul>
     <li class="card c1"><div><h3>مواقع وصفحات هبوط</h3><p>أدرس عملك وعملاءك ومنافسيك أولاً، ثم أصمّم رحلة تجعل الزائر يفهم قيمتك ويصل إلى زر التواصل أو الشراء دون تردد.</p></div></li>
     <li class="card c2"><div><h3>متاجر إلكترونية</h3><p>تجربة شراء كاملة من التصنيفات إلى السلة والدفع والتوصيل، بالعربية والإنجليزية عند الحاجة.</p></div></li>
@@ -21,8 +20,8 @@ section: software
     <li class="card c6"><div><h3>تنفيذ تقني للوكالات</h3><p>أعمل خلف الكواليس باسم وكالتك أو شركتك، بنقطة تواصل واحدة وسرية كاملة وتسليم مرحلي تختبره قبل الإطلاق.</p></div></li>
   </ul>
 </section>
-<section class="sheet light pan path"><div class="pan-in"><div class="track">
-<div class="pan-head"><h2>من التخطيط إلى التحسين</h2></div>
+<section class="pan path"><div class="pan-in"><div class="track">
+<div class="pan-head"><p class="tag"><i aria-hidden="true"></i>الطريقة</p><h2 class="big">من التخطيط <span>إلى التحسين</span></h2></div>
 <ol><li><h3>التخطيط</h3><p>أفهم سير العمل والمستخدمين، وأحدد النطاق والأولويات.</p><p class="get">خارطة مشروع واضحة ونسخة أولى محددة.</p></li>
 <li><h3>البناء</h3><p>أكتب كوداً مرتباً على مراحل قصيرة، وأعرض عليك كل مرحلة.</p><p class="get">نسخة تجربها بنفسك قبل الإطلاق.</p></li>
 <li><h3>الإطلاق</h3><p>أجهّز الاستضافة والصلاحيات والنسخ الاحتياطي، وأنقل بياناتك.</p><p class="get">نظام يعمل، وفريق مدرَّب على استخدامه.</p></li>
@@ -30,11 +29,15 @@ section: software
 <li><h3>التحسين</h3><p>أراجع الاستخدام معك، ونضيف ما يحتاجه العمل فعلاً.</p><p class="get">نظام يكبر معك بدل أن تعيد بناءه.</p></li>
 </ol>
 </div></div></section>
-<section class="sheet dark vows"><h2 class="slide">ماذا أقصد بجاهز للإنتاج</h2>
+<section class="sec vows">
+  <div class="head2"><p class="tag"><i aria-hidden="true"></i>الجودة</p><h2 class="big" data-w>ماذا أقصد <span>بجاهز للإنتاج</span></h2></div>
+  <div class="vow-grid">
   <p data-ink><strong>يتوسّع.</strong> بنية مرتبة تسمح بإضافة صفحات وميزات ومستخدمين دون البدء من الصفر.</p>
   <p data-ink><strong>يحمي بياناتك.</strong> صلاحية واضحة لكل دور، ومراعاة لمتطلبات حماية البيانات المحلية.</p>
   <p data-ink><strong>يعود بعد العطل.</strong> نسخ احتياطي منتظم وخطة استعادة مجهّزة مسبقاً.</p>
   <p data-ink><strong>يناسب حجمك.</strong> استضافة سريعة بتكلفة معقولة، لا أكثر مما تحتاج ولا أقل.</p>
+  </div>
 </section>
 {% include related.html ids="almadar,spectrababy,rulva" title="أنظمة ومواقع بنيتها" %}
 {% include finale.html %}
+</div>

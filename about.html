@@ -6,34 +6,28 @@ description: "أنا النذير عبدالمنعم. بدأت مبرمج موا
 permalink: /about.html
 section: about
 ---
-<section class="beat hero" data-scene="about"><div class="beat-in">
-  <div class="say"><h1 data-w>أنا النذير</h1><p>أبني الأنظمة من التخطيط إلى التحسين المستمر، وأبقى مسؤولاً عنها بعد أن تعمل.</p></div>
+<section class="hero" id="hero">
+  {% include lines.html %}
+  <p class="ghost" aria-hidden="true">النذير</p>
   <img class="man" src="/images/alnazeer-cutout.webp" width="676" height="565" alt="النذير عبدالمنعم" fetchpriority="high">
-</div></section>
-<section class="beat " data-scene="build">
-  <div class="beat-in">
-    <div class="say"><h2 data-w>بدأت بالمواقع</h2><p>دخلت سوق العمل في 2019 مبرمجاً متخصصاً في بناء المواقع. تعلمت أن الموقع الجيد يبدأ بفهم من سيزوره، لا باختيار ألوانه.</p></div>
-  </div>
+  <div class="hero-in"><div class="hero-say"><p>أبني الأنظمة من التخطيط إلى التحسين المستمر، وأبقى مسؤولاً عنها بعد أن تعمل.</p></div><h1 class="name">أنا النذير</h1>{% include talk.html %}</div>
 </section>
-<section class="beat " data-scene="scale">
-  <div class="beat-in">
-    <div class="say"><h2 data-w>ثم التطبيقات والأنظمة</h2><p>انتقلت إلى تطبيقات الجوال، ثم إلى أنظمة تدير العملاء والمبيعات والحجوزات. هناك صار السؤال مختلفاً: هل سيصمد النظام حين يكبر العمل؟</p></div>
-  </div>
+<div class="over">
+<section class="sec chaps">
+  <article class="chap"><h2 class="big" data-w>بدأت <span>بالمواقع</span></h2><p>دخلت سوق العمل في 2019 مبرمجاً متخصصاً في بناء المواقع. تعلمت أن الموقع الجيد يبدأ بفهم من سيزوره، لا باختيار ألوانه.</p></article>
+  <article class="chap"><h2 class="big" data-w>ثم <span>التطبيقات والأنظمة</span></h2><p>انتقلت إلى تطبيقات الجوال، ثم إلى أنظمة تدير العملاء والمبيعات والحجوزات. هناك صار السؤال مختلفاً: هل سيصمد النظام حين يكبر العمل؟</p></article>
+  <article class="chap"><h2 class="big" data-w>ثم <span>الذكاء الاصطناعي</span></h2><p>أضفت الذكاء الاصطناعي إلى ما أبنيه لأجعل النماذج تخدم عملاً حقيقياً: ترد على العملاء، وتؤتمت المهام، وتجيب من البيانات.</p></article>
+  <article class="chap"><h2 class="big" data-w>واليوم <span>أبقى بعد الإطلاق</span></h2><p>أكثر من 40 مشروعاً في 7 سنوات علّمتني أن أصعب جزء يبدأ حين يستخدم الناس النظام. لذلك أراقب وأدعم وأحسّن، ولا أختفي بعد التسليم.</p></article>
 </section>
-<section class="beat " data-scene="ai">
-  <div class="beat-in">
-    <div class="say"><h2 data-w>ثم الذكاء الاصطناعي</h2><p>أضفت الذكاء الاصطناعي إلى ما أبنيه لأجعل النماذج تخدم عملاً حقيقياً: ترد على العملاء، وتؤتمت المهام، وتجيب من البيانات.</p></div>
-  </div>
-</section>
-<section class="beat " data-scene="monitor">
-  <div class="beat-in">
-    <div class="say"><h2 data-w>واليوم أبقى بعد الإطلاق</h2><p>أكثر من 40 مشروعاً في 7 سنوات علّمتني أن أصعب جزء يبدأ حين يستخدم الناس النظام. لذلك أراقب وأدعم وأحسّن، ولا أختفي بعد التسليم.</p></div>
-  </div>
-</section>
-<section class="sheet dark vows"><h2 class="slide">كيف أعمل معك</h2>
+<div class="cine"><img src="/images/appointmentcover.webp" width="1082" height="579" alt="" loading="lazy"></div>
+<section class="sec vows">
+  <div class="head2"><p class="tag"><i aria-hidden="true"></i>الطريقة</p><h2 class="big" data-w>كيف <span>أعمل معك</span></h2></div>
+  <div class="vow-grid">
   <p data-ink><strong>أفهم أولاً.</strong> أجلس معك وأركز على احتياجك قبل اقتراح أي حل.</p>
   <p data-ink><strong>أعطيك خارطة.</strong> تخرج من الجلسة الأولى بحل عام واضح، مجاناً.</p>
   <p data-ink><strong>أنفّذ على مراحل.</strong> ترى كل مرحلة وتجربها قبل أن ننتقل إلى التالية.</p>
   <p data-ink><strong>لا أبيعك تقنية.</strong> ما الذي سيوفر وقتك ويرفع دخلك فعلاً؟ هذا ما أبنيه.</p>
+  </div>
 </section>
 {% include finale.html %}
+</div>
