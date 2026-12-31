@@ -8,7 +8,7 @@
   /* ---- التمرير الناعم ---- */
   var lenis = null;
   if (!still && window.Lenis) {
-    lenis = window.lenis = new Lenis({ lerp: 0.085, anchors: { offset: 0 } });
+    lenis = window.lenis = new Lenis({ lerp: 0.12, anchors: { offset: 0 } });
     (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
   }
 
@@ -61,62 +61,67 @@
   /* ما هو خارج الشاشة يتوقف */
   if (!still && window.IntersectionObserver) {
     var away = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('rest', !e.isIntersecting); }); });
-    $$('.gridbg,.ship,.end-r,.hero .acts').forEach(function (e) { away.observe(e); });
+    $$('.ship,.end-r,.hero .acts,.stack').forEach(function (e) { away.observe(e); });
   }
 
   /* ---- العنوان ---- */
   var rot = $$('.rot em'), ri = 0;
   if (!still && rot.length) setInterval(function () { rot[ri].className = 'off'; ri = (ri + 1) % rot.length; rot[ri].className = ''; void rot[ri].offsetWidth; rot[ri].className = 'on'; }, 3400);
 
-  /* ---- الرحلة: الأقسام تتحرك مع الصاروخ (rocket.js) ---- */
-  var flight = window.flight = window.flight || { stage: -1, night: 0 };
-  var vh = innerHeight, vw = root.clientWidth, narrow = vw < 860, pans = $$('.pan');
-  var skies = $$('[data-sky]'), who = $('.who-s'), chs = $$('.chs li'), how = $('.how'), lis = $$('.stp li'), stp = $('.stp'), cur = -1, footY = 1e9;
-  var built = $('.built'), cards = $$('.pj'), hero = $('.go-up .hero-t'), route = $('#route'), ra = $$('#route a'), flies = $$('[data-fly]').map(function (e) { return { e: e, d: e.dataset.fly, v: -1 }; });
-  function step(n) { if (n === cur) return; cur = n; lis.forEach(function (l, i) { l.classList.toggle('on', i === n); }); }
-  function prog(s) { var r = s.getBoundingClientRect(); return { r: r, q: clamp(-r.top / (r.height - vh || 1)), on: r.top < vh && r.bottom > 0 }; }
-  function go(y) { lenis ? lenis.scrollTo(y) : scrollTo(0, y); }
-  if (how) lis.forEach(function (l, i) { if (!still) l.addEventListener('click', function () { go(how.getBoundingClientRect().top + scrollY + (how.offsetHeight - vh) * (i + .95) / 6.3); }); });
-  function measure() {
-    vh = innerHeight; vw = root.clientWidth; narrow = vw < 860;
-    pans.forEach(function (p) { p.track = $('.track', p); p.dist = Math.max(0, p.track.scrollWidth - vw); p.style.height = vh + p.dist + 'px'; });
-    flies.forEach(function (f) { var y = 0, e = f.e; while (e) { y += e.offsetTop; e = e.offsetParent; } f.y = y; f.h = f.e.offsetHeight; f.v = -1; });
-    footY = $('.foot').offsetTop; if (built) flight.nightAt = how.offsetTop;
-  }
-  function tick() {
-    requestAnimationFrame(tick);
-    var y = scrollY, p;
-    if (skies.length) {
-      var s = skies[0], ch = -1; skies.forEach(function (e) { var t = e.getBoundingClientRect().top; if (t < vh * .55) { s = e; ch = e.dataset.ch === undefined ? -1 : +e.dataset.ch; } });
-      if (root.dataset.sky !== s.dataset.sky) { root.dataset.sky = s.dataset.sky; flight.night = s.dataset.sky === 'ink' ? 1 : 0; }
-      if (y + vh > footY + 60) ch = -1;
-      if (route.cur !== ch) { route.cur = ch; route.classList.toggle('on', ch >= 0); ra.forEach(function (a, i) { a.classList.toggle('on', i === ch); a.classList.toggle('past', i < ch); }); }
-      route.style.setProperty('--p', clamp(y / (root.scrollHeight - vh)).toFixed(4));
-    }
-    if (hero && y < vh * 1.2) { p = clamp(y / (vh * .62)); hero.style.transform = p ? 'translate3d(0,' + (p * p * vh * .42).toFixed(1) + 'px,0) scale(' + (1 - p * .1).toFixed(4) + ')' : ''; hero.style.opacity = p ? (1 - p * 1.1).toFixed(3) : ''; }
-    if (who && (p = prog(who)).on) {
-      who.style.setProperty('--w', (clamp(p.q / .06) * clamp((1 - p.q) / .07)).toFixed(3));
-      who.style.setProperty('--t', clamp((vh * .34 - p.r.top) / (vh * .36)).toFixed(3)); var c = clamp((p.q - .14) / .66); who.style.setProperty('--p', c.toFixed(3)); chs.forEach(function (l, i) { l.classList.toggle('on', c > i / (chs.length - 1) - .04); });
-    }
-    if (how) { p = prog(how); flight.stage = p.r.top > 0 ? -1 : Math.min(5.92, -.4 + p.q * 6.33); if (p.on) { step(Math.max(0, Math.min(5, Math.floor(flight.stage + .02)))); stp.style.setProperty('--p', p.q.toFixed(4)); } }
-    if (built && (p = prog(built)).on) {
-      var n = cards.length, k = p.q * (n + 1.5) - 1.35; built.style.setProperty('--h', clamp(1 - (k + .95) * 2.2).toFixed(3));
-      cards.forEach(function (c, i) {
-        var u = k - i, vis = u > -2.7 && u < .82; if (c.vis !== vis) { c.vis = vis; c.style.visibility = vis ? 'visible' : 'hidden'; } if (!vis) return;
-        var z = (u < 0 ? -1700 : 1250) * Math.pow(Math.abs(u), 1.55), side = i % 2 ? -1 : 1, x = side * (narrow ? vw * .035 : vw * .235) * (1 + Math.max(0, u) * .6), yy = narrow ? -vh * .1 - Math.max(0, u) * vh * .12 : ((i % 3) - 1) * vh * .05;
-        c.style.transform = 'translate(-50%,-50%) translate3d(' + x.toFixed(1) + 'px,' + yy.toFixed(1) + 'px,' + z.toFixed(1) + 'px) rotateY(' + (narrow ? 0 : side * 13 * (1 - Math.abs(u) * .4)).toFixed(2) + 'deg)';
-        c.style.opacity = (u < 0 ? clamp((u + 2.7) / 1.5) : clamp((.8 - u) / .3)).toFixed(3); c.style.zIndex = 20 - i; c.style.pointerEvents = Math.abs(u) < .5 ? 'auto' : 'none';
+  /* ---- رحلة الصاروخ: صور جاهزة من نموذج ثلاثي الأبعاد (_src)، لا محرك ثلاثي الأبعاد في المتصفح ---- */
+  var ship = $('#ship'), vh = innerHeight, vw = root.clientWidth, pans = $$('.pan');
+  function pageBox(e) { var y = 0, x = 0, w = e.offsetWidth, h = e.offsetHeight; while (e) { y += e.offsetTop; x += e.offsetLeft; e = e.offsetParent; } return { x: x, y: y, w: w, h: h }; }
+  function sm(x) { x = clamp(x); return x * x * (3 - 2 * x); }
+  if (ship && !still) (function () {
+    var cv = $('canvas', ship), g = cv.getContext('2d'), fl = $('.fl', ship), pad = $('.pad-i'), path = $('#track path'), svg = $('#track'), main = $('#main');
+    if (!g) return;
+    var sheet = new Image(), ready = false, pts = [], S = 1, S0 = 1, Y0 = 0, X0 = 0, Yend = 0, cur = null, turn = 0, want = 0, acc = 0, py = scrollY, last = 0, frame = -1, thrust = 0, idle = 0, busy = false;
+    function measure() {
+      vh = innerHeight; vw = root.clientWidth; var phone = vw < 900, p = pageBox(pad);
+      S = (phone ? Math.min(118, vh * .15) : Math.min(270, vh * .36)) / 480; S0 = p.h * .965 / 480; X0 = p.x + p.w / 2; Y0 = p.y + p.h * .39;
+      pts = [[X0, Y0, .5], [X0, Math.max(Y0, vh * .9), .5]];
+      $$('[data-lane]').forEach(function (e, i) {
+        var b = pageBox(e), x = b.x + b.w / 2, fy = phone ? +e.dataset.fy || .5 : .5;
+        if (phone && !b.w) { b = pageBox(e.parentNode); x = vw * .5; }
+        if (phone) x = vw * (i % 2 ? .3 : .7);
+        pts.push([x, b.y + 60, fy], [x, b.y + b.h - 60, fy]);
       });
+      var e = pageBox($('[data-end]')); Yend = e.y + e.h / 2; pts.push([e.x + e.w / 2, Yend - 130, .5], [e.x + e.w / 2, Yend, .5]);
+      for (var i = 1; i < pts.length; i++) if (pts[i][1] <= pts[i - 1][1]) pts[i][1] = pts[i - 1][1] + 1;
+      var d = 'M' + X0.toFixed(1) + ' ' + Y0.toFixed(1), top0 = pageBox(main).y; for (var y = Y0; y < Yend; y += 28) d += 'L' + at(y)[0].toFixed(1) + ' ' + y.toFixed(0);
+      path.setAttribute('d', d); svg.setAttribute('height', Math.ceil(Yend)); svg.setAttribute('width', vw); svg.style.top = -top0 + 'px'; cur = null; wake();
     }
-    flies.forEach(function (f) {
-      var a = clamp((y + vh - f.y - 20) / (vh * .5)), o = clamp((f.y + f.h - y - 40) / (vh * .3)), v = 1 - Math.pow(1 - a, 3), w = f.d === 'u' ? v : v; o = o < 1 ? 1 - Math.pow(1 - o, 2) : 1; var key = v + o * 10; if (f.v === key) return; f.v = key;
-      var m = 1 - w, x = f.d === 'u' ? 0 : (f.d === 'r' ? 1 : -1), amp = narrow ? 60 : vw * .2;
-      f.e.style.transform = m + (1 - o) < .001 ? '' : 'perspective(1400px) translate3d(' + (x * (m * amp + (1 - o) * amp * .5)).toFixed(1) + 'px,' + (m * vh * (x ? .06 : .16) - (1 - o) * 40).toFixed(1) + 'px,0) rotateY(' + (x * m * -26).toFixed(2) + 'deg) rotateX(' + (x ? 0 : m * 24).toFixed(2) + 'deg)';
-      f.e.style.opacity = (Math.min(1, a * 1.8) * (.25 + .75 * o)).toFixed(3);
-    });
-    pans.forEach(function (p) { var r = p.getBoundingClientRect(); if (r.top > vh || r.bottom < 0) return; p.track.style.transform = 'translate3d(' + (clamp(-r.top / (r.height - vh || 1)) * p.dist).toFixed(1) + 'px,0,0)'; });
+    function at(y) { var i = 1; while (i < pts.length - 1 && y > pts[i][1]) i++; var a = pts[i - 1], b = pts[i], t = sm((y - a[1]) / (b[1] - a[1])); return [a[0] + (b[0] - a[0]) * t, a[2] + (b[2] - a[2]) * t]; }
+    function draw(yaw) { var n = Math.max(0, Math.min(24, Math.round(yaw * 12) + 12)); if (n === frame || !ready) return; frame = n; g.clearRect(0, 0, 288, 480); g.drawImage(sheet, n % 5 * 288, Math.floor(n / 5) * 480, 288, 480, 0, 0, 288, 480); }
+    function tick(now) {
+      var dt = Math.min(.05, (now - last) / 1000), y = scrollY, dy = y - py; last = now; py = y;
+      /* اتجاه الأنف: إلى الأسفل مع النزول وإلى الأعلى مع الصعود */
+      acc = dy * acc < 0 ? dy : Math.max(-60, Math.min(60, acc + dy)); if (acc > 8) want = 1; else if (acc < -8) want = 0;
+      var q = sm(y / (vh * .7)), fy = at(y + vh * .5)[1], Yf = y + fy * vh, Y = Y0 + (Yf - Y0) * q - Math.sin(Math.PI * clamp(y / (vh * .55))) * vh * (vw < 900 ? .08 : .2);
+      var goal = want, near = clamp((Yf - (Yend - vh * .34)) / (vh * .3)); if (y < vh * .3 || near > .12) goal = 0; Y = Math.min(Y, Yend);
+      turn += (goal - turn) * (1 - Math.exp(-dt * 5.5)); if (Math.abs(goal - turn) < .002) turn = goal;
+      var x = at(Y)[0], slope = Math.atan((at(Y + 40)[0] - at(Y - 40)[0]) / 80) * (1 - near) * q, sy = Y - y, sc = S0 + (S - S0) * sm(y / (vh * .75)); sc *= 1 + near * .25;
+      if (!cur) cur = { x: x, y: sy, a: slope, s: sc }; var k = 1 - Math.exp(-dt * 13); cur.x += (x - cur.x) * k; cur.y += (sy - cur.y) * (y < 4 || near > .98 ? 1 : k); cur.a += (slope - cur.a) * (1 - Math.exp(-dt * 7)); cur.s += (sc - cur.s) * k;
+      var th = y < 3 || near > .97 ? 0 : .55 + Math.min(.6, Math.abs(dy) / 45); thrust += (th - thrust) * (1 - Math.exp(-dt * 9));
+      ship.style.transform = 'translate3d(' + (cur.x - 144).toFixed(2) + 'px,' + (cur.y - 240).toFixed(2) + 'px,0) rotate(' + (turn * 180 - cur.a * 57.3).toFixed(2) + 'deg) scale(' + cur.s.toFixed(4) + ')';
+      fl.style.transform = 'scale(' + (.8 + thrust * .25).toFixed(3) + ',' + thrust.toFixed(3) + ')';
+      draw((Math.sin(Math.PI * turn) * .9 + Math.sin(Y / 520) * .5 + cur.a * .5) * q * (1 - near));
+      var moved = Math.abs(dy) > .05 || Math.abs(goal - turn) > 0 || Math.abs(x - cur.x) > .1 || Math.abs(sy - cur.y) > .1 || Math.abs(th - thrust) > .005 || Math.abs(slope - cur.a) > .001 || Math.abs(sc - cur.s) > .0005;
+      idle = moved ? 0 : idle + 1; if (idle < 4) requestAnimationFrame(tick); else busy = false;
+      pad.parentNode.classList.toggle('lift', y > vh * .04);
+    }
+    function wake() { if (busy || !ready) return; busy = true; idle = 0; last = performance.now() - 16; requestAnimationFrame(tick); }
+    addEventListener('scroll', wake, { passive: true });
+    function start() { ready = true; root.classList.add('fly'); measure(); addEventListener('resize', measure); if (window.ResizeObserver) new ResizeObserver(measure).observe(main); }
+    sheet.src = $('.pad-i').getAttribute('src').replace('pad.webp', 'rocket-sheet.webp'); (sheet.decode ? sheet.decode() : new Promise(function (r) { sheet.onload = r; })).then(start, function () {});
+  })();
+
+  /* ---- الشاشات الأفقية في صفحات الخدمات والمشاريع ---- */
+  if (pans.length && !still) {
+    var size = function () { vh = innerHeight; vw = root.clientWidth; pans.forEach(function (p) { p.track = $('.track', p); p.dist = Math.max(0, p.track.scrollWidth - vw); p.style.height = vh + p.dist + 'px'; }); slide(); };
+    var slide = function () { pans.forEach(function (p) { var r = p.getBoundingClientRect(); if (r.top > vh || r.bottom < 0) return; p.track.style.transform = 'translate3d(' + (clamp(-r.top / (r.height - vh || 1)) * p.dist).toFixed(1) + 'px,0,0)'; }); };
+    size(); addEventListener('resize', size); addEventListener('load', size); addEventListener('scroll', slide, { passive: true });
   }
-  if (!still) { measure(); addEventListener('resize', measure); addEventListener('load', measure); if (window.ResizeObserver) new ResizeObserver(measure).observe(document.body); requestAnimationFrame(tick); }
 
   /* ---- تصفية المشاريع ---- */
   var list = $('.grid2.list');

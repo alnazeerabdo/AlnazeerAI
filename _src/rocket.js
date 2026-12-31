@@ -1,6 +1,7 @@
-/* الصاروخ: مشهد three.js واحد يرافق الصفحة الرئيسية.
-   البناء: esbuild _src/rocket.js --bundle --minify --format=iife --outfile=assets/js/rocket.js (three 0.18x)
-   كل .dock في الصفحة محطة: مكانه وحجمه يحددان وضع الصاروخ، وبين المحطات يطير. */
+/* نموذج الصاروخ (three.js). لا يُحمّل في الموقع، بل يُصوَّر مرة واحدة إلى صور ثابتة:
+   1) esbuild _src/rocket.js --bundle --format=iife --outfile=/tmp/rocket.js
+   2) node _src/render.js /tmp/rocket.js /tmp/shots
+   3) python3 _src/pack.py /tmp/shots   (ثم flame.webp يُقص من لهب صورة fly) */
 import { WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, LineSegments, Points, BufferGeometry, Float32BufferAttribute, LatheGeometry, TorusGeometry, SphereGeometry, IcosahedronGeometry, CylinderGeometry, BoxGeometry, ExtrudeGeometry, EdgesGeometry, PlaneGeometry, Shape, Vector2, Vector3, Matrix4, Color, CatmullRomCurve3, MeshPhysicalMaterial, MeshStandardMaterial, MeshBasicMaterial, LineBasicMaterial, PointsMaterial, ShaderMaterial, DirectionalLight, PMREMGenerator, DoubleSide, BackSide, ACESFilmicToneMapping } from 'three';
 
 (function () {
@@ -16,7 +17,7 @@ import { WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, Li
   var io = function (a, b, x) { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
   var back = function (x) { x = clamp(x) - 1; return 1 + 2.4 * x * x * x + 1.4 * x * x; };
   var mix = function (a, b, t) { return a + (b - a) * t; };
-  var GOLD = 0xE9B44C, INK = 0x1b160e, WHITE = 0xfbf8f2;
+  var GOLD = window.WIRE || 0xE9B44C, INK = 0x1b160e, WHITE = 0xfbf8f2;
   var scene = new Scene(), cam = new PerspectiveCamera(20, 1, 10, 20000), W = 1, H = 1, D = 1;
 
   /* إضاءة استوديو */
@@ -154,8 +155,8 @@ import { WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, Li
     var calm = Math.max(win, land, g.i === 0 && g.t === 0 ? 1 : 0), wob = (1 - calm) * 1;
     /* الإقلاع */
     var lift = F.stage >= 3 && F.stage < 4 ? Math.sin(io(3, 3.95, F.stage) * Math.PI) : 0, shake = lift + (atPad ? io(0, .1, g.t) * (1 - io(.2, .5, g.t)) : 0);
-    ship.position.set(P.x + Math.sin(T * 1.1) * wob * 5 + (Math.random() - .5) * shake * 4, P.y + Math.sin(T * 1.7) * wob * 7 + lift * H * .05, 0);
-    ship.scale.setScalar(P.s); body.position.y = -CY; body.rotation.y = P.yaw + Math.sin(T * .7) * .22 * wob + (S >= -.2 && S < 6 ? S * 1.05 : 0) * (stop.k === 'build' ? 1 - (g.t || 0) : 0); ship.rotation.set(P.pitch, 0, P.rot + Math.sin(T * 1.3) * .03 * wob);
+    ship.visible = !window.NOSHIP; ship.position.set(P.x + Math.sin(T * 1.1) * wob * 5 + (Math.random() - .5) * shake * 4, P.y + Math.sin(T * 1.7) * wob * 7 + lift * H * .05, 0);
+    ship.scale.setScalar(P.s); body.position.y = -CY; body.rotation.y = window.YAW !== undefined ? window.YAW : P.yaw + Math.sin(T * .7) * .22 * wob + (S >= -.2 && S < 6 ? S * 1.05 : 0) * (stop.k === 'build' ? 1 - (g.t || 0) : 0); ship.rotation.set(P.pitch, 0, P.rot + Math.sin(T * 1.3) * .03 * wob);
     /* مراحل البناء */
     var solid = S <= -.35 ? 1 : 1 - io(-.35, 0, S), building = S >= 1.8;
     parts.forEach(function (p, j) { var q = building ? clamp((S - 1.98 - j * .055) / .42) : solid, e = building ? 1 - Math.pow(1 - q, 4) : q; p.visible = q > .001; p.position.copy(p.off).multiplyScalar(building ? 1 - e : 0); p.rotation.y = building ? p.spin * (1 - e) : 0; p.scale.setScalar(building ? Math.min(1, .25 + e * .75) : Math.max(.001, q)); if (!building && q < 1) p.position.set(0, CY * (1 - q), 0); });
