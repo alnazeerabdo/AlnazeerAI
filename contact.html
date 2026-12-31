@@ -6,16 +6,9 @@ description: "أرسل طلبك أو راسلني على واتساب. الجل�
 permalink: /contact.html
 section: contact
 ---
-<section class="contact">
-  <div class="wrap contact-in">
-    <div class="contact-side">
-      <h1 data-load>احكِ لي فكرتك</h1>
-      <p class="lead">اكتب لي عن مشروعك أو مشكلتك، وسأتواصل معك على واتساب لنحدد موعد الجلسة الأولى المجانية.</p>
-      <p><a class="lnk" href="https://wa.me/249117148664?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1" target="_blank" rel="noopener">أو راسلني على واتساب مباشرة</a></p>
-      {% include socials.html %}
-    </div>
-    <div class="contact-form">
-      <form id="bookingForm" novalidate>
+{% include top.html icon="mail" pill="تواصل معي" title="احكِ لي فكرتك" lead="اكتب لي عن مشروعك أو مشكلتك، وسأتواصل معك على واتساب لنحدد موعد الجلسة الأولى المجانية." %}
+<section class="wrap cnt"><div class="two"><div class="rib call" data-r><div class="im" data-b><img src="/images/appointmentcover.webp" width="1082" height="579" alt="النذير عبدالمنعم"></div><h2>تفضّل المحادثة؟</h2><p>راسلني على واتساب مباشرة، ونحدد موعد الجلسة الأولى وما يحتاجه مشروعك.</p>{% include cta.html href="https://wa.me/249117148664?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1" label="راسلني على واتساب" kind="wide" ext=true %}{% include socials.html %}</div>
+<div class="blk fm" data-r><form id="bookingForm" novalidate>
         <fieldset class="pick"><legend>من تحتاج؟</legend>
           <label><input type="radio" name="service" value="software"><span>مهندس برمجيات</span></label>
           <label><input type="radio" name="service" value="ai"><span>مهندس ذكاء اصطناعي</span></label>
@@ -39,17 +32,7 @@ section: contact
           <option>أكثر من 200 موظف</option>
         </select>
         <p class="form-note" id="bookingNote" role="alert"></p>
-        <button type="submit" class="btn">أرسل طلبك</button>
+        <button type="submit" class="btn full"><span>أرسل طلبك</span></button>
         <p class="hint">سأستخدم بياناتك للتواصل معك على واتساب أو البريد فقط، ولن أشاركها مع أحد.</p>
       </form>
-      <div class="sent" id="bookingSuccess" hidden tabindex="-1">
-        <h2>وصلني طلبك يا <span id="successName"></span></h2>
-        <p>سأتواصل معك على واتساب قريباً.</p>
-        <div class="acts">
-          <a class="btn" href="https://wa.me/249117148664?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%AD%D8%AC%D8%B2%D8%AA%20%D8%B7%D9%84%D8%A8%D8%A7" target="_blank" rel="noopener">راسلني على واتساب</a>
-          <button class="lnk" id="bookAgain" type="button">أرسل طلباً آخر</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+{% include sent.html %}</div></div></section>

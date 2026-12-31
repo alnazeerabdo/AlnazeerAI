@@ -6,16 +6,8 @@ description: "مشاريع حقيقية نفّذتها لعملاء في الع�
 permalink: /projects.html
 section: projects
 ---
-{% include top.html title="المشاريع" lead="أنظمة ومواقع وتطبيقات نفّذتها لعملاء في العالم العربي. كل واحد منها بدأ بفهم المشكلة أولاً." %}
-<div class="body">
-<section class="sec proj-page">
-  <div class="filter" role="group" aria-label="صنّف المشاريع">
-    <button type="button" aria-pressed="true" data-f="all">كل المشاريع</button>
-    <button type="button" aria-pressed="false" data-f="software">برمجيات</button>
-    <button type="button" aria-pressed="false" data-f="ai">ذكاء اصطناعي</button>
-  </div>
-  <div class="grid2 list">{% for q in site.data.projects %}{% assign k = forloop.index0 | modulo: 3 %}
-  {% include proj-card.html p=q i=k %}{% endfor %}
-  </div>
-</section>
-</div>
+{% include top.html icon="layers" pill="أعمالي" title="المشاريع" lead="أنظمة ومواقع وتطبيقات نفّذتها لعملاء في العالم العربي. كل واحد منها بدأ بفهم المشكلة أولاً." %}
+<section class="wrap"><div class="filter" role="group" aria-label="صنّف المشاريع" data-r><button type="button" aria-pressed="true" data-f="all">كل المشاريع</button><button type="button" aria-pressed="false" data-f="software">برمجيات</button><button type="button" aria-pressed="false" data-f="ai">ذكاء اصطناعي</button></div>
+<div class="plist">{% assign ic = "chat,chart,phone,cart,browser,map,layers,shield" | split: "," %}{% for q in site.data.projects %}{% assign m = forloop.index0 | modulo: 4 %}{% assign c = "k" %}{% if m == 0 or m == 3 %}{% assign c = "g" %}{% endif %}{% assign n = ic[forloop.index0] %}{% assign k = forloop.index0 | modulo: 2 %}
+{% include proj-card.html p=q c=c icon=n i=k %}{% endfor %}</div></section>
+{% include start.html %}

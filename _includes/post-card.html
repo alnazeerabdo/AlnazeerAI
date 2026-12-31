@@ -1,9 +1,1 @@
-{% assign post = include.post %}
-<article class="post-item">
-  <a href="{{ post.url | relative_url }}">
-    {% if post.image and post.image != '' %}<img src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: post.title | escape }}" loading="lazy" width="800" height="450">{% endif %}
-    <h2>{{ post.title }}</h2>
-    <p>{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 170 }}</p>
-    <p class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{% include date-ar.html date=post.date %}</time><span>{% include reading-time.html content=post.content %}</span></p>
-  </a>
-</article>
+{% assign post = include.post %}<article class="cv" data-r><div class="cvi a">{% if post.image and post.image != '' %}<img src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: post.title | escape }}" loading="lazy">{% else %}<img src="/images/alnazeer-gold.webp" alt="" loading="lazy">{% endif %}<p class="by"><i><img src="/images/alnazeer-portrait.jpg" alt=""></i>مدونة النذير</p></div><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p class="mut">{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 170 }}</p><ul><li>{% include icon.html name="layers" %}{{ post.category }}</li><li>{% include icon.html name="calendar" %}<time datetime="{{ post.date | date_to_xmlschema }}">{% include date-ar.html date=post.date %}</time></li><li>{% include icon.html name="back" %}{% include reading-time.html content=post.content %}</li></ul></article>

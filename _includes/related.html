@@ -1,6 +1,0 @@
-<section class="sec">
-  <h2 class="h" data-r>{{ include.title }}</h2>
-  <div class="grid3">{% assign ids = include.ids | split: "," %}{% for id in ids %}{% assign q = site.data.projects | where: "id", id | first %}
-  {% include proj-card.html p=q i=forloop.index0 %}{% endfor %}
-  </div>
-</section>

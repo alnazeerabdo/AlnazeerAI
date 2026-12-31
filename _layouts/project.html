@@ -1,23 +1,14 @@
 ---
 layout: default
 ---
-{% assign p = site.data.projects | where: "id", page.project | first %}
-<article>
-{% capture acts %}{% if p.links %}{% for l in p.links %}{% include cta.html href=l.url label=l.label ext=true %}{% endfor %}{% endif %}{% endcapture %}
-{% include top.html pill=p.kind title=p.name lead=p.lead acts=acts %}
-<div class="body">
-<div class="sec">
-  <div class="cover-wrap" data-r><div class="bar"><i></i><i></i><i></i></div><img class="cover" data-vt src="{{ p.images[0].src }}" alt="{{ p.images[0].alt }}" fetchpriority="high"></div>
-  <div class="brief">
-    <section class="bx" data-r><h2>فكرة المشروع</h2><p>{{ p.idea }}</p></section>
-    <section class="bx k" data-r><h2>{{ p.features_title }}</h2><ul class="dots">{% for f in p.features %}<li>{{ f }}</li>{% endfor %}</ul></section>
-  </div>
-</div>
-  {% if p.images.size > 1 %}
-  <section class="pan{% if p.id == 'sijilpro' %} tall{% endif %}" aria-label="من داخل {{ p.name }}"><div class="pan-in"><div class="track">{% for i in p.images offset:1 %}<figure><img src="{{ i.src }}" alt="{{ i.alt }}" loading="lazy"><figcaption>{{ i.alt }}</figcaption></figure>{% endfor %}</div></div></section>
-  {% endif %}
-  {% assign next = site.data.projects | first %}{% assign found = false %}
-  {% for q in site.data.projects %}{% if found %}{% assign next = q %}{% break %}{% endif %}{% if q.id == p.id %}{% assign found = true %}{% endif %}{% endfor %}
-  <section class="sec next"><h2 class="h" data-r>المشروع التالي</h2><div class="grid1">{% include proj-card.html p=next %}</div></section>
-</div>
+{% assign p = site.data.projects | where: "id", page.project | first %}{% assign q = p %}
+<article><section class="cour wrapx"><div class="im" data-r><img data-vt src="{{ p.images[0].src }}" alt="{{ p.images[0].alt }}" fetchpriority="high"></div><div class="ct"><span class="pill g" data-r>{% include icon.html name="layers" %}{{ p.kind }}</span><h1 data-r style="--i:1">{{ p.name }}</h1><p class="mut" data-r style="--i:2">{{ p.lead }}</p><div class="tags" data-r style="--i:3">{% for t in p.tags %}<span>{{ t }}</span>{% endfor %}</div></div></section>
+<div class="wrap lay"><div class="lm">
+<section class="blk" data-r><h2>فكرة المشروع</h2><p class="mut">{{ p.idea }}</p><h2 class="g2">{{ p.features_title }}</h2><ul class="ck">{% for f in p.features %}<li>{% include icon.html name="check" %}{{ f }}</li>{% endfor %}</ul></section>
+<section class="blk" data-r><h2>من أين، وإلى أين</h2>{% include story-card.html p=p c="g" plain=true %}</section>
+{% if p.images.size > 1 %}<section class="blk" data-r><h2>من داخل {{ p.name }}</h2><div class="shots{% if p.id == 'sijilpro' %} tall{% endif %}">{% for i in p.images offset:1 %}<figure><img src="{{ i.src }}" alt="{{ i.alt }}" loading="lazy"><figcaption>{{ i.alt }}</figcaption></figure>{% endfor %}</div></section>{% endif %}
+</div><aside class="sd"><div class="rib"><div class="in"><p>{{ p.kind }}</p><h2>{{ p.name }}</h2><dl><div><dt>{% include icon.html name="users" %}دوري</dt><dd>{% if p.role == 'ai' %}مهندس ذكاء اصطناعي{% elsif p.role == 'both' %}برمجيات وذكاء اصطناعي{% else %}مهندس برمجيات{% endif %}</dd></div>{% for f in p.facts %}<div><dt>{% include icon.html name="check" %}{{ f.l }}</dt><dd>{{ f.n }}</dd></div>{% endfor %}</dl>{% for l in p.links %}{% include cta.html href=l.url label=l.label ext=true kind="wide" %}{% endfor %}{% unless p.links %}{% include cta.html href="/contact" label="ناقش مشروعك معي" kind="wide" %}{% endunless %}</div></div></aside></div>
+{% assign next = site.data.projects | first %}{% assign found = false %}{% for r in site.data.projects %}{% if found %}{% assign next = r %}{% break %}{% endif %}{% if r.id == p.id %}{% assign found = true %}{% endif %}{% endfor %}
+<section class="sec wrap"><div class="hd" data-r><h2>المشروع التالي</h2></div>{% include proj-card.html p=next c="k" icon="layers" %}</section>
 </article>
+{% include start.html %}
