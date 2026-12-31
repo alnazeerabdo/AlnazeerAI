@@ -42,8 +42,6 @@
       el.replaceChild(f, n);
     });
   });
-  $$('.kb i,.kh i,.wire i').forEach(function (e) { e.style.setProperty('--k', [].indexOf.call(e.parentNode.children, e)); });
-  $$('.cols3 i').forEach(function (e, i) { e.style.setProperty('--k', i); e.style.setProperty('--m', [.6, 1, .8, 1.4, 1.7, 2.3][i]); });
   $$('[data-od]').forEach(function (el) {
     el.setAttribute('role', 'img'); el.setAttribute('aria-label', el.dataset.od); el.textContent = '';
     el.dataset.od.split('').forEach(function (ch, k) {
@@ -52,12 +50,8 @@
       i.style.setProperty('--n', 10 + +ch); i.style.setProperty('--k', k); o.appendChild(i); el.appendChild(o);
     });
   });
-  function count(el) {
-    var n = +el.dataset.c, t0 = performance.now();
-    (function f(t) { var q = clamp((t - t0) / 1600); q = 1 - Math.pow(1 - q, 4); el.textContent = '+' + Math.round(n * q) + (el.dataset.s || ''); if (q < 1) requestAnimationFrame(f); })(t0);
-  }
   var rs = $$('[data-r]');
-  function show(el) { el.classList.add('in'); setTimeout(function () { el.classList.add('done'); }, 1700); if (!still) $$('[data-c]', el).forEach(count); }
+  function show(el) { el.classList.add('in'); setTimeout(function () { el.classList.add('done'); }, 1700); }
   if (still || !window.IntersectionObserver) rs.forEach(function (e) { e.classList.add('in'); });
   else {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting || e.boundingClientRect.bottom < 0) { io.unobserve(e.target); show(e.target); } }); }, { rootMargin: '0px 0px -7% 0px' });
@@ -67,54 +61,60 @@
   /* ما هو خارج الشاشة يتوقف */
   if (!still && window.IntersectionObserver) {
     var away = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('rest', !e.isIntersecting); }); });
-    $$('.gridbg,.demo,.bx-d,.scene,.floor,.frame,.hero .acts,.dash-w').forEach(function (e) { away.observe(e); });
+    $$('.gridbg,.ship,.end-r,.hero .acts').forEach(function (e) { away.observe(e); });
   }
 
-  /* ---- العنوان واللوحة ---- */
-  var rot = $$('.rot em'), ri = 0, dl = $$('.dash li'), di = 0, tip = $('.ds-tip'), line = $('.ln1');
+  /* ---- العنوان ---- */
+  var rot = $$('.rot em'), ri = 0;
   if (!still && rot.length) setInterval(function () { rot[ri].className = 'off'; ri = (ri + 1) % rot.length; rot[ri].className = ''; void rot[ri].offsetWidth; rot[ri].className = 'on'; }, 3400);
-  function dash() {
-    if (!dl.length) return; dl.forEach(function (l, i) { l.classList.toggle('on', i === di); });
-    var q = [.14, .3, .42, .62, .8, .93][di], p = line.getPointAtLength(line.getTotalLength() * q), s = line.ownerSVGElement;
-    tip.style.transform = 'translate(' + (s.parentNode.clientWidth * 0 + 12 + p.x / 600 * s.clientWidth) + 'px,' + (41 + p.y / 190 * 190) + 'px)';
-    di = (di + 1) % dl.length;
-  }
-  dash(); if (!still && dl.length) setInterval(dash, 2200);
 
-  /* ---- القصة ---- */
-  var proc = $('.proc'), panel = $('#proc'), lis = $$('.stp li'), lbs = $$('.lbs'), stp = $('.stp'), cur = -1;
-  function step(n) { if (n === cur) return; cur = n; panel.dataset.step = n; lis.forEach(function (l, i) { l.classList.toggle('on', i === n); }); lbs.forEach(function (l, i) { l.classList.toggle('on', i === n); }); }
-  if (proc) {
-    step(still ? 2 : 0);
-    if (still) { proc.style.height = 'auto'; }
-    lis.forEach(function (l, i) { l.style.cursor = 'pointer'; l.addEventListener('click', function () {
-      if (still) return step(i); var y = proc.getBoundingClientRect().top + scrollY + (proc.offsetHeight - innerHeight) * (i + .4) / 6; lenis ? lenis.scrollTo(y) : scrollTo(0, y);
-    }); });
-  }
-
-  /* ---- الإطار المتحرك ---- */
-  var vh = innerHeight, vw = root.clientWidth, pans = $$('.pan'), runs = $$('.run'), rx = [0, 0], seen = scrollY, vel = 0, last = 0;
-  var wall = $('#wall'), chs = $('#chs'), figs = wall ? $$('.sharp figure', wall) : [], cap = wall && $('.cap b'), ptr = null, L = { x: .5, y: .5 }, frame = 0;
+  /* ---- الرحلة: الأقسام تتحرك مع الصاروخ (rocket.js) ---- */
+  var flight = window.flight = window.flight || { stage: -1, night: 0 };
+  var vh = innerHeight, vw = root.clientWidth, narrow = vw < 860, pans = $$('.pan');
+  var skies = $$('[data-sky]'), who = $('.who-s'), chs = $$('.chs li'), how = $('.how'), lis = $$('.stp li'), stp = $('.stp'), cur = -1, footY = 1e9;
+  var built = $('.built'), cards = $$('.pj'), hero = $('.go-up .hero-t'), route = $('#route'), ra = $$('#route a'), flies = $$('[data-fly]').map(function (e) { return { e: e, d: e.dataset.fly, v: -1 }; });
+  function step(n) { if (n === cur) return; cur = n; lis.forEach(function (l, i) { l.classList.toggle('on', i === n); }); }
+  function prog(s) { var r = s.getBoundingClientRect(); return { r: r, q: clamp(-r.top / (r.height - vh || 1)), on: r.top < vh && r.bottom > 0 }; }
+  function go(y) { lenis ? lenis.scrollTo(y) : scrollTo(0, y); }
+  if (how) lis.forEach(function (l, i) { if (!still) l.addEventListener('click', function () { go(how.getBoundingClientRect().top + scrollY + (how.offsetHeight - vh) * (i + .95) / 6.3); }); });
   function measure() {
-    vh = innerHeight; vw = root.clientWidth;
+    vh = innerHeight; vw = root.clientWidth; narrow = vw < 860;
     pans.forEach(function (p) { p.track = $('.track', p); p.dist = Math.max(0, p.track.scrollWidth - vw); p.style.height = vh + p.dist + 'px'; });
-    runs.forEach(function (r) { r.third = r.scrollWidth / 3; });
+    flies.forEach(function (f) { var y = 0, e = f.e; while (e) { y += e.offsetTop; e = e.offsetParent; } f.y = y; f.h = f.e.offsetHeight; f.v = -1; });
+    footY = $('.foot').offsetTop; if (built) flight.nightAt = how.offsetTop;
   }
-  if (wall && matchMedia('(hover:hover)').matches) { wall.addEventListener('pointermove', function (e) { var r = wall.getBoundingClientRect(); ptr = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; }); wall.addEventListener('pointerleave', function () { ptr = null; }); }
-  function tick(now) {
-    requestAnimationFrame(tick); frame++;
-    var y = scrollY, dt = Math.min(50, now - last); last = now; vel += (y - seen - vel) * .1; seen = y;
-    if (proc) { var r = proc.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) { var q = clamp(-r.top / (r.height - vh)); step(Math.min(5, Math.floor(q * 6))); stp.style.setProperty('--p', q.toFixed(4)); } }
-    if (chs) { var a = chs.getBoundingClientRect(); if (a.top < vh && a.bottom > 0) { var c = clamp((vh * .82 - a.top) / (a.height + vh * .2)); chs.style.setProperty('--p', c.toFixed(3)); $$('li', chs).forEach(function (l, i, s) { l.classList.toggle('on', c > i / (s.length - 1) - .04); }); } }
-    pans.forEach(function (p) { var r = p.getBoundingClientRect(); if (r.top > vh || r.bottom < 0) return; p.track.style.transform = 'translate3d(' + (clamp(-r.top / (r.height - vh || 1)) * p.dist).toFixed(1) + 'px,0,0)'; });
-    runs.forEach(function (r, i) { rx[i] = (rx[i] + dt * .035 + Math.abs(vel) * .3) % (r.third || 1); r.style.transform = 'translate3d(' + (i ? r.third - rx[i] : rx[i]).toFixed(1) + 'px,0,0)'; });
-    if (wall) {
-      var w = wall.getBoundingClientRect(); if (w.top < vh && w.bottom > 0) {
-        var t = now / 1000, g = ptr || { x: .5 + .24 * Math.sin(t * .42), y: .46 + .15 * Math.sin(t * .61 + 1) }; L.x += (g.x - L.x) * .06; L.y += (g.y - L.y) * .06;
-        wall.style.setProperty('--lx', (L.x * 100).toFixed(2) + '%'); wall.style.setProperty('--ly', (L.y * w.height).toFixed(1) + 'px'); wall.style.setProperty('--ty', ((w.top / vh - .3) * 60).toFixed(1) + 'px');
-        if (frame % 12 === 0) { var best = null, bd = 1e9; figs.forEach(function (f) { var b = f.getBoundingClientRect(), d = Math.hypot(b.left + b.width / 2 - w.left - L.x * w.width, b.top + b.height / 2 - w.top - L.y * w.height); if (d < bd) { bd = d; best = f; } }); if (cap.textContent !== best.dataset.n) cap.textContent = best.dataset.n; }
-      }
+  function tick() {
+    requestAnimationFrame(tick);
+    var y = scrollY, p;
+    if (skies.length) {
+      var s = skies[0], ch = -1; skies.forEach(function (e) { var t = e.getBoundingClientRect().top; if (t < vh * .55) { s = e; ch = e.dataset.ch === undefined ? -1 : +e.dataset.ch; } });
+      if (root.dataset.sky !== s.dataset.sky) { root.dataset.sky = s.dataset.sky; flight.night = s.dataset.sky === 'ink' ? 1 : 0; }
+      if (y + vh > footY + 60) ch = -1;
+      if (route.cur !== ch) { route.cur = ch; route.classList.toggle('on', ch >= 0); ra.forEach(function (a, i) { a.classList.toggle('on', i === ch); a.classList.toggle('past', i < ch); }); }
+      route.style.setProperty('--p', clamp(y / (root.scrollHeight - vh)).toFixed(4));
     }
+    if (hero && y < vh * 1.2) { p = clamp(y / (vh * .62)); hero.style.transform = p ? 'translate3d(0,' + (p * p * vh * .42).toFixed(1) + 'px,0) scale(' + (1 - p * .1).toFixed(4) + ')' : ''; hero.style.opacity = p ? (1 - p * 1.1).toFixed(3) : ''; }
+    if (who && (p = prog(who)).on) {
+      who.style.setProperty('--w', (clamp(p.q / .06) * clamp((1 - p.q) / .07)).toFixed(3));
+      who.style.setProperty('--t', clamp((vh * .34 - p.r.top) / (vh * .36)).toFixed(3)); var c = clamp((p.q - .14) / .66); who.style.setProperty('--p', c.toFixed(3)); chs.forEach(function (l, i) { l.classList.toggle('on', c > i / (chs.length - 1) - .04); });
+    }
+    if (how) { p = prog(how); flight.stage = p.r.top > 0 ? -1 : Math.min(5.92, -.4 + p.q * 6.33); if (p.on) { step(Math.max(0, Math.min(5, Math.floor(flight.stage + .02)))); stp.style.setProperty('--p', p.q.toFixed(4)); } }
+    if (built && (p = prog(built)).on) {
+      var n = cards.length, k = p.q * (n + 1.5) - 1.35; built.style.setProperty('--h', clamp(1 - (k + .95) * 2.2).toFixed(3));
+      cards.forEach(function (c, i) {
+        var u = k - i, vis = u > -2.7 && u < .82; if (c.vis !== vis) { c.vis = vis; c.style.visibility = vis ? 'visible' : 'hidden'; } if (!vis) return;
+        var z = (u < 0 ? -1700 : 1250) * Math.pow(Math.abs(u), 1.55), side = i % 2 ? -1 : 1, x = side * (narrow ? vw * .035 : vw * .235) * (1 + Math.max(0, u) * .6), yy = narrow ? -vh * .1 - Math.max(0, u) * vh * .12 : ((i % 3) - 1) * vh * .05;
+        c.style.transform = 'translate(-50%,-50%) translate3d(' + x.toFixed(1) + 'px,' + yy.toFixed(1) + 'px,' + z.toFixed(1) + 'px) rotateY(' + (narrow ? 0 : side * 13 * (1 - Math.abs(u) * .4)).toFixed(2) + 'deg)';
+        c.style.opacity = (u < 0 ? clamp((u + 2.7) / 1.5) : clamp((.8 - u) / .3)).toFixed(3); c.style.zIndex = 20 - i; c.style.pointerEvents = Math.abs(u) < .5 ? 'auto' : 'none';
+      });
+    }
+    flies.forEach(function (f) {
+      var a = clamp((y + vh - f.y - 20) / (vh * .5)), o = clamp((f.y + f.h - y - 40) / (vh * .3)), v = 1 - Math.pow(1 - a, 3), w = f.d === 'u' ? v : v; o = o < 1 ? 1 - Math.pow(1 - o, 2) : 1; var key = v + o * 10; if (f.v === key) return; f.v = key;
+      var m = 1 - w, x = f.d === 'u' ? 0 : (f.d === 'r' ? 1 : -1), amp = narrow ? 60 : vw * .2;
+      f.e.style.transform = m + (1 - o) < .001 ? '' : 'perspective(1400px) translate3d(' + (x * (m * amp + (1 - o) * amp * .5)).toFixed(1) + 'px,' + (m * vh * (x ? .06 : .16) - (1 - o) * 40).toFixed(1) + 'px,0) rotateY(' + (x * m * -26).toFixed(2) + 'deg) rotateX(' + (x ? 0 : m * 24).toFixed(2) + 'deg)';
+      f.e.style.opacity = (Math.min(1, a * 1.8) * (.25 + .75 * o)).toFixed(3);
+    });
+    pans.forEach(function (p) { var r = p.getBoundingClientRect(); if (r.top > vh || r.bottom < 0) return; p.track.style.transform = 'translate3d(' + (clamp(-r.top / (r.height - vh || 1)) * p.dist).toFixed(1) + 'px,0,0)'; });
   }
   if (!still) { measure(); addEventListener('resize', measure); addEventListener('load', measure); if (window.ResizeObserver) new ResizeObserver(measure).observe(document.body); requestAnimationFrame(tick); }
 
