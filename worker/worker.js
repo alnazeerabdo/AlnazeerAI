@@ -9,8 +9,8 @@
      npx wrangler secret put GROQ_KEY        # Groq API key (secret)
 
    Notes:
-   - The website (script.js) POSTs {messages:[{role,content}]} and expects {text:"..."}.
-     Keep this contract intact or update script.js too.
+   - The website (assets/js/chat.js) POSTs {messages:[{role,content}]} and expects {text:"..."}.
+     Keep this contract intact or update assets/js/chat.js too.
    - ALLOWED_ORIGINS: comma-separated list of allowed origins (e.g. https://yourdomain.com).
      Leave empty = allow any origin (current behaviour).
    - RATE_LIMIT: optional KV namespace binding for per-IP throttling.

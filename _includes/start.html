@@ -1,0 +1,16 @@
+<section class="sec wrap" id="start">
+  <div class="hd" data-r><h2>احكِ لي فكرتك</h2><p>احكِ لي عن فكرتك أو عن المشكلة التي تأخذ وقتك. الجلسة الأولى مجانية، وتخرج منها بخارطة واضحة حتى لو لم نكمل معاً.</p></div>
+  <div class="two">
+    <div class="rib call" data-r><div class="im" data-b><img src="/images/appointmentcover.webp" width="1082" height="579" alt="النذير عبدالمنعم" loading="lazy"></div><h3>ابدأ بجلسة مجانية</h3><p>راسلني على واتساب، ونحدد موعد الجلسة الأولى وما يحتاجه مشروعك.</p>{% include cta.html href="https://wa.me/249117148664?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1" label="راسلني على واتساب" kind="wide" ext=true %}</div>
+    <div class="blk fm" data-r>
+      <form id="bookingForm" novalidate>
+        <h3>{% include icon.html name="mail" %}أرسل طلبك</h3><p class="mut">اكتب لي عن مشروعك أو مشكلتك، وسأتواصل معك على واتساب لنحدد موعد الجلسة الأولى المجانية.</p>
+        <div class="f2"><div><label for="fullName">الاسم<u>*</u></label><input type="text" id="fullName" name="name" required autocomplete="name"></div><div><label for="phone">رقم واتساب<u>*</u></label><input type="tel" id="phone" name="phone" placeholder="+966 51 234 5678" required autocomplete="tel" dir="ltr"></div></div>
+        <label for="problem">كيف أساعدك؟<u>*</u></label><textarea id="problem" name="problem" placeholder="ما الذي تريد بناءه أو إصلاحه؟" required></textarea>
+        <p class="form-note" id="bookingNote" role="alert"></p>
+        <button type="submit" class="btn full"><span>أرسل طلبك</span></button>
+      </form>
+      {% include sent.html %}
+    </div>
+  </div>
+</section>

@@ -1,19 +1,8 @@
-<!DOCTYPE html><html dir="rtl" lang="ar"><head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-TPMHMF6EQG"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-TPMHMF6EQG');
-</script><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الصفحة غير موجودة | النذير</title>
-<meta name="robots" content="noindex">
-<link rel="icon" type="image/png" href="https://alnazeer.me/images/alnazeerfavicon.png"></head>
-<body style="margin:0;font-family:'IBM Plex Sans Arabic',sans-serif;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:24px">
-<div><p style="font-size:64px;margin:0;color:#C9962B">404</p>
-<h1 style="font-size:24px;margin:12px 0">الصفحة التي تبحث عنها غير موجودة</h1>
-<p style="color:#bbb;margin-bottom:24px">ربما تغيّر الرابط أو حُذفت الصفحة، جرّب إحدى الصفحات التالية.</p>
-<p><a href="https://alnazeer.me/" style="color:#C9962B;text-decoration:none;margin:0 10px">الرئيسية</a> <a href="https://alnazeer.me/#services" style="color:#C9962B;text-decoration:none;margin:0 10px">الخدمات</a> <a href="https://alnazeer.me/projects" style="color:#C9962B;text-decoration:none;margin:0 10px">المشاريع</a> <a href="https://alnazeer.me/blog/" style="color:#C9962B;text-decoration:none;margin:0 10px">المدونة</a> <a href="https://alnazeer.me/contact" style="color:#C9962B;text-decoration:none;margin:0 10px">تواصل معي</a></p></div></body></html>
+---
+layout: default
+title: "الصفحة غير موجودة"
+permalink: /404.html
+sitemap: false
+---
+{% capture acts %}<div class="acts">{% include cta.html href="/" label="ارجع إلى الرئيسية" %}<a class="u" href="/projects">شاهد المشاريع</a></div>{% endcapture %}
+{% include top.html icon="search" pill="404" title="نقطة خارج السطر" lead="هذه الصفحة غير موجودة. ربما تغيّر رابطها أو حُذفت." acts=acts %}

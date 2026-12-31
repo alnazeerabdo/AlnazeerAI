@@ -25,6 +25,12 @@ kramdown:
 # لا نستخدم أي إضافات. كل الـ SEO/GEO مكتوب يدوياً في القوالب.
 plugins: []
 
+# غيّر الرقم عند تعديل ملفات CSS أو JS حتى لا يعرض المتصفح نسخة قديمة
+asset_version: 20261231r
+
+# المساعد الذكي (نافذة المحادثة). اجعلها true لإظهاره في كل الصفحات
+chat_enabled: false
+
 defaults:
   - scope:
       path: ""
@@ -41,6 +47,7 @@ exclude:
   - new-post.ps1
   - .pages.yml
   - appscript
+  - tools
   - worker
   - README.md
   - Gemfile

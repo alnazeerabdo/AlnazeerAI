@@ -9,7 +9,7 @@
 #
 # Worker name must stay "alnazeerai" to keep the current URL:
 #   https://alnazeerai.alnzyrbdalmnm90.workers.dev/
-# (that URL is hardcoded in script.js -> AI_WORKER_URL)
+# (that URL is hardcoded in assets/js/chat.js -> AI_WORKER_URL)
 #
 # After deploying, test with:
 #   curl -X POST https://alnazeerai.alnzyrbdalmnm90.workers.dev/ \
