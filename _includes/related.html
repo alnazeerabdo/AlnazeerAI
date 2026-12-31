@@ -1,6 +1,6 @@
 <section class="sec related">
-  <div class="head2"><h2 class="big" data-w>{{ include.title }}</h2></div>
-  <div class="proj-list">{% assign ids = include.ids | split: "," %}{% for id in ids %}{% assign p = site.data.projects | where: "id", id | first %}
-    <a class="proj" href="/project-{{ p.id }}"><span class="proj-img"><img data-vt src="{{ p.images[0].src }}" alt="" loading="lazy"></span><span class="proj-txt"><strong>{{ p.name }}</strong><span>{{ p.short }}</span></span></a>{% endfor %}
+  <h2 class="h" data-w>{{ include.title }}</h2>
+  <div class="grid3">{% assign ids = include.ids | split: "," %}{% for id in ids %}{% assign q = site.data.projects | where: "id", id | first %}
+  {% include proj-card.html p=q i=forloop.index0 %}{% endfor %}
   </div>
 </section>

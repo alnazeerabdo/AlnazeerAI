@@ -1,6 +1,6 @@
-<section class="hero" data-scene="{{ include.scene | default: 'lens' }}">
-  <div class="hero-in">
-    <h1>{{ include.title }}</h1>
-    <div class="hero-say"><p>{{ include.lead }}</p>{{ include.acts }}</div>
-  </div>
+<section class="dark head">
+  {% if include.pill %}<div class="pill">{{ include.pill }}</div>{% endif %}
+  <h1 data-load>{{ include.title }}</h1>
+  <p class="sub">{{ include.lead }}</p>
+  {{ include.acts }}
 </section>

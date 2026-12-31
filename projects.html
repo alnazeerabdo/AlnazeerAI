@@ -6,22 +6,16 @@ description: "مشاريع حقيقية نفّذتها لعملاء في الع�
 permalink: /projects.html
 section: projects
 ---
-{% include top.html scene="cubes" title="المشاريع" lead="أنظمة ومواقع وتطبيقات نفّذتها لعملاء في العالم العربي. كل واحد منها بدأ بفهم المشكلة أولاً." %}
-<div class="over">
+{% include top.html title="المشاريع" lead="أنظمة ومواقع وتطبيقات نفّذتها لعملاء في العالم العربي. كل واحد منها بدأ بفهم المشكلة أولاً." %}
+<div class="body">
 <section class="sec proj-page">
   <div class="filter" role="group" aria-label="صنّف المشاريع">
     <button type="button" aria-pressed="true" data-f="all">كل المشاريع</button>
     <button type="button" aria-pressed="false" data-f="software">برمجيات</button>
     <button type="button" aria-pressed="false" data-f="ai">ذكاء اصطناعي</button>
   </div>
-  <div class="proj-list">
-    {% for p in site.data.projects %}
-    <a class="proj" href="/project-{{ p.id }}" data-role="{{ p.role }}">
-      <span class="proj-img"><img data-vt src="{{ p.images[0].src }}" alt="" loading="{% if forloop.index < 3 %}eager{% else %}lazy{% endif %}"></span>
-      <span class="proj-txt"><strong>{{ p.name }}</strong><span>{{ p.short }}</span></span>
-    </a>
-    {% endfor %}
+  <div class="grid2 list">{% for q in site.data.projects %}{% assign k = forloop.index0 | modulo: 2 %}
+  {% include proj-card.html p=q i=k %}{% endfor %}
   </div>
 </section>
-{% include finale.html %}
 </div>

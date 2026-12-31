@@ -64,7 +64,7 @@
 <meta name="twitter:description" content="{{ meta_description | escape }}">
 <meta name="twitter:image" content="{{ og_image }}">
 
-<meta name="theme-color" content="#0C0B0A">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="preload" href="{{ '/assets/fonts/plex-arabic-700.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.asset_version }}">
 {% if site.chat_enabled %}<link rel="stylesheet" href="{{ '/assets/css/chat.css' | relative_url }}?v={{ site.asset_version }}">{% endif %}
@@ -118,9 +118,6 @@
 {% include footer.html %}
 {% if site.chat_enabled %}{% include chat.html %}{% endif %}
 <script src="{{ '/assets/js/lenis.min.js' | relative_url }}" defer></script>
-<script src="{{ '/assets/js/three.min.js' | relative_url }}" defer></script>
-{% if page.url == '/' or page.section == 'about' or page.section == 'software' %}<script src="{{ '/assets/js/mark.js' | relative_url }}" defer></script>{% endif %}
-<script src="{{ '/assets/js/glass.js' | relative_url }}?v={{ site.asset_version }}" defer></script>
 <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.asset_version }}" defer></script>
 {% if site.chat_enabled %}<script src="{{ '/assets/js/chat.js' | relative_url }}?v={{ site.asset_version }}" defer></script>{% endif %}
 </body>

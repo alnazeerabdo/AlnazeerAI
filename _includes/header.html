@@ -1,12 +1,6 @@
-<header class="top" id="top">
-  <a class="brand" href="/" aria-label="النذير، الصفحة الرئيسية">{% include logo.html %}<span>النذير</span></a>
-  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="القائمة"><i></i><i></i></button>
-  <nav id="nav" class="nav" aria-label="التنقل الرئيسي">
-    <a href="/software-engineer"{% if page.section == 'software' %} aria-current="page"{% endif %}>مهندس برمجيات</a>
-    <a href="/ai-engineer"{% if page.section == 'ai' %} aria-current="page"{% endif %}>مهندس ذكاء اصطناعي</a>
-    <a href="/projects"{% if page.section == 'projects' %} aria-current="page"{% endif %}>المشاريع</a>
-    <a href="/blog/"{% if page.url contains '/blog/' %} aria-current="page"{% endif %}>المدونة</a>
-    <a href="/about"{% if page.section == 'about' %} aria-current="page"{% endif %}>من أنا</a>
-    <a class="btn nav-cta" href="/contact">تواصل معي</a>
-  </nav>
+{% capture links %}<a href="/"{% if page.url == '/' %} aria-current="page"{% endif %}>الرئيسية</a><a href="/#services"{% if page.section == 'software' or page.section == 'ai' %} aria-current="page"{% endif %}>الخدمات</a><a href="/projects"{% if page.section == 'projects' %} aria-current="page"{% endif %}>المشاريع</a><a href="/blog/"{% if page.url contains '/blog/' %} aria-current="page"{% endif %}>المدونة</a><a href="/about"{% if page.section == 'about' %} aria-current="page"{% endif %}>من أنا</a>{% endcapture %}<header class="top" id="top">
+  <a class="brand" href="/"><img src="/images/logo.webp" width="660" height="202" alt="النذير، الصفحة الرئيسية"></a>
+  <nav aria-label="القائمة الرئيسية">{{ links }}</nav>
+  <a class="out" href="/contact"{% if page.section == 'contact' %} aria-current="page"{% endif %}>تواصل معي</a>
 </header>
+<div class="float" id="float"><nav aria-label="القائمة العائمة"><a href="/"><img src="/images/logo.webp" width="660" height="202" alt="النذير"></a><a href="/#services">الخدمات</a><a href="/projects">المشاريع</a><a class="out" href="/contact">تواصل معي</a></nav></div>

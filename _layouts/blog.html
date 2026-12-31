@@ -2,10 +2,9 @@
 layout: default
 ---
 {% include top.html title="المدونة" lead="أكتب هنا ما أتعلمه من بناء الأنظمة والذكاء الاصطناعي، بلغة يفهمها صاحب العمل. <a href='/feed.xml'>تابع عبر RSS</a>" %}
-<div class="over">
+<div class="body">
 <section class="sec posts">
   {% for post in site.posts %}{% include post-card.html post=post %}{% else %}
   <p>أول مقال في الطريق. <a href="/contact">اقترح موضوعاً</a> تريد أن أكتب عنه.</p>{% endfor %}
 </section>
-{% include finale.html %}
 </div>

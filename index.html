@@ -4,39 +4,63 @@ seo_title: "النذير | مهندس برمجيات ومهندس ذكاء اص�
 description: "أنا النذير، مهندس برمجيات ومهندس ذكاء اصطناعي. أخطط وأبني وأطلق أنظمة قابلة للتوسّع وجاهزة للإنتاج، ثم أبقى لأراقبها وأدعمها وأحسّنها."
 permalink: /
 ---
-<section class="story" id="journey" aria-label="من الفكرة إلى التحسين">
-  <div class="stage" data-stage>
-    <div class="story-hero"><img class="poster" src="/images/glass-letter.webp" width="760" height="720" loading="lazy" alt=""><h1>النذير</h1><p>أنا النذير، مهندس برمجيات ومهندس ذكاء اصطناعي. آخذ فكرتك من أول نقطة على الورق إلى نظام يعمل، ثم أبقى معه أراقبه وأدعمه وأحسّنه.</p></div>
-    <ol>
-      <li><h2>الفكرة</h2><p>نقطة واحدة. أجلس معك وأفهم عملك قبل أن أقترح أي حل.</p></li>
-      <li><h2>التخطيط</h2><p>أرسم الخارطة قبل أول سطر كود: ماذا نبني، وبأي ترتيب، وكيف تتصل الأجزاء ببعضها.</p></li>
-      <li><h2>البناء</h2><p>أبني على مراحل تختبرها بنفسك، ببنية مرتبة نضيف إليها لاحقاً دون أن نهدم ما سبق.</p></li>
-      <li><h2>الإطلاق والتوسّع</h2><p>نظام جاهز للإنتاج: صلاحيات واضحة، ونسخ احتياطي، واستضافة تكبر مع عملك.</p></li>
-      <li><h2>المراقبة والدعم</h2><p>بعد الإطلاق أبقى معك. أتابع الأداء والأخطاء، وأعالج الخلل حين يظهر.</p></li>
-      <li><h2>التحسين</h2><p>أقرأ ما تقوله الأرقام وما يقوله فريقك، ثم نطوّر. كل تحسين نقطة بداية جديدة.</p></li>
-    </ol>
+<section class="hero">
+  <div class="hero-txt">
+    <div class="eyebrow">مهندس برمجيات ومهندس ذكاء اصطناعي</div>
+    <h1 data-load>كل نظام يبدأ من نقطة</h1>
+    <p>أنا النذير، مهندس برمجيات ومهندس ذكاء اصطناعي. آخذ فكرتك من أول نقطة على الورق إلى نظام يعمل، ثم أبقى معه أراقبه وأدعمه وأحسّنه.</p>
+    {% include cta.html href="/contact" label="تواصل معي" %}
+  </div>
+  <div class="hero-img"><img src="/images/alnazeer.webp" width="1000" height="998" alt="النذير" fetchpriority="high"></div>
+</section>
+<section class="names" aria-label="من مشاريعي"><div class="mask"><div class="run">{% for k in (1..4) %}{% for n in site.data.projects %}<span{% if k > 1 %} aria-hidden="true"{% endif %}>{{ n.name | remove: "نظام " | remove: "متجر " | remove: "موقع " }}</span>{% endfor %}{% endfor %}</div></div></section>
+<section class="tale" id="story" aria-label="من التخطيط إلى التحسين">
+  <div class="tale-pin"><div class="tale-in">
+    <div class="tale-txt">
+      <div class="pill line">من التخطيط إلى التحسين</div>
+      <ol class="steps">
+        <li><h2>الفكرة</h2><p>نقطة واحدة. أجلس معك وأفهم عملك قبل أن أقترح أي حل.</p></li>
+        <li><h2>التخطيط</h2><p>أرسم الخارطة قبل أول سطر كود: ماذا نبني، وبأي ترتيب، وكيف تتصل الأجزاء ببعضها.</p></li>
+        <li><h2>البناء</h2><p>أبني على مراحل تختبرها بنفسك، ببنية مرتبة نضيف إليها لاحقاً دون أن نهدم ما سبق.</p></li>
+        <li><h2>الإطلاق والتوسّع</h2><p>نظام جاهز للإنتاج: صلاحيات واضحة، ونسخ احتياطي، واستضافة تكبر مع عملك.</p></li>
+        <li><h2>المراقبة والدعم</h2><p>بعد الإطلاق أبقى معك. أتابع الأداء والأخطاء، وأعالج الخلل حين يظهر.</p></li>
+        <li><h2>التحسين</h2><p>أقرأ ما تقوله الأرقام وما يقوله فريقك، ثم نطوّر. كل تحسين نقطة بداية جديدة.</p></li>
+      </ol>
+      <div class="rail" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="frame"><svg class="draw" viewBox="0 0 640 510" aria-hidden="true"><g class="d-grid"><path d="M20 0V500"/><path d="M60 0V500"/><path d="M100 0V500"/><path d="M140 0V500"/><path d="M180 0V500"/><path d="M220 0V500"/><path d="M260 0V500"/><path d="M300 0V500"/><path d="M340 0V500"/><path d="M380 0V500"/><path d="M420 0V500"/><path d="M460 0V500"/><path d="M500 0V500"/><path d="M540 0V500"/><path d="M580 0V500"/><path d="M620 0V500"/><path d="M0 10H640"/><path d="M0 50H640"/><path d="M0 90H640"/><path d="M0 130H640"/><path d="M0 170H640"/><path d="M0 210H640"/><path d="M0 250H640"/><path d="M0 290H640"/><path d="M0 330H640"/><path d="M0 370H640"/><path d="M0 410H640"/><path d="M0 450H640"/><path d="M0 490H640"/></g><rect class="d-sheet" x="150" y="50" width="340" height="400" rx="6"/><g class="d-note" transform="rotate(-4 320 250)"><path class="d-hand" pathLength="1" d="M452 104q-9-11-17 0t-18 0t-17 1t-18-2t-17 2t-18-1"/><path class="d-hand" pathLength="1" d="M452 136q-8-9-16 0t-16 1t-17-1t-16 0t-17 1t-16-1t-17 1t-16 0t-17-1"/><path class="d-hand" pathLength="1" d="M452 168q-9-9-17 1t-17-1t-16 1t-17 0"/><path class="d-hand" pathLength="1" d="M196 226q70-8 146-2q4 40-1 82q-74 5-144 1q-5-42-1-81"/><path class="d-hand" pathLength="1" d="M366 228q42-5 84 0q3 38 0 78q-42 4-83 0q-4-40-1-78"/><path class="d-hand" pathLength="1" d="M198 336q124-8 252-1q4 32 0 66q-128 6-251 1q-4-34-1-66"/><path class="d-hand" pathLength="1" d="M216 288q20-6 32-26t36-6t38-24"/><path class="d-hand" pathLength="1" d="M344 268q8-8 20-2m-6-7l8 8l-9 6"/></g><g class="d-win"><rect class="d-bg" x="40" y="50" width="560" height="400" rx="16"/><g class="d-chrome"><path d="M40 92H600" stroke="#ECECED"/><circle cx="576" cy="71" r="5" fill="#E9B44C"/><circle cx="560" cy="71" r="5" fill="#D9DADB"/><circle cx="544" cy="71" r="5" fill="#D9DADB"/><rect x="190" y="62" width="240" height="18" rx="9" fill="#ECECED"/></g><g class="d-side"><path d="M480 92H600V434a16 16 0 0 1-16 16H480z" fill="#111"/><rect x="498" y="110" width="84" height="12" rx="6" fill="#E9B44C"/><rect class="d-menu" x="516" y="146" width="66" height="9" rx="4.5" fill="#fff" opacity=".95"/><rect class="d-menu" x="530" y="176" width="52" height="9" rx="4.5" fill="#fff" opacity=".35"/><rect class="d-menu" x="510" y="206" width="72" height="9" rx="4.5" fill="#fff" opacity=".35"/><rect class="d-menu" x="536" y="236" width="46" height="9" rx="4.5" fill="#fff" opacity=".35"/><rect class="d-menu" x="522" y="266" width="60" height="9" rx="4.5" fill="#fff" opacity=".35"/></g><rect class="d-fill" data-b="0" x="52" y="104" width="130" height="78" rx="12"/><rect class="d-fill" data-b="1" x="194" y="104" width="130" height="78" rx="12"/><rect class="d-fill" data-b="2" x="336" y="104" width="130" height="78" rx="12"/><rect class="d-fill" data-b="3" x="52" y="194" width="414" height="146" rx="12"/><rect class="d-fill" data-b="4" x="194" y="352" width="272" height="74" rx="12"/><rect class="d-line" pathLength="1" x="480" y="104" width="108" height="322" rx="12"/><rect class="d-line" pathLength="1" x="52" y="104" width="130" height="78" rx="12"/><rect class="d-line" pathLength="1" x="194" y="104" width="130" height="78" rx="12"/><rect class="d-line" pathLength="1" x="336" y="104" width="130" height="78" rx="12"/><rect class="d-line" pathLength="1" x="52" y="194" width="414" height="146" rx="12"/><rect class="d-line" pathLength="1" x="194" y="352" width="272" height="74" rx="12"/><rect class="d-line d-slot" pathLength="1" x="52" y="352" width="130" height="74" rx="12"/><g class="d-kpi"><g class="d-k"><rect x="144" y="118" width="24" height="24" rx="6" fill="#111"/><path d="M151 135v-5M156 135v-9M161 135v-6" fill="none" stroke="#E9B44C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="110" y="152" width="58" height="8" rx="4" fill="#111"/><rect x="128" y="166" width="40" height="6" rx="3" fill="#C9CBCE"/></g><g class="d-k"><rect x="286" y="118" width="24" height="24" rx="6" fill="#111"/><path d="M293 126h10v7h-6l-3 3v-3h-1z" fill="none" stroke="#E9B44C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="252" y="152" width="58" height="8" rx="4" fill="#111"/><rect x="270" y="166" width="40" height="6" rx="3" fill="#C9CBCE"/></g><g class="d-k"><rect x="428" y="118" width="24" height="24" rx="6" fill="#111"/><path d="M436 131l3 3 6-7" fill="none" stroke="#E9B44C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="394" y="152" width="58" height="8" rx="4" fill="#111"/><rect x="412" y="166" width="40" height="6" rx="3" fill="#C9CBCE"/></g></g><g class="d-bars"><rect class="d-bar" x="74" y="252" width="30" height="72" rx="5" fill="#E9B44C"/><rect class="d-bar" x="129" y="244" width="30" height="80" rx="5" fill="#111"/><rect class="d-bar" x="184" y="266" width="30" height="58" rx="5" fill="#111"/><rect class="d-bar" x="239" y="258" width="30" height="66" rx="5" fill="#111"/><rect class="d-bar" x="294" y="280" width="30" height="44" rx="5" fill="#111"/><rect class="d-bar" x="349" y="272" width="30" height="52" rx="5" fill="#111"/><rect class="d-bar" x="404" y="290" width="30" height="34" rx="5" fill="#111"/></g><path class="d-trend" pathLength="1" d="M436 286L380 270L325 276L270 256L214 262L160 240L89 222"/><rect class="d-scan" x="52" y="194" width="3" height="146" rx="1.5" fill="#E9B44C"/><g class="d-rows"><g class="d-row"><circle cx="446" cy="370" r="5" fill="#111"/><rect x="338" y="367" width="92" height="7" rx="3.5" fill="#C9CBCE"/><rect x="210" y="367" width="34" height="7" rx="3.5" fill="#111"/></g><g class="d-row"><circle cx="446" cy="389" r="5" fill="#E9B44C"/><rect x="310" y="386" width="120" height="7" rx="3.5" fill="#C9CBCE"/><rect x="210" y="386" width="34" height="7" rx="3.5" fill="#111"/></g><g class="d-row"><circle cx="446" cy="408" r="5" fill="#111"/><rect x="356" y="405" width="74" height="7" rx="3.5" fill="#C9CBCE"/><rect x="210" y="405" width="34" height="7" rx="3.5" fill="#111"/></g></g><g class="d-new"><rect x="52" y="352" width="130" height="74" rx="12" fill="#E9B44C"/><path d="M68 408l24-18 20 10 34-28m-13-1h14v14" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="d-wires"><path pathLength="1" d="M194 143H182"/><path pathLength="1" d="M336 143H324"/><path pathLength="1" d="M480 143H466"/><path pathLength="1" d="M259 182V194"/><path pathLength="1" d="M330 340V352"/><path pathLength="1" d="M480 389H466"/></g><g class="d-phone"><rect x="24" y="236" width="118" height="222" rx="20" fill="#111"/><rect x="31" y="243" width="104" height="208" rx="14" fill="#fff"/><rect x="42" y="258" width="82" height="48" rx="9" fill="#111"/><rect x="82" y="270" width="32" height="7" rx="3.5" fill="#E9B44C"/><rect x="62" y="284" width="52" height="6" rx="3" fill="#fff" opacity=".6"/><rect x="42" y="316" width="82" height="24" rx="7" fill="#ECECED"/><rect x="70" y="325" width="44" height="6" rx="3" fill="#111"/><rect x="42" y="348" width="82" height="24" rx="7" fill="#ECECED"/><rect x="80" y="357" width="34" height="6" rx="3" fill="#111"/><rect x="42" y="380" width="82" height="24" rx="7" fill="#ECECED"/><rect x="64" y="389" width="50" height="6" rx="3" fill="#111"/><rect x="42" y="416" width="82" height="22" rx="11" fill="#E9B44C"/></g><g class="d-people"><g class="d-p"><circle cx="612" cy="120" r="17" fill="#fff" stroke="#111" stroke-width="1.5"/><circle cx="612" cy="116" r="4.2" fill="#111"/><path d="M604 129c0-5 3.5-8 8-8s8 3 8 8" fill="#111"/></g><g class="d-p"><circle cx="622" cy="210" r="17" fill="#fff" stroke="#111" stroke-width="1.5"/><circle cx="622" cy="206" r="4.2" fill="#111"/><path d="M614 219c0-5 3.5-8 8-8s8 3 8 8" fill="#111"/></g><g class="d-p"><circle cx="610" cy="300" r="17" fill="#fff" stroke="#111" stroke-width="1.5"/><circle cx="610" cy="296" r="4.2" fill="#111"/><path d="M602 309c0-5 3.5-8 8-8s8 3 8 8" fill="#111"/></g><g class="d-p"><circle cx="500" cy="476" r="17" fill="#fff" stroke="#111" stroke-width="1.5"/><circle cx="500" cy="472" r="4.2" fill="#111"/><path d="M492 485c0-5 3.5-8 8-8s8 3 8 8" fill="#111"/></g><g class="d-p"><circle cx="400" cy="484" r="17" fill="#fff" stroke="#111" stroke-width="1.5"/><circle cx="400" cy="480" r="4.2" fill="#111"/><path d="M392 493c0-5 3.5-8 8-8s8 3 8 8" fill="#111"/></g><g class="d-p"><circle cx="300" cy="478" r="17" fill="#fff" stroke="#111" stroke-width="1.5"/><circle cx="300" cy="474" r="4.2" fill="#111"/><path d="M292 487c0-5 3.5-8 8-8s8 3 8 8" fill="#111"/></g></g><g class="d-toast"><rect x="196" y="18" width="250" height="58" rx="14" fill="#fff"/><g class="d-warn"><rect x="398" y="29" width="36" height="36" rx="9" fill="#E9B44C"/><path d="M416 38v11M416 55.5v.1" stroke="#111" stroke-width="3" stroke-linecap="round"/></g><g class="d-ok"><rect x="398" y="29" width="36" height="36" rx="9" fill="#111"/><path pathLength="1" d="M408 47l6 6 11-12" fill="none" stroke="#E9B44C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="280" y="36" width="104" height="8" rx="4" fill="#111"/><rect x="236" y="52" width="148" height="7" rx="3.5" fill="#C9CBCE"/></g></svg></div>
+  </div></div>
+</section>
+<section class="dark services" id="services">
+  <div class="pill">خدماتي</div>
+  <h2 class="h" data-w>الحرف <em>والنقطة</em></h2>
+  <p class="sub">البرمجيات هي الحرف: الهيكل الذي يحمل كل شيء. والذكاء الاصطناعي هو النقطة: إضافة صغيرة تغيّر المعنى كله. أقدّم لك الاثنين.</p>
+  <div class="svs" data-spread>
+    <article class="sv">
+      <div class="sv-in">{% include icon.html name="browser" %}<h3>مهندس برمجيات</h3><p>مواقع ومتاجر وتطبيقات جوال وأنظمة CRM وERP، ببنية تتحمل النمو ويسهل تطويرها.</p><ul><li>مواقع وصفحات هبوط</li><li>متاجر إلكترونية</li><li>تطبيقات جوال</li><li>أنظمة CRM وERP</li><li>أتمتة وربط الأنظمة</li><li>تنفيذ تقني للوكالات</li></ul></div>
+      {% include go.html href="/software-engineer" label="ما أبنيه كمهندس برمجيات" %}
+    </article>
+    <article class="sv">
+      <div class="sv-in">{% include icon.html name="chat" %}<h3>مهندس ذكاء اصطناعي</h3><p>وكلاء يردّون على عملائك ويحجزون المواعيد، ومستشار يجيب من بياناتك، وأتمتة تعمل بحدود واضحة.</p><ul><li>وكلاء يخدمون عملاءك</li><li>حجوزات وتذكيرات</li><li>مستشار يجيب من بياناتك</li><li>تقارير تصل إلى المدير</li><li>ذكاء داخل نظامك الحالي</li></ul></div>
+      {% include go.html href="/ai-engineer" label="ما أبنيه بالذكاء الاصطناعي" %}
+    </article>
   </div>
 </section>
-<section class="sec who">
-  <h2 class="big" data-w>كل نظام يبدأ من نقطة</h2>
-  <div class="who-in"><img src="/images/alnazeer-portrait.jpg" width="400" height="400" alt="النذير عبدالمنعم" loading="lazy"><p class="tale" data-ink>بدأت في 2019 مبرمجاً يبني المواقع. ثم صارت المواقع تطبيقات جوال، وصارت التطبيقات أنظمة تدير العمل كله. بعدها أضفت إليها الذكاء الاصطناعي، فصارت تفهم وترد وتنفّذ. اليوم خلفي أكثر من 40 مشروعاً، وقناعة واحدة: الإطلاق ليس نقطة النهاية</p></div>
+<section class="nums">
+  <h2 class="h" data-w>خبرتي بالأرقام</h2>
+  <div class="nums-in"><div class="num" data-flip="0"><b dir="ltr" data-n="40">+40</b><span>مشروع تم إطلاقه</span></div><div class="num" data-flip="1"><b dir="ltr" data-n="50">+50</b><span>جلسة استكشافية قدمتها</span></div><div class="num" data-flip="2"><b dir="ltr" data-n="8" data-s="k">+8k</b><span>متابع يستفيد من محتواي</span></div></div>
 </section>
-<section class="works" aria-label="مشاريع خرجت من الورق">
-  <div class="stage" data-stage>
-    <h2 class="works-t">مشاريع خرجت من الورق</h2>
-{% assign picks = "mudif,almadar,sijilpro" | split: "," %}{% for id in picks %}{% assign p = site.data.projects | where: "id", id | first %}
-    <article><img src="{{ p.images[0].src }}" alt="" loading="lazy"><div class="work-in"><h3>{{ p.name }}</h3><p>{{ p.after }}</p><a class="btn" href="/project-{{ id }}">قصة {{ p.name }}{% include arrow.html %}</a></div></article>
-{% endfor %}
+<section class="projects" id="projects">
+  <div class="pill line">المشاريع</div>
+  <h2 class="h" data-w>مشاريع خرجت من الورق</h2>
+  <div class="grid2">{% assign picks = "mudif,almadar,sijilpro,spectrababy" | split: "," %}{% for id in picks %}{% assign q = site.data.projects | where: "id", id | first %}{% assign k = forloop.index0 | modulo: 2 %}
+  {% include proj-card.html p=q i=k sketch=true %}{% endfor %}
+  </div>
+  {% include cta.html href="/projects" label="شاهد كل المشاريع" %}
+</section>
+<section class="dark about" id="about">
+  <div class="me">
+    <div class="me-img"><img src="/images/alnazeer.webp" width="1000" height="998" alt="النذير عبدالمنعم" loading="lazy"></div>
+    <div class="me-txt"><div class="kicker">من أنا</div><h2 class="h" data-w>أحوّل مشكلتك إلى نظام يعمل</h2><div class="badge">أكثر من 7 سنوات خبرة</div><p data-ink>بدأت في 2019 مبرمجاً يبني المواقع. ثم صارت المواقع تطبيقات جوال، وصارت التطبيقات أنظمة تدير العمل كله. بعدها أضفت إليها الذكاء الاصطناعي، فصارت تفهم وترد وتنفّذ. اليوم خلفي أكثر من 40 مشروعاً، وقناعة واحدة: الإطلاق ليس نقطة النهاية.</p>{% include cta.html href="/about" label="اعرف المزيد عني" %}</div>
   </div>
 </section>
-<section class="sec doors-sec">
-  <div class="doors-h"><h2 class="big" data-w>الحرف والنقطة</h2><p>البرمجيات هي الحرف: الهيكل الذي يحمل كل شيء. والذكاء الاصطناعي هو النقطة: إضافة صغيرة تغيّر المعنى كله. أقدّم لك الاثنين.</p></div>
-  <div class="doors">
-    <article class="door"><div class="slot" data-slot="letter"></div>
-      <div class="door-in"><h3>مهندس برمجيات</h3><p>مواقع ومتاجر وتطبيقات جوال وأنظمة CRM وERP، ببنية تتحمل النمو ويسهل تطويرها.</p><a class="btn" href="/software-engineer">ما أبنيه كمهندس برمجيات{% include arrow.html %}</a><ul><li>مواقع وصفحات هبوط</li><li>متاجر إلكترونية</li><li>تطبيقات جوال</li><li>أنظمة CRM وERP</li><li>أتمتة وربط الأنظمة</li><li>تنفيذ تقني للوكالات</li></ul></div></article>
-    <article class="door"><div class="slot" data-slot="dot"></div>
-      <div class="door-in"><h3>مهندس ذكاء اصطناعي</h3><p>وكلاء يردّون على عملائك ويحجزون المواعيد، ومستشار يجيب من بياناتك، وأتمتة تعمل بحدود واضحة.</p><a class="btn" href="/ai-engineer">ما أبنيه بالذكاء الاصطناعي{% include arrow.html %}</a><ul><li>وكلاء يخدمون عملاءك</li><li>حجوزات وتذكيرات</li><li>مستشار يجيب من بياناتك</li><li>تقارير تصل إلى المدير</li><li>ذكاء داخل نظامك الحالي</li></ul></div></article>
-  </div>
-  <p class="doors-all"><a class="btn" href="/projects">شاهد كل المشاريع{% include arrow.html %}</a></p>
-</section>
-{% include finale.html %}

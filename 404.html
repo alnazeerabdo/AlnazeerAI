@@ -4,5 +4,5 @@ title: "الصفحة غير موجودة"
 permalink: /404.html
 sitemap: false
 ---
-{% capture acts %}<div class="acts"><a class="btn" href="/">ارجع إلى الرئيسية{% include arrow.html %}</a><a class="lnk" href="/projects">شاهد المشاريع</a></div>{% endcapture %}
-{% include top.html scene="lens" title="نقطة خارج السطر" lead="هذه الصفحة غير موجودة. ربما تغيّر رابطها أو حُذفت." acts=acts %}
+{% capture acts %}<div class="acts">{% include cta.html href="/" label="ارجع إلى الرئيسية" gold=true %}<a class="lnk" href="/projects">شاهد المشاريع</a></div>{% endcapture %}
+{% include top.html title="نقطة خارج السطر" lead="هذه الصفحة غير موجودة. ربما تغيّر رابطها أو حُذفت." acts=acts %}

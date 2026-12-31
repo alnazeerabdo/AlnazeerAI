@@ -3,14 +3,14 @@ layout: default
 ---
 {% assign p = site.data.projects | where: "id", page.project | first %}
 <article>
-{% capture acts %}{% if p.links %}<div class="acts">{% for l in p.links %}<a class="btn" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}{% include arrow.html %}</a>{% endfor %}</div>{% endif %}{% endcapture %}
-{% include top.html title=p.name lead=p.lead acts=acts %}
-<div class="over">
+{% capture acts %}{% if p.links %}<div class="acts">{% for l in p.links %}{% include cta.html href=l.url label=l.label gold=true ext=true %}{% endfor %}</div>{% endif %}{% endcapture %}
+{% include top.html pill=p.kind title=p.name lead=p.lead acts=acts %}
+<div class="body">
 <div class="sec">
   <div class="cover-wrap"><img class="cover" data-vt src="{{ p.images[0].src }}" alt="{{ p.images[0].alt }}" fetchpriority="high"></div>
   <div class="brief">
-    <section><h2>فكرة المشروع</h2><p>{{ p.idea }}</p></section>
-    <section><h2>{{ p.features_title }}</h2><ul class="dots">{% for f in p.features %}<li>{{ f }}</li>{% endfor %}</ul></section>
+    <section class="cardx" data-up="0"><div class="white"><h2>فكرة المشروع</h2><p>{{ p.idea }}</p></div></section>
+    <section class="cardx blackx" data-up="1"><div class="white"><h2>{{ p.features_title }}</h2><ul class="dots">{% for f in p.features %}<li>{{ f }}</li>{% endfor %}</ul></div></section>
   </div>
 </div>
   {% if p.images.size > 1 %}
@@ -18,7 +18,6 @@ layout: default
   {% endif %}
   {% assign next = site.data.projects | first %}{% assign found = false %}
   {% for q in site.data.projects %}{% if found %}{% assign next = q %}{% break %}{% endif %}{% if q.id == p.id %}{% assign found = true %}{% endif %}{% endfor %}
-  <a class="next-up" href="/project-{{ next.id }}"><span class="next-in"><span>المشروع التالي</span><strong>{{ next.name }}</strong><span>{{ next.short }}</span></span></a>
-{% include finale.html %}
+  <section class="sec next"><h2 class="h" data-w>المشروع التالي</h2><div class="grid1">{% include proj-card.html p=next %}</div></section>
 </div>
 </article>

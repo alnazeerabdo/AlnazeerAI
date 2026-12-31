@@ -1,0 +1,5 @@
+{% assign p = include.p %}<article class="cardx" data-role="{{ p.role }}" data-up="{{ include.i | default: 0 }}">
+  <a class="shot{% if include.sketch %} draws{% endif %}" href="/project-{{ p.id }}" tabindex="-1" aria-hidden="true"><img data-vt src="{{ p.images[0].src }}" alt="" loading="lazy">{% if include.sketch %}<img class="sketch" src="/images/sketch-{{ p.id }}.webp" width="890" height="618" alt="" loading="lazy">{% endif %}</a>
+  <div class="cardx-in"><div class="kind">{{ p.kind }}</div><h3>{{ p.name }}</h3><p>{{ p.short }}</p></div>
+  {% capture l %}قصة {{ p.name }}{% endcapture %}{% capture u %}/project-{{ p.id }}{% endcapture %}{% include go.html href=u label=l %}
+</article>

@@ -1,16 +1,11 @@
-<footer class="foot">
-  <div class="wrap foot-in">
-    <p class="foot-line">النذير عبدالمنعم، مهندس برمجيات ومهندس ذكاء اصطناعي. أعمل عن بُعد مع عملاء في العالم العربي.</p>
-    <nav aria-label="روابط الموقع">
-      <a href="/software-engineer">مهندس برمجيات</a>
-      <a href="/ai-engineer">مهندس ذكاء اصطناعي</a>
-      <a href="/projects">المشاريع</a>
-      <a href="/blog/">المدونة</a>
-      <a href="/about">من أنا</a>
-      <a href="/contact">تواصل معي</a>
-    </nav>
-    {% include socials.html %}
-    <p class="copy">© {{ site.time | date: "%Y" }} النذير. جميع الحقوق محفوظة</p>
+{% unless page.section == 'contact' %}{% include finale.html %}{% endunless %}
+<footer class="foot"><div class="foot-in">
+  <img class="foot-logo" src="/images/logo-white.webp" width="1160" height="355" alt="النذير" loading="lazy">
+  <div class="cols">
+    <div><strong>منصات التواصل</strong><a href="https://www.linkedin.com/in/alnazeerabdo" target="_blank" rel="noopener">لينكدإن</a><a href="https://twitter.com/AlnazeerAbdo" target="_blank" rel="noopener">إكس</a><a href="https://www.youtube.com/@alnazeer92" target="_blank" rel="noopener">يوتيوب</a><a href="https://www.instagram.com/alnazeerdev/" target="_blank" rel="noopener">إنستغرام</a><a href="https://www.facebook.com/alnazeer.wp" target="_blank" rel="noopener">فيسبوك</a></div>
+    <div><strong>الخدمات</strong><a href="/software-engineer">مهندس برمجيات</a><a href="/ai-engineer">مهندس ذكاء اصطناعي</a></div>
+    <div><strong>تواصل معي</strong><a href="https://wa.me/249117148664?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1" target="_blank" rel="noopener">واتساب</a><a href="/contact">نموذج التواصل</a></div>
+    <p class="motto">أحوّل المشاكل اليومية إلى أنظمة ذكية</p>
   </div>
-</footer>
-<a class="wa-fab" href="https://wa.me/249117148664?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1" target="_blank" rel="noopener" aria-label="راسلني على واتساب">{% include wa-icon.html %}</a>
+  <div class="copy"><span>© {{ site.time | date: "%Y" }} النذير. جميع الحقوق محفوظة</span><span>عن بُعد، العالم العربي</span></div>
+</div></footer>
