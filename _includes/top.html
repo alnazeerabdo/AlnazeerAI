@@ -1,10 +1,6 @@
-<section class="hero sub{% if include.img %} pic{% endif %}"{% if include.img %} data-film="{{ include.img }}"{% if include.light %} data-name="{{ include.light }}"{% endif %}{% endif %}>
-  {% if include.img %}<img class="hero-img" src="/images/film/{{ include.img }}.webp" alt="" fetchpriority="high">{% endif %}
-  {% include lines.html %}
-  <p class="ghost" aria-hidden="true">{{ include.ghost | default: include.title }}</p>
+<section class="hero" data-scene="{{ include.scene | default: 'lens' }}">
   <div class="hero-in">
+    <h1>{{ include.title }}</h1>
     <div class="hero-say"><p>{{ include.lead }}</p>{{ include.acts }}</div>
-    <h1 class="name">{{ include.title }}</h1>
-    {% include talk.html href=include.href %}
   </div>
 </section>
