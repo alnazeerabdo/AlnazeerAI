@@ -14,7 +14,7 @@ section: projects
     <button type="button" aria-pressed="false" data-f="software">برمجيات</button>
     <button type="button" aria-pressed="false" data-f="ai">ذكاء اصطناعي</button>
   </div>
-  <div class="grid2 list">{% for q in site.data.projects %}{% assign k = forloop.index0 | modulo: 2 %}
+  <div class="grid2 list">{% for q in site.data.projects %}{% assign k = forloop.index0 | modulo: 3 %}
   {% include proj-card.html p=q i=k %}{% endfor %}
   </div>
 </section>

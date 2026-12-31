@@ -1,6 +1,8 @@
-<section class="dark head">
-  {% if include.pill %}<div class="pill">{{ include.pill }}</div>{% endif %}
-  <h1 data-load>{{ include.title }}</h1>
-  <p class="sub">{{ include.lead }}</p>
-  {{ include.acts }}
+<section class="phero{% if include.vis %} two{% endif %}">
+  {% include grid.html %}
+  <div class="wrap"><div class="phero-t">
+    <nav class="crumb" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span>/</span><span>{{ include.pill | default: include.title }}</span></nav>
+    <h1 data-load>{{ include.title }}</h1><p data-r>{{ include.lead }}</p>
+    {% if include.acts %}<div class="acts" data-r>{{ include.acts }}</div>{% endif %}
+  </div>{% if include.vis %}<div class="phero-v" data-r>{{ include.vis }}</div>{% endif %}</div>
 </section>

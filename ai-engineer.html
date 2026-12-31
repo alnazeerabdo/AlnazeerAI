@@ -6,17 +6,18 @@ description: "أبني وكلاء ذكاء اصطناعي يردّون على ع
 permalink: /ai-engineer.html
 section: ai
 ---
-{% capture acts %}{% include cta.html href="/contact?service=ai" label="ناقش مشروعك معي" gold=true %}{% endcapture %}
-{% include top.html pill="خدماتي" title="مهندس ذكاء اصطناعي" lead="أضيف إلى عملك ذكاءً يعمل فعلاً: يرد على عملائك، ويجيب من بياناتك، ويعرف متى يتوقف ويسأل إنساناً." acts=acts %}
+{% capture acts %}{% include cta.html href="/contact?service=ai" label="ناقش مشروعك معي" %}{% endcapture %}
+{% capture vis %}{% include demo-agent.html %}{% endcapture %}
+{% include top.html pill="خدماتي" title="مهندس ذكاء اصطناعي" lead="أضيف إلى عملك ذكاءً يعمل فعلاً: يرد على عملائك، ويجيب من بياناتك، ويعرف متى يتوقف ويسأل إنساناً." acts=acts vis=vis %}
 <div class="body">
 <section class="sec">
-  <h2 class="h" data-w>ما أبنيه</h2>
-  <ul class="grid2">
-    <li class="cardx" data-up="0"><div class="white">{% include icon.html name="chat" %}<h3>وكلاء يخدمون عملاءك</h3><p>ردود كتابية وصوتية بالعربية على القنوات التي يستخدمها عملاؤك، مع تحويل المحادثة إلى موظف عند الحاجة.</p></div></li>
-    <li class="cardx" data-up="1"><div class="white">{% include icon.html name="calendar" %}<h3>حجوزات وتذكيرات</h3><p>يحجز الوكيل المواعيد ويغيّرها ويلغيها، ويذكّر العميل قبل موعده، ويتابع من لم يرد.</p></div></li>
-    <li class="cardx" data-up="0"><div class="white">{% include icon.html name="report" %}<h3>مستشار يجيب من بياناتك</h3><p>تسأله بلغة بسيطة عن أداء عملك، فيحلل ويلخّص ويقترح، ومع كل رقم مصدره من بياناتك.</p></div></li>
-    <li class="cardx" data-up="1"><div class="white">{% include icon.html name="chart" %}<h3>تقارير تصل إلى المدير</h3><p>ملخصات يومية أو أسبوعية أو شهرية من بيانات نشاطك، على القناة التي تختارها.</p></div></li>
-    <li class="cardx" data-up="0"><div class="white">{% include icon.html name="layers" %}<h3>ذكاء داخل نظامك الحالي</h3><p>أضيف طبقة ذكاء اصطناعي إلى تطبيق أو نظام موجود دون إعادة بنائه، كما فعلت في سجل برو.</p></div></li>
+  <h2 class="h" data-r>ما أبنيه</h2>
+  <ul class="cards3">
+    <li class="bx" data-r>{% include icon.html name="chat" %}<h3>وكلاء يخدمون عملاءك</h3><p>ردود كتابية وصوتية بالعربية على القنوات التي يستخدمها عملاؤك، مع تحويل المحادثة إلى موظف عند الحاجة.</p></li>
+    <li class="bx" data-r>{% include icon.html name="calendar" %}<h3>حجوزات وتذكيرات</h3><p>يحجز الوكيل المواعيد ويغيّرها ويلغيها، ويذكّر العميل قبل موعده، ويتابع من لم يرد.</p></li>
+    <li class="bx" data-r>{% include icon.html name="report" %}<h3>مستشار يجيب من بياناتك</h3><p>تسأله بلغة بسيطة عن أداء عملك، فيحلل ويلخّص ويقترح، ومع كل رقم مصدره من بياناتك.</p></li>
+    <li class="bx" data-r>{% include icon.html name="chart" %}<h3>تقارير تصل إلى المدير</h3><p>ملخصات يومية أو أسبوعية أو شهرية من بيانات نشاطك، على القناة التي تختارها.</p></li>
+    <li class="bx" data-r>{% include icon.html name="layers" %}<h3>ذكاء داخل نظامك الحالي</h3><p>أضيف طبقة ذكاء اصطناعي إلى تطبيق أو نظام موجود دون إعادة بنائه، كما فعلت في سجل برو.</p></li>
   </ul>
 </section>
 <section class="pan"><div class="pan-in"><div class="track">
@@ -28,22 +29,18 @@ section: ai
 <figure><img src="/images/ai/reports.webp" alt="التقارير الدورية" loading="lazy" width="1880" height="843"><figcaption>تقرير أسبوعي يصل إلى المدير دون أن يطلبه.</figcaption></figure>
 <figure><img src="/images/ai/crm.webp" alt="سجل العملاء" loading="lazy" width="1879" height="843"><figcaption>سجل للعملاء، حتى لو لم يكن لديك نظام CRM.</figcaption></figure>
 </div></div></section>
-<section class="pan path"><div class="pan-in"><div class="track">
-<div class="pan-head"><h2 class="h">من التخطيط إلى التحسين</h2></div>
-<ol><li><h3>التخطيط</h3><p>نختار عملية واحدة متكررة، ونحدد بياناتها وما يُسمح للوكيل أن يفعله.</p><p class="get">نطاق واضح وحدود مكتوبة.</p></li>
+<section class="sec"><h2 class="h" data-r>من التخطيط إلى التحسين</h2><ol class="panel ink road" data-r><li><h3>التخطيط</h3><p>نختار عملية واحدة متكررة، ونحدد بياناتها وما يُسمح للوكيل أن يفعله.</p><p class="get">نطاق واضح وحدود مكتوبة.</p></li>
 <li><h3>البناء</h3><p>أربط الوكيل بقنواتك وأنظمتك ومصادر معلوماتك، وأختبره على أسئلة حقيقية.</p><p class="get">وكيل تجربه بنفسك قبل عملائك.</p></li>
 <li><h3>الإطلاق</h3><p>نبدأ بقناة واحدة أو فريق واحد، ثم نوسّع حين تطمئن للنتيجة.</p><p class="get">تشغيل تدريجي مع مسار تحويل إلى إنسان.</p></li>
 <li><h3>المراقبة والدعم</h3><p>أراجع المحادثات والأخطاء، وما لم يعرف الوكيل إجابته.</p><p class="get">سجل لكل إجراء تراه في اللوحة.</p></li>
-<li><h3>التحسين</h3><p>أحدّث المعرفة والتعليمات، ونضيف مهمة جديدة حين تثبت الأولى.</p><p class="get">وكيل يفهم عملك أكثر مع الوقت.</p></li>
-</ol>
-</div></div></section>
+<li><h3>التحسين</h3><p>أحدّث المعرفة والتعليمات، ونضيف مهمة جديدة حين تثبت الأولى.</p><p class="get">وكيل يفهم عملك أكثر مع الوقت.</p></li></ol></section>
 <section class="sec vows">
-  <h2 class="h" data-w>ذكاء تثق أن تتركه يعمل</h2>
-  <div class="vow-grid">
-  <p class="num" data-flip="0"><strong>أرقامه من بياناتك.</strong> كل رقم في الإجابة يأتي من بيانات عملك ويظهر معه مصدره.</p>
-  <p class="num" data-flip="1"><strong>قرارك أولاً.</strong> الخطوات الحساسة لا تُنفّذ من دون موافقتك.</p>
-  <p class="num" data-flip="0"><strong>يعرف حدوده.</strong> إن لم يجد الإجابة قالها، وحوّل العميل إلى إنسان.</p>
-  <p class="num" data-flip="1"><strong>تحت سيطرتك.</strong> تراجع كل ما قاله وفعله، وتعدّل معرفته في أي وقت.</p>
+  <h2 class="h" data-r>ذكاء تثق أن تتركه يعمل</h2>
+  <div class="cards4">
+  <article class="bx" data-r style="--i:0">{% include icon.html name="report" %}<h3>أرقامه من بياناتك</h3><p>كل رقم في الإجابة يأتي من بيانات عملك ويظهر معه مصدره.</p></article>
+  <article class="bx" data-r style="--i:1">{% include icon.html name="check" %}<h3>قرارك أولاً</h3><p>الخطوات الحساسة لا تُنفّذ من دون موافقتك.</p></article>
+  <article class="bx" data-r style="--i:2">{% include icon.html name="users" %}<h3>يعرف حدوده</h3><p>إن لم يجد الإجابة قالها، وحوّل العميل إلى إنسان.</p></article>
+  <article class="bx" data-r style="--i:3">{% include icon.html name="layers" %}<h3>تحت سيطرتك</h3><p>تراجع كل ما قاله وفعله، وتعدّل معرفته في أي وقت.</p></article>
   </div>
 </section>
 {% include related.html ids="mudif,sijilpro,almadar" title="أنظمة ذكية بنيتها" %}

@@ -6,36 +6,33 @@ description: "أبني المواقع والمتاجر وتطبيقات الجو
 permalink: /software-engineer.html
 section: software
 ---
-{% capture acts %}{% include cta.html href="/contact?service=software" label="ناقش مشروعك معي" gold=true %}{% endcapture %}
-{% include top.html pill="خدماتي" title="مهندس برمجيات" lead="أبني الهيكل الذي يقف عليه عملك: مواقع ومتاجر وتطبيقات وأنظمة إدارة، تتحمل النمو ويسهل تطويرها بعد سنوات." acts=acts %}
+{% capture acts %}{% include cta.html href="/contact?service=software" label="ناقش مشروعك معي" %}{% endcapture %}
+{% capture vis %}{% include demo-build.html %}{% endcapture %}
+{% include top.html pill="خدماتي" title="مهندس برمجيات" lead="أبني الهيكل الذي يقف عليه عملك: مواقع ومتاجر وتطبيقات وأنظمة إدارة، تتحمل النمو ويسهل تطويرها بعد سنوات." acts=acts vis=vis %}
 <div class="body">
 <section class="sec">
-  <h2 class="h" data-w>ما أبنيه</h2>
-  <ul class="grid2">
-    <li class="cardx" data-up="0"><div class="white">{% include icon.html name="browser" %}<h3>مواقع وصفحات هبوط</h3><p>أدرس عملك وعملاءك ومنافسيك أولاً، ثم أصمّم رحلة تجعل الزائر يفهم قيمتك ويصل إلى زر التواصل أو الشراء دون تردد.</p></div></li>
-    <li class="cardx" data-up="1"><div class="white">{% include icon.html name="cart" %}<h3>متاجر إلكترونية</h3><p>تجربة شراء كاملة من التصنيفات إلى السلة والدفع والتوصيل، بالعربية والإنجليزية عند الحاجة.</p></div></li>
-    <li class="cardx" data-up="0"><div class="white">{% include icon.html name="phone" %}<h3>تطبيقات جوال</h3><p>تطبيق لأندرويد وآيفون يبدأ بنسخة أولى يختبرها المستخدمون، ثم نطوّرها معاً بناءً على استخدامهم.</p></div></li>
-    <li class="cardx" data-up="1"><div class="white">{% include icon.html name="chart" %}<h3>أنظمة CRM وERP</h3><p>أنقل عملك من الورقة والإكسل إلى نظام واحد: أخصّص لك نظاماً جاهزاً، أو أبنيه من الصفر بصلاحيات وتقارير على مقاس فريقك.</p></div></li>
-    <li class="cardx" data-up="0"><div class="white">{% include icon.html name="link" %}<h3>أتمتة وربط الأنظمة</h3><p>أربط واتساب والبريد والأدوات التي تستخدمها، وأؤتمت المهام المتكررة والتذكيرات حتى يقل الإدخال اليدوي.</p></div></li>
-    <li class="cardx" data-up="1"><div class="white">{% include icon.html name="users" %}<h3>تنفيذ تقني للوكالات</h3><p>أعمل خلف الكواليس باسم وكالتك أو شركتك، بنقطة تواصل واحدة وسرية كاملة وتسليم مرحلي تختبره قبل الإطلاق.</p></div></li>
+  <h2 class="h" data-r>ما أبنيه</h2>
+  <ul class="cards3">
+    <li class="bx" data-r>{% include icon.html name="browser" %}<h3>مواقع وصفحات هبوط</h3><p>أدرس عملك وعملاءك ومنافسيك أولاً، ثم أصمّم رحلة تجعل الزائر يفهم قيمتك ويصل إلى زر التواصل أو الشراء دون تردد.</p></li>
+    <li class="bx" data-r>{% include icon.html name="cart" %}<h3>متاجر إلكترونية</h3><p>تجربة شراء كاملة من التصنيفات إلى السلة والدفع والتوصيل، بالعربية والإنجليزية عند الحاجة.</p></li>
+    <li class="bx" data-r>{% include icon.html name="phone" %}<h3>تطبيقات جوال</h3><p>تطبيق لأندرويد وآيفون يبدأ بنسخة أولى يختبرها المستخدمون، ثم نطوّرها معاً بناءً على استخدامهم.</p></li>
+    <li class="bx" data-r>{% include icon.html name="chart" %}<h3>أنظمة CRM وERP</h3><p>أنقل عملك من الورقة والإكسل إلى نظام واحد: أخصّص لك نظاماً جاهزاً، أو أبنيه من الصفر بصلاحيات وتقارير على مقاس فريقك.</p></li>
+    <li class="bx" data-r>{% include icon.html name="link" %}<h3>أتمتة وربط الأنظمة</h3><p>أربط واتساب والبريد والأدوات التي تستخدمها، وأؤتمت المهام المتكررة والتذكيرات حتى يقل الإدخال اليدوي.</p></li>
+    <li class="bx" data-r>{% include icon.html name="users" %}<h3>تنفيذ تقني للوكالات</h3><p>أعمل خلف الكواليس باسم وكالتك أو شركتك، بنقطة تواصل واحدة وسرية كاملة وتسليم مرحلي تختبره قبل الإطلاق.</p></li>
   </ul>
 </section>
-<section class="pan path"><div class="pan-in"><div class="track">
-<div class="pan-head"><h2 class="h">من التخطيط إلى التحسين</h2></div>
-<ol><li><h3>التخطيط</h3><p>أفهم سير العمل والمستخدمين، وأحدد النطاق والأولويات.</p><p class="get">خارطة مشروع واضحة ونسخة أولى محددة.</p></li>
+<section class="sec"><h2 class="h" data-r>من التخطيط إلى التحسين</h2><ol class="panel ink road" data-r><li><h3>التخطيط</h3><p>أفهم سير العمل والمستخدمين، وأحدد النطاق والأولويات.</p><p class="get">خارطة مشروع واضحة ونسخة أولى محددة.</p></li>
 <li><h3>البناء</h3><p>أكتب كوداً مرتباً على مراحل قصيرة، وأعرض عليك كل مرحلة.</p><p class="get">نسخة تجربها بنفسك قبل الإطلاق.</p></li>
 <li><h3>الإطلاق</h3><p>أجهّز الاستضافة والصلاحيات والنسخ الاحتياطي، وأنقل بياناتك.</p><p class="get">نظام يعمل، وفريق مدرَّب على استخدامه.</p></li>
 <li><h3>المراقبة والدعم</h3><p>أتابع الأداء والأخطاء وأعالجها، لفترة دعم نتفق عليها.</p><p class="get">جهة واحدة تعرف نظامك وترد عليك.</p></li>
-<li><h3>التحسين</h3><p>أراجع الاستخدام معك، ونضيف ما يحتاجه العمل فعلاً.</p><p class="get">نظام يكبر معك بدل أن تعيد بناءه.</p></li>
-</ol>
-</div></div></section>
+<li><h3>التحسين</h3><p>أراجع الاستخدام معك، ونضيف ما يحتاجه العمل فعلاً.</p><p class="get">نظام يكبر معك بدل أن تعيد بناءه.</p></li></ol></section>
 <section class="sec vows">
-  <h2 class="h" data-w>ماذا أقصد بجاهز للإنتاج</h2>
-  <div class="vow-grid">
-  <p class="num" data-flip="0"><strong>يتوسّع.</strong> بنية مرتبة تسمح بإضافة صفحات وميزات ومستخدمين دون البدء من الصفر.</p>
-  <p class="num" data-flip="1"><strong>يحمي بياناتك.</strong> صلاحية واضحة لكل دور، ومراعاة لمتطلبات حماية البيانات المحلية.</p>
-  <p class="num" data-flip="0"><strong>يعود بعد العطل.</strong> نسخ احتياطي منتظم وخطة استعادة مجهّزة مسبقاً.</p>
-  <p class="num" data-flip="1"><strong>يناسب حجمك.</strong> استضافة سريعة بتكلفة معقولة، لا أكثر مما تحتاج ولا أقل.</p>
+  <h2 class="h" data-r>ماذا أقصد بجاهز للإنتاج</h2>
+  <div class="cards4">
+  <article class="bx" data-r style="--i:0">{% include icon.html name="up" %}<h3>يتوسّع</h3><p>بنية مرتبة تسمح بإضافة صفحات وميزات ومستخدمين دون البدء من الصفر.</p></article>
+  <article class="bx" data-r style="--i:1">{% include icon.html name="shield" %}<h3>يحمي بياناتك</h3><p>صلاحية واضحة لكل دور، ومراعاة لمتطلبات حماية البيانات المحلية.</p></article>
+  <article class="bx" data-r style="--i:2">{% include icon.html name="back" %}<h3>يعود بعد العطل</h3><p>نسخ احتياطي منتظم وخطة استعادة مجهّزة مسبقاً.</p></article>
+  <article class="bx" data-r style="--i:3">{% include icon.html name="server" %}<h3>يناسب حجمك</h3><p>استضافة سريعة بتكلفة معقولة، لا أكثر مما تحتاج ولا أقل.</p></article>
   </div>
 </section>
 {% include related.html ids="almadar,spectrababy,rulva" title="أنظمة ومواقع بنيتها" %}

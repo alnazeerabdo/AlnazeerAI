@@ -1,1 +1,1 @@
-<a class="cta{% if include.gold %} gold{% endif %}" href="{{ include.href }}"{% if include.ext %} target="_blank" rel="noopener"{% endif %}>{{ include.label }}<span>{% include arrow.html %}</span></a>
+<a class="btn {{ include.kind }}" href="{{ include.href }}"{% if include.ext %} target="_blank" rel="noopener"{% endif %}>{% if include.icon %}{% include icon.html name=include.icon %}{% endif %}<span>{{ include.label }}</span></a>
