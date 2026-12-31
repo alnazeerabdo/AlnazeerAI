@@ -1,8 +1,8 @@
 /* نموذج الصاروخ (three.js). لا يُحمّل في الموقع، بل يُصوَّر مرة واحدة إلى صور ثابتة:
    1) esbuild _src/rocket.js --bundle --format=iife --outfile=/tmp/rocket.js
    2) node _src/render.js /tmp/rocket.js /tmp/shots
-   3) python3 _src/pack.py /tmp/shots   (ثم flame.webp يُقص من لهب صورة fly) */
-import { WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, LineSegments, Points, BufferGeometry, Float32BufferAttribute, LatheGeometry, TorusGeometry, SphereGeometry, IcosahedronGeometry, CylinderGeometry, BoxGeometry, ExtrudeGeometry, EdgesGeometry, PlaneGeometry, Shape, Vector2, Vector3, Matrix4, Color, CatmullRomCurve3, MeshPhysicalMaterial, MeshStandardMaterial, MeshBasicMaterial, LineBasicMaterial, PointsMaterial, ShaderMaterial, DirectionalLight, PMREMGenerator, DoubleSide, BackSide, ACESFilmicToneMapping } from 'three';
+   3) python3 _src/pack.py /tmp/shots   (يضيف الحد الأسود واللهب المسطّح) */
+import { WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, LineSegments, Points, BufferGeometry, Float32BufferAttribute, LatheGeometry, TorusGeometry, SphereGeometry, IcosahedronGeometry, CylinderGeometry, BoxGeometry, ExtrudeGeometry, EdgesGeometry, PlaneGeometry, Shape, Vector2, Vector3, Matrix4, Color, CatmullRomCurve3, MeshStandardMaterial, MeshBasicMaterial, LineBasicMaterial, PointsMaterial, ShaderMaterial, DirectionalLight, PMREMGenerator, DoubleSide, BackSide } from 'three';
 
 (function () {
   var root = document.documentElement, still = window.ROCKET_STILL;
@@ -11,7 +11,7 @@ import { WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, Li
   var cv = document.createElement('canvas'), gl; cv.id = 'rocket'; cv.setAttribute('aria-hidden', 'true');
   try { gl = new WebGLRenderer({ canvas: cv, alpha: true, antialias: true, powerPreference: 'high-performance' }); } catch (e) { return; }
   document.body.insertBefore(cv, document.body.firstChild);
-  gl.toneMapping = ACESFilmicToneMapping; gl.toneMappingExposure = 1.12;
+  
   var F = window.flight = window.flight || { stage: -1, night: 0 };
   var clamp = function (x, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, x)); };
   var io = function (a, b, x) { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
@@ -33,15 +33,23 @@ import { WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, Li
   var rim = new DirectionalLight(0xffc65c, 0); rim.position.set(1, .4, -.8); scene.add(rim);
 
   /* ---- النموذج ---- */
-  var phys = function (c, r, m, cc) { return new MeshPhysicalMaterial({ color: c, roughness: r, metalness: m || 0, clearcoat: cc === undefined ? 1 : cc, clearcoatRoughness: .14, side: DoubleSide }); };
-  var white = phys(WHITE, .34), gold = phys(0xE6A936, .28, .25), ink = phys(INK, .32, .2), steel = phys(0x3a332a, .3, .9, .2), glass = phys(0x0f1a24, .05, .1);
+  /* مظهر مسطّح: لونان لكل مادة، وخط أسود سميك حول كل قطعة */
+  var INKV = [21 / 255, 17 / 255, 10 / 255];
+  function rgb(c) { return [(c >> 16 & 255) / 255, (c >> 8 & 255) / 255, (c & 255) / 255]; }
+  var flat = function (c, shade, hi, edge) { var m = new ShaderMaterial({ side: DoubleSide, uniforms: { c: { value: rgb(c) }, d: { value: rgb(shade) }, h: { value: rgb(hi) } },
+    vertexShader: 'varying vec3 n,v;void main(){n=normalMatrix*normal;vec4 q=modelViewMatrix*vec4(position,1.);v=-q.xyz;gl_Position=projectionMatrix*q;}',
+    fragmentShader: 'varying vec3 n,v;uniform vec3 c,d,h;void main(){vec3 m=normalize(n);if(dot(m,v)<0.)m=-m;float l=dot(m,normalize(vec3(-.75,.35,.62)));vec3 o=l<.24?d:c;if(l>.9&&l<.965)o=h;gl_FragColor=vec4(o,1.);}' }); m.edge = edge === undefined ? .042 : edge; return m; };
+  function hull(w, solid) { return new ShaderMaterial({ side: solid ? BackSide : DoubleSide, uniforms: { w: { value: w }, k: { value: INKV } },
+    vertexShader: 'varying vec3 n,v;uniform float w;void main(){n=normalMatrix*normal;vec4 q=modelViewMatrix*vec4(position+normalize(normal)*w,1.);v=-q.xyz;gl_Position=projectionMatrix*q;}',
+    fragmentShader: 'varying vec3 n,v;uniform vec3 k;void main(){' + (solid ? '' : 'if(dot(normalize(n),normalize(v))>0.)discard;') + 'gl_FragColor=vec4(k,1.);}' }); }
+  var white = flat(0xffffff, 0xd9d2c4, 0xffffff), gold = flat(0xE9B44C, 0xb57a17, 0xffe2a0), ink = flat(0x15110A, 0x15110A, 0x5a5042, 0), steel = flat(0x4a4234, 0x15110A, 0x8b806c), glass = flat(0x15110A, 0x15110A, 0xffffff, 0);
   var curve = new CatmullRomCurve3([[.60, -1.78], [.80, -1.2], [.97, -.35], [1, .3], [.95, 1], [.80, 1.66], [.52, 2.35], [.22, 2.86], [0, 3.05]].map(function (p) { return new Vector3(p[0], p[1], 0); })).getPoints(220);
   function R(y) { for (var i = 1; i < curve.length; i++) if (curve[i].y >= y) { var a = curve[i - 1], b = curve[i]; return Math.max(0, mix(a.x, b.x, (y - a.y) / (b.y - a.y || 1))); } return 0; }
   function shell(y0, y1, grow, n) { var p = []; n = n || 26; for (var i = 0; i <= n; i++) { var y = mix(y0, y1, i / n); p.push(new Vector2(Math.max(.0001, R(y) + grow), y)); } return new LatheGeometry(p, 72); }
   function lathe(a, seg) { return new LatheGeometry(a.map(function (p) { return new Vector2(p[0], p[1]); }), seg || 56); }
   var ship = new Group(), body = new Group(), parts = []; ship.add(body); scene.add(ship);
   function part(off, spin) { var g = new Group(); g.off = new Vector3(off[0], off[1], off[2]); g.spin = spin || 0; body.add(g); parts.push(g); return g; }
-  var add = function (g, geo, mat, x, y, z) { var m = new Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); g.add(m); return m; };
+  var add = function (g, geo, mat, x, y, z) { var m = new Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); g.add(m); if (mat.edge) m.add(new Mesh(geo, hull(mat.edge, geo.solid))); return m; };
   var pBase = part([0, -2.4, 0], 1.5); add(pBase, shell(-1.78, -1.16, 0), ink); add(pBase, lathe([[.3, -1.74], [.36, -1.86], [.42, -2.02], [.54, -2.3], [.5, -2.3], [.36, -2.02], [.24, -1.8]]), steel); add(pBase, new TorusGeometry(R(-1.16) + .005, .035, 12, 80).rotateX(Math.PI / 2), gold, 0, -1.16);
   var pLow = part([-2.3, -.6, .4], -2); add(pLow, shell(-1.16, .02, 0), white); add(pLow, new TorusGeometry(R(.02), .014, 8, 80).rotateX(Math.PI / 2), steel, 0, .02);
   var pMid = part([2.4, .5, .2], 2.2); add(pMid, shell(.02, 1.5, 0), white); add(pMid, shell(1.5, 1.68, .012, 6), ink);
@@ -50,7 +58,7 @@ import { WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, Li
   var pWin = part([.3, .3, 2.8]); add(pWin, new CylinderGeometry(.47, .47, .3, 64, 1, true).rotateX(Math.PI / 2), gold, 0, WY, WZ - .15); add(pWin, new TorusGeometry(.45, .085, 24, 80), gold, 0, WY, WZ - .02); var pane = add(pWin, new SphereGeometry(.44, 48, 24), glass, 0, WY, WZ - .06); pane.scale.z = .2;
   for (var i = 0; i < 10; i++) add(pWin, new SphereGeometry(.018, 10, 8), steel, Math.cos(i / 10 * 6.283) * .45, WY + Math.sin(i / 10 * 6.283) * .45, WZ + .063);
   var fs = new Shape(); fs.moveTo(0, 0); fs.bezierCurveTo(.3, -.1, .82, -.55, .86, -1.42); fs.bezierCurveTo(.87, -1.56, .72, -1.58, .64, -1.46); fs.bezierCurveTo(.46, -1.2, .24, -1.1, -.1, -1.08); fs.lineTo(-.1, 0);
-  var fin = new ExtrudeGeometry(fs, { depth: .1, bevelEnabled: true, bevelSize: .035, bevelThickness: .04, bevelSegments: 5, curveSegments: 24 }); fin.translate(0, 0, -.05);
+  var fin = new ExtrudeGeometry(fs, { depth: .1, bevelEnabled: true, bevelSize: .035, bevelThickness: .04, bevelSegments: 5, curveSegments: 24 }); fin.translate(0, 0, -.05); fin.solid = 1;
   for (i = 0; i < 4; i++) { var a = Math.PI / 4 + i * Math.PI / 2, f = part([Math.cos(a) * 2, -1, -Math.sin(a) * 2]), m = add(f, fin, gold, Math.cos(a) * .84, -.62, -Math.sin(a) * .84); m.rotation.y = a; }
   /* معززان يظهران في مرحلة التحسين */
   var boost = [-1, 1].map(function (s) {
@@ -80,10 +88,10 @@ import { WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, Li
     var g2 = []; for (i = -6; i <= 6; i++) g2.push(i * .5, 0, -3, i * .5, 0, 3, -3, 0, i * .5, 3, 0, i * .5); var gg = new BufferGeometry(); gg.setAttribute('position', new Float32BufferAttribute(g2, 3)); var fl = new LineSegments(gg, new LineBasicMaterial({ color: GOLD, transparent: true, opacity: .25 })); fl.position.y = -2.5; wire.add(fl); wire.floor = fl;
   })();
   /* النقطة، والمدار والأقمار */
-  var dot = add(body, new SphereGeometry(.3, 40, 28), new MeshPhysicalMaterial({ color: GOLD, roughness: .25, clearcoat: 1, emissive: 0xc07c10, emissiveIntensity: .5 }), 0, .4);
-  var halo = [0, 1].map(function () { return add(body, new TorusGeometry(1, .012, 8, 90), new MeshBasicMaterial({ color: GOLD, transparent: true }), 0, .4); });
+  var dot = add(body, new SphereGeometry(.3, 40, 28), gold, 0, .4);
+  var halo = [0, 1].map(function () { return add(body, new TorusGeometry(1, .022, 8, 90), new MeshBasicMaterial({ color: 0x15110A, transparent: true }), 0, .4); });
   var orbit = new Group(); body.add(orbit); orbit.position.y = .5; orbit.rotation.set(.42, 0, .3);
-  var om = new MeshBasicMaterial({ color: GOLD, transparent: true }); add(orbit, new TorusGeometry(2.05, .012, 8, 140).rotateX(Math.PI / 2), om);
+  var om = new MeshBasicMaterial({ color: 0x15110A, transparent: true }); add(orbit, new TorusGeometry(2.05, .03, 8, 140).rotateX(Math.PI / 2), om);
   var sats = [0, 1, 2].map(function () { var g = new Group(); add(g, new BoxGeometry(.2, .2, .2), gold); add(g, new BoxGeometry(.46, .02, .17), ink, .36); add(g, new BoxGeometry(.46, .02, .17), ink, -.36); add(g, new CylinderGeometry(.09, .02, .07, 20), white, 0, .15); orbit.add(g); return g; });
   var scan = add(body, new TorusGeometry(1, .02, 8, 90).rotateX(Math.PI / 2), new MeshBasicMaterial({ color: 0xFFD98A, transparent: true }));
 
@@ -167,7 +175,7 @@ import { WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, Li
     var be = Math.max(back((S - 5.05) / .4), 0) * (S > 5.05 ? 1 : 0); boost.forEach(function (b) { b.visible = be > .001; b.position.set(b.s * mix(3.4, 1.27, be), -.45, 0); b.fl.scale.setScalar(Math.max(.001, io(5.4, 5.6, S))); });
     /* اللهب بحسب السرعة */
     var ign = g.i === 0 && !window.NOLAND ? io(0, .06, g.t) : 1, fly = g.i === 0 && g.t < .25 ? 1 : g.fly, thr = ign * (1 - io(.55, 1, land)) * (1 - win) * (S > -.3 && S < 2.95 && stop.k === 'build' && g.t === 0 ? 0 : 1); pull += ((.42 + fly * .75 + Math.min(.5, Math.abs(vel) / 60) + lift * .8) * thr - pull) * (still ? 1 : .16);
-    flames.visible = pull > .03; flames.scale.set(.75 + pull * .3, 1, .75 + pull * .3); fu.k.value = Math.max(.01, pull);
+    flames.visible = pull > .03 && !still; flames.scale.set(.75 + pull * .3, 1, .75 + pull * .3); fu.k.value = Math.max(.01, pull);
     /* المنصة */
     var s0 = pose(stops[0], 0), sink = g.i ? 1 : g.t; s0.y -= H * 1.5 * io(.07, .62, sink); pad.visible = !window.NOPAD && !(stops.length === 1 && stops[0].k === 'x') && s0.y < H * 1.6 && s0.y > -H * 1.3; if (pad.visible) {
       pad.position.set(s0.x, s0.y - (CY + 2.32) * s0.s, 0); pad.scale.setScalar(s0.s); pad.rotation.x = .13; arm.rotation.y = -io(0, .12, g.i ? 1 : g.t) * .9;

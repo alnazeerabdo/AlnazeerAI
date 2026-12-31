@@ -10,9 +10,10 @@ rocket: true
   <div class="wrap"><div class="hero-t"><div class="trust" data-r><img src="/images/alnazeer-portrait.jpg" width="96" height="96" alt="">أكثر من 7 سنوات خبرة</div>
     <h1 data-load>كل نظام يبدأ <span class="rot"><em class="on">من نقطة</em><em aria-hidden="true">من فكرة</em><em aria-hidden="true">من خارطة</em></span></h1>
     <p class="lead" data-r>أنا النذير، مهندس برمجيات ومهندس ذكاء اصطناعي. آخذ فكرتك من أول نقطة على الورق إلى نظام يعمل، ثم أبقى معه أراقبه وأدعمه وأحسّنه.</p>
-    <div class="acts" data-r>{% include cta.html href="/contact" label="تواصل معي" kind="" %}{% include cta.html href="https://wa.me/249117148664?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1" label="راسلني على واتساب" kind="line beam" ext=true icon="wa" %}</div></div>
+    <div class="acts" data-r>{% include cta.html href="/contact" label="تواصل معي" kind="" %}{% include cta.html href="https://wa.me/249117148664?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1" label="راسلني على واتساب" kind="line" ext=true icon="wa" %}</div></div>
   <div class="pad" aria-hidden="true"><img class="pad-i" src="/images/pad.webp" width="842" height="1034" alt=""><img class="pad-s" src="/images/rocket-one.webp" width="480" height="800" alt=""><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 </section>
+<div class="tape" aria-hidden="true"><div><span>مهندس برمجيات<i></i>مهندس ذكاء اصطناعي<i></i>من التخطيط إلى التحسين<i></i>مهندس برمجيات<i></i>مهندس ذكاء اصطناعي<i></i>من التخطيط إلى التحسين<i></i>مهندس برمجيات<i></i>مهندس ذكاء اصطناعي<i></i>من التخطيط إلى التحسين<i></i></span><span>مهندس برمجيات<i></i>مهندس ذكاء اصطناعي<i></i>من التخطيط إلى التحسين<i></i>مهندس برمجيات<i></i>مهندس ذكاء اصطناعي<i></i>من التخطيط إلى التحسين<i></i>مهندس برمجيات<i></i>مهندس ذكاء اصطناعي<i></i>من التخطيط إلى التحسين<i></i></span></div></div>
 <section class="scene who-s" id="about" data-pin="1.5"><div class="stick">
   <div class="who-t"><h2>أحوّل مشكلتك <em>إلى نظام يعمل</em></h2>
     <p class="say">بدأت في 2019 مبرمجاً يبني المواقع. ثم صارت المواقع تطبيقات جوال، وصارت التطبيقات أنظمة تدير العمل كله. بعدها أضفت إليها الذكاء الاصطناعي، فصارت تفهم وترد وتنفّذ. اليوم خلفي أكثر من 40 مشروعاً، وقناعة واحدة: الإطلاق ليس نقطة النهاية.</p>
@@ -40,7 +41,7 @@ rocket: true
   {% endfor %}<li class="all">{% include cta.html href="/projects" label="شاهد كل المشاريع" kind="ink" %}</li></ul></div>
 </div></section>
 <section class="scene big" id="numbers"><h2 class="sr">خبرتي بالأرقام</h2>
-  <p class="ln"><b dir="ltr">+40</b><span>مشروع تم إطلاقه</span></p><p class="ln"><b dir="ltr">+50</b><span>جلسة استكشافية قدمتها</span></p><p class="ln"><b dir="ltr">+8k</b><span>متابع يستفيد من محتواي</span></p>
+  <div class="row"><p class="ln"><b dir="ltr">+40</b><span>مشروع تم إطلاقه</span></p></div><div class="row"><p class="ln"><b dir="ltr">+50</b><span>جلسة استكشافية قدمتها</span></p></div><div class="row"><p class="ln"><b dir="ltr">+8k</b><span>متابع يستفيد من محتواي</span></p></div>
 </section>
 <section class="scene where" id="where"><div class="wrap"><h2>من أين آخذك، <em>وإلى أين</em></h2>
   {% assign q = site.data.projects | where: "id", "mudif" | first %}<article class="trip"><div class="from"><small>من هنا</small><p>{{ q.before }}</p></div><div class="to"><div class="to-in"><small>إلى هنا</small><p>{{ q.after }}</p>{% capture u %}/project-{{ q.id }}{% endcapture %}{% capture l %}قصة {{ q.name }}{% endcapture %}{% include go.html href=u label=l %}</div></div></article>
@@ -48,6 +49,7 @@ rocket: true
 {% assign q = site.data.projects | where: "id", "sijilpro" | first %}<article class="trip"><div class="from"><small>من هنا</small><p>{{ q.before }}</p></div><div class="to"><div class="to-in"><small>إلى هنا</small><p>{{ q.after }}</p>{% capture u %}/project-{{ q.id }}{% endcapture %}{% capture l %}قصة {{ q.name }}{% endcapture %}{% include go.html href=u label=l %}</div></div></article>
 </div>
 </section>
+<div class="tape g" aria-hidden="true"><div><span>من أين آخذك<i></i>وإلى أين<i></i>النقطة التالية عندك<i></i>من أين آخذك<i></i>وإلى أين<i></i>النقطة التالية عندك<i></i>من أين آخذك<i></i>وإلى أين<i></i>النقطة التالية عندك<i></i></span><span>من أين آخذك<i></i>وإلى أين<i></i>النقطة التالية عندك<i></i>من أين آخذك<i></i>وإلى أين<i></i>النقطة التالية عندك<i></i>من أين آخذك<i></i>وإلى أين<i></i>النقطة التالية عندك<i></i></span></div></div>
 <section class="scene land" id="land"><div class="wrap">
   <div class="land-t"><h2>النقطة التالية عندك</h2><p>احكِ لي عن فكرتك أو عن المشكلة التي تأخذ وقتك. الجلسة الأولى مجانية، وتخرج منها بخارطة واضحة حتى لو لم نكمل معاً.</p><div class="acts">{% include cta.html href="/contact" label="تواصل معي" kind="ink" %}{% include cta.html href="https://wa.me/249117148664?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1" label="راسلني على واتساب" kind="line" ext=true icon="wa" %}</div></div>
   <div class="spot" id="spot"></div></div><div class="moon" aria-hidden="true"></div>

@@ -61,7 +61,7 @@
   /* ما هو خارج الشاشة يتوقف */
   if (!still && window.IntersectionObserver) {
     var away = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('rest', !e.isIntersecting); }); });
-    $$('.ship,.end-r,.hero .acts').forEach(function (e) { away.observe(e); });
+    $$('.ship,.end-r,.tape,.hero .acts').forEach(function (e) { away.observe(e); });
   }
 
   /* ---- العنوان ---- */
@@ -109,7 +109,7 @@
     function scenes(sy) {
       var y = py, p, e;
       if (y < vh) hero.style.transform = 'translate3d(0,' + (sm(y / vh) * vh * .1).toFixed(1) + 'px,0)';
-      if (near(T.who)) { p = clamp((y - T.who.y + vh * .35) / (T.who.h - vh * .85)); var n = Math.ceil(p * words.length); if (n !== T.n) { T.n = n; words.forEach(function (w, i) { w.className = i < n ? 'on' : ''; }); } }
+      if (near(T.who)) { p = clamp((y - T.who.y + vh * .35) / (T.who.h - vh * .85)); var n = Math.ceil(p * words.length); if (n !== T.n) { T.n = n; words.forEach(function (w, i) { w.className = i < n ? i === n - 1 && n < words.length ? 'on now' : 'on' : ''; }); } }
       if (near(T.split)) { e = 1 - sm((y - T.split.y + vh) / (vh * .95)); halves[0].parentNode.style.transform = 'translate3d(' + (phone ? '0,' + -e * 60 + '%' : e * 70 + '%,0') + ',0)'; halves[1].parentNode.style.transform = 'translate3d(' + (phone ? '0,' + e * 60 + '%' : -e * 70 + '%,0') + ',0)'; }
       if (near(T.how)) { var s = Math.min(5, Math.floor(prog(T.how) * 6)); if (s !== step) { step = s; how.dataset.step = s; stg.forEach(function (l, i) { l.className = i === s ? 'on' : i < s ? 'was' : ''; }); dots.forEach(function (d, i) { d.className = i <= s ? 'on' : ''; }); } }
       if (near(T.built)) { p = prog(T.built); reel.style.transform = 'translate3d(' + (p * reelD + (1 - sm((y - T.built.y + vh) / vh)) * -vw * .3).toFixed(1) + 'px,0,0)'; }
