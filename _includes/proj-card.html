@@ -1,5 +1,4 @@
 {% assign p = include.p %}<article class="cardx" data-role="{{ p.role }}" data-r style="--i:{{ include.i | default: 0 }}">
-  <a class="shot" href="/project-{{ p.id }}" tabindex="-1" aria-hidden="true"><img data-vt src="{{ p.images[0].src }}" alt="" loading="lazy"></a>
-  <div class="kind">{{ p.kind }}</div><h3>{{ p.name }}</h3><p>{{ p.short }}</p>
-  {% capture l %}قصة {{ p.name }}{% endcapture %}{% capture u %}/project-{{ p.id }}{% endcapture %}{% include go.html href=u label=l %}
+  <div class="shot"><img data-vt src="{{ p.images[0].src }}" alt="" loading="lazy"><span class="see" aria-hidden="true">شاهد المشروع</span></div>
+  <h3><a href="/project-{{ p.id }}">{{ p.name }}</a></h3><div class="kind">{{ p.kind }}</div>
 </article>

@@ -1,6 +1,6 @@
 <header class="top" id="top"><div class="top-in">
   <a class="brand" href="/"><img src="/images/logo.webp" width="660" height="202" alt="النذير، الصفحة الرئيسية"></a>
   <nav id="nav" aria-label="القائمة الرئيسية"><a href="/"{% if page.url == '/' %} aria-current="page"{% endif %}>الرئيسية</a><a href="/#services"{% if page.section == 'software' or page.section == 'ai' %} aria-current="page"{% endif %}>الخدمات</a><a href="/projects"{% if page.section == 'projects' %} aria-current="page"{% endif %}>المشاريع</a><a href="/blog/"{% if page.url contains '/blog/' %} aria-current="page"{% endif %}>المدونة</a><a href="/about"{% if page.section == 'about' %} aria-current="page"{% endif %}>من أنا</a></nav>
-  <a class="btn sm" href="/contact"><span>تواصل معي</span></a>
+  {% include cta.html href="/contact" label="تواصل معي" %}
   <button id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="افتح القائمة"><i></i><i></i></button>
 </div></header>

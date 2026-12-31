@@ -26,7 +26,7 @@ kramdown:
 plugins: []
 
 # غيّر الرقم عند تعديل ملفات CSS أو JS حتى لا يعرض المتصفح نسخة قديمة
-asset_version: 20261231m
+asset_version: 20261231q
 
 # المساعد الذكي (نافذة المحادثة). اجعلها true لإظهاره في كل الصفحات
 chat_enabled: false
@@ -48,7 +48,6 @@ exclude:
   - .pages.yml
   - appscript
   - tools
-  - _src
   - worker
   - README.md
   - Gemfile
